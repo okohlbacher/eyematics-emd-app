@@ -32,10 +32,12 @@ then replaced by `--platform linux/amd64 …:1.21` on the same volume.
 later tags by `cd40828` (`flavor: latest=false`). Re-checked 2026-11-25 10:02 UTC (output below): `:dev` = `:1.21` =
 `sha256:793cb22a…`, `:latest` = `sha256:06f1c856…` (1.20.3) — as required.
 
-## Still open for this round
+## Deploy smoke check (O-19)
 
-1. Team: `node scripts/useavibe/deploy-smoke.mjs <acceptance URL> --version 1.21.0 --out acceptance-rounds/Z0/round-1/deploy-smoke.md`
-   against `EMD-accept` (DEPLOYMENT.md step 4).
+`deploy-smoke.md` (commit `3aedad2`, 2026-11-25 10:05 UTC): 10/10 PASS against `https://emd.ukaachen.de`. Operator
+statement 2026-11-25: this host routes to the acceptance container following `:dev` (1.21), not to the study container
+`EMD` — the report therefore describes the acceptance deployment. UIR-DEPLOY-021 in it confirms `/healthz` = 1.21.0.
+The running digest is still checked by the team under `deployment_check` in `RESULT.yaml`.
 
 ### Output: anonymous GHCR check (operator, 2026-11-25)
 
