@@ -1,0 +1,498 @@
+# Acceptance round 1 — cycle Z0 — version 1.21.0
+
+Published image `ghcr.io/okohlbacher/eyematics-emd-app@sha256:793cb22ac5925fbcbb3f7378f0cfb96e272b2628e61cd915e771673c54d70860` (never a local build). Generated 2026-11-25T09:51:12Z by useavibe 0.1.0. Check only (1) that the fixes work and (2) that nothing that worked before broke; new usability ideas are not findings. Record every item in `RESULT.yaml`.
+
+## Fixes of this cycle
+
+- [ ] `Z0-P01/S1` Untergrenze trägt keine Obergrenze ein
+- [ ] `Z0-P01/S2` Nur Untergrenze filtert ab der Untergrenze
+- [ ] `Z0-P01/S3` Eigene Obergrenze ohne vorheriges Löschen eingeben
+- [ ] `Z0-P01/S4` Nur Obergrenze filtert bis zur Obergrenze
+- [ ] `Z0-P02/S1` Schaltfläche der gespeicherten Suchen erklärt sich selbst
+- [ ] `Z0-P02/S2` Lade-Schaltfläche nennt Aktion und Kohorte
+- [ ] `Z0-P02/S3` Laden ersetzt die aktuellen Filter durch die gespeicherten
+- [ ] `Z0-P02/S4` Englische Oberfläche
+- [ ] `Z0-P03/S1` Veränderungsdarstellung CRT nennt Größe, Bezug und Einheit
+- [ ] `Z0-P03/S2` Prozentuale Veränderung CRT
+- [ ] `Z0-P03/S3` Absolutwerte CRT
+- [ ] `Z0-P03/S4` Veränderungsdarstellung Visus
+- [ ] `Z0-P03/S5` Erklärung per Mouseover an der Y-Achse
+- [ ] `Z0-P03/S6` Englische Oberfläche
+- [ ] `Z0-P03/S7` Infosymbol verdeckt den Y-Achsentitel nicht
+- [ ] `Z0-P04/S1` Gefilterte, nicht gespeicherte Kohorte erscheint in Verläufe
+- [ ] `Z0-P04/S2` Gespeicherte Kohorte erscheint in Verläufe
+- [ ] `Z0-P04/S3` Kohorte bleibt beim Wechsel zwischen Aggregiert und Verläufe erhalten
+- [ ] `Z0-P04/S4` Verläufe-Überschrift nennt die aktive Kohorte wie der Kopf
+- [ ] `Z0-P04/S5` Verläufe-Überschrift einer gefilterten Kohorte und ohne Kohorte
+- [ ] `Z0-P04/S6` Unverändert geladene gespeicherte Kohorte behält ihren Namen
+- [ ] `Z0-P05/S1` Grundgesamtheit ist ohne eigene Kohortenbildung wählbar
+- [ ] `Z0-P05/S2` Grundgesamtheit ist beim ersten Öffnen vorausgewählt
+- [ ] `Z0-P05/S3` Grundgesamtheit lässt sich wieder abwählen
+- [ ] `Z0-P05/S4` Gleiche Bezeichnung wie in der Einzelfallansicht
+- [ ] `Z0-P06/S1` Einstellungen überstehen den Wechsel zur Kohortenbildung
+- [ ] `Z0-P06/S2` Einstellungen gelten auch für eine neu gewählte Kohorte
+- [ ] `Z0-P06/S3` Einstellungen überstehen den Wechsel zum Tab Aggregiert
+- [ ] `Z0-P07/S1` Streuband im Vergleich ausblenden
+- [ ] `Z0-P07/S2` Streuband im Vergleich einblenden
+- [ ] `Z0-P07/S3` Einzelne Kohorte unverändert
+- [ ] `Z0-P08/S1` Kopfzeile des Mouseovers nennt Achse und x-Wert
+- [ ] `Z0-P08/S2` Zeilen des Mouseovers sind beschriftet und der Kohorte zugeordnet
+- [ ] `Z0-P08/S3` Exakter Messpunkt bei ganzzahliger Behandlungsanzahl
+- [ ] `Z0-P08/S4` Zeitachse im Mouseover
+- [ ] `Z0-P08/S5` Hervorhebung des Messpunkts wie in der Einzelfallansicht — **@visual**
+- [ ] `Z0-P09/S1` Anzahl kritischer Fälle ist bedienbar
+- [ ] `Z0-P09/S2` Liste der kritischen Fälle
+- [ ] `Z0-P09/S3` Vollständige Fallansicht aus der Liste öffnen
+- [ ] `Z0-P09/S4` Zurück zur Kohortenanalyse
+- [ ] `Z0-P10/S1` Jeder Kennzahl-Tab zeigt die ausgewählte Kohorte
+- [ ] `Z0-P10/S2` Rohdaten enthalten nur Fälle der ausgewählten Kohorte
+- [ ] `Z0-P11/S1` Hilfe-Schaltfläche im Verläufe-Tab
+- [ ] `Z0-P11/S2` Hilfe erklärt Einzelfallauswahl, Vergleich und Anzeige
+- [ ] `Z0-P11/S3` Hilfe schließen
+- [ ] `Z0-P11/S4` Englische Oberfläche
+- [ ] `Z0-P12/S1` Option zum Hervorheben
+- [ ] `Z0-P12/S2` Kritische Fälle werden hervorgehoben
+- [ ] `Z0-P12/S3` Hervorgehobenen Fall öffnen
+- [ ] `Z0-P13/S1` Hinweis ohne Interaktion sichtbar
+- [ ] `Z0-P13/S2` Hinweis bei ausgeblendeten Einzelverläufen
+- [ ] `Z0-P13/S3` Englische Oberfläche
+- [ ] `Z0-P14/S1` Einzelfallansicht als deutliche Schaltfläche
+- [ ] `Z0-P14/S2` Hinweis auf den Kohortenvergleich
+- [ ] `Z0-P14/S3` Einzelfallansicht öffnen
+- [ ] `Z0-P15/S1` Vollständiger Titel ohne Kohortenvergleich
+- [ ] `Z0-P15/S2` Vollständiger Titel mit Kohortenvergleich
+- [ ] `Z0-P15/S3` Englische Oberfläche
+- [ ] `Z0-P15/S4` Legende und Achsenbeschriftung bleiben unverändert — **@visual**
+- [ ] `Z0-P16/S1` Alle Filter in einem Filterbereich
+- [ ] `Z0-P16/S2` Kohortenauswahl bleibt eine einzelne Schaltfläche
+- [ ] `Z0-P16/S3` Filter wirken weiterhin
+- [ ] `Z0-P17/S1` Aktive Kohorte im Kopf beider Tabs
+- [ ] `Z0-P17/S2` Gefilterte Kohorte wird ebenso benannt
+- [ ] `Z0-P17/S3` Vergleich wird im Kopf benannt
+- [ ] `Z0-P17/S4` Keine Kohorte ausgewählt
+- [ ] `Z0-P18/S1` Fallsuche in der Navigation
+- [ ] `Z0-P18/S2` Fall über die Navigation öffnen
+- [ ] `Z0-P18/S3` Nur berechtigte Fälle werden vorgeschlagen
+- [ ] `Z0-P19/S1` Pseudonyme in den Rohdaten sind Links
+- [ ] `Z0-P19/S2` Einzelfallansicht aus den Rohdaten öffnen
+- [ ] `Z0-P19/S3` CSV-Export bleibt unverändert
+- [ ] `Z0-P20/S1` Mouseover eines Einzelverlaufs nennt Pseudonym und Aktion
+- [ ] `Z0-P20/S2` Zeiger zeigt Klickbarkeit
+- [ ] `Z0-P20/S3` Englische Oberfläche
+- [ ] `Z0-P21/S1` Klick auf die Linie zwischen zwei Messungen
+- [ ] `Z0-P21/S2` Kurve beim Überfahren hervorheben
+- [ ] `Z0-P21/S3` Klick auf einen Messpunkt funktioniert weiterhin
+- [ ] `Z0-P22/S1` Kohortenwahl im Kopf der Kohortenanalyse
+- [ ] `Z0-P22/S2` Gewählte Kohorte gilt für Verläufe
+- [ ] `Z0-P22/S3` Wechsel in den Verläufen gilt auch für Aggregiert
+- [ ] `Z0-P22/S4` Wechsel der Kohorte beendet einen laufenden Vergleich nicht
+- [ ] `Z0-P23/S1` Vergleich im Tab Aggregiert starten
+- [ ] `Z0-P23/S2` Aggregierte Abbildungen zeigen den Vergleich
+- [ ] `Z0-P23/S3` Vergleich zurücksetzen im Tab Aggregiert
+- [ ] `Z0-P23/S4` Vergleichsauswahl gilt für beide Tabs
+- [ ] `Z0-P23/S5` Gleiche Kohortenfarben in Aggregiert und Verläufe
+- [ ] `Z0-P23/S6` Gleiche Achsenbeschriftung in Verläufe und Einzelfallansicht
+- [ ] `Z0-P23/S7` Gleiche Bezeichnung des Kohorten-Medians in Verläufe und Einzelfallansicht
+- [ ] `Z0-P23/S8` Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfallansicht
+- [ ] `Z0-P23/S9` Gleiche Kohortenauswahl in Aggregiert, Verläufe und Einzelfallansicht
+- [ ] `Z0-P23/S10` Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte
+- [ ] `Z0-P23/S11` Einheitliches Erscheinungsbild der Kohortenauswahl — **@visual**
+- [ ] `Z0-P23/S12` Verläufe bleiben bei großen Kohorten bedienbar
+- [ ] `Z0-P23/S13` Einheitliches Erscheinungsbild der Diagramme — **@visual**
+- [ ] `Z0-P23/S14` Achsenbeschriftungen der Verläufe zeigen gerundete Werte
+- [ ] `Z0-P23/S15` Kurven bleiben innerhalb der Diagrammfläche — **@visual**
+- [ ] `Z0-P23/S16` Einheitliches Zahlenformat in Aggregiert, Verläufe und Einzelfallansicht
+- [ ] `Z0-P23/S17` Gefilterte, nicht gespeicherte Kohorte lässt sich vergleichen
+- [ ] `Z0-P23/S18` Gefilterte Kohorte steht in beiden Auswahlen direkt nach Alle Patienten
+- [ ] `Z0-P23/S19` Zeitachsentitel steht unterhalb des Zeitbereichsreglers
+- [ ] `Z0-P24/S1` Bestätigen erklärt Wirkung und Geltungsbereich
+- [ ] `Z0-P24/S2` Ausschließen erklärt Wirkung und Geltungsbereich
+- [ ] `Z0-P24/S3` Erklärung per Tastatur erreichbar
+- [ ] `Z0-P24/S4` Englische Oberfläche
+- [ ] `Z0-P25/S1` Therapiestatus-Kennzeichen nutzen eine eigene Farbfamilie
+- [ ] `Z0-P25/S2` Kennzeichen sind auch ohne Farbe unterscheidbar
+- [ ] `Z0-P25/S3` Kein Verwechseln neben Werten — **@visual**
+- [ ] `Z0-P26/S1` Grundgesamtheit als erste Vergleichsoption
+- [ ] `Z0-P26/S2` Vergleich mit der Grundgesamtheit
+- [ ] `Z0-P26/S3` Grundgesamtheit im Vergleich nutzt die Fälle aller berechtigten Standorte
+- [ ] `Z0-P26/S4` Basis-Kohorte bleibt im Vergleich mit der Grundgesamtheit sichtbar — **@visual**
+
+## Regression: acceptance-test cases traced to changed files
+
+- [ ] `AT-ANL-002-01` EMDREQ-ANL-002 Zeitliche Verlaufsdarstellung (AT case; steps in RESULT.yaml)
+- [ ] `AT-ANL-002-02` EMDREQ-ANL-002 Zeitliche Verlaufsdarstellung (AT case; steps in RESULT.yaml)
+- [ ] `AT-DAT-001-01` EMDREQ-DAT-001 Landing Page nach Systemstart (AT case; steps in RESULT.yaml)
+- [ ] `AT-DAT-002-01` EMDREQ-DAT-002 Anzeige angeschlossener Zentren und Standorte (AT case; steps in RESULT.yaml)
+- [ ] `AT-DAT-003-01` EMDREQ-DAT-003 Anzeige der verfügbaren Datengrundlage je Zentrum (AT case; steps in RESULT.yaml)
+- [ ] `AT-DAT-003-02` EMDREQ-DAT-003 Anzeige der verfügbaren Datengrundlage je Zentrum (AT case; steps in RESULT.yaml)
+- [ ] `AT-FALL-001-01` EMDREQ-FALL-001 Auswahl eines Falls aus einer Kohorte (AT case; steps in RESULT.yaml)
+- [ ] `AT-FALL-002-01` EMDREQ-FALL-002 Anzeige pseudonymisierter Falldaten (AT case; steps in RESULT.yaml)
+- [ ] `AT-FALL-003-01` EMDREQ-FALL-003 Darstellung von Verlaufsdaten eines Falls (AT case; steps in RESULT.yaml)
+- [ ] `AT-FALL-004-01` EMDREQ-FALL-004 Anzeige relevanter Parameter und Ereignisse (AT case; steps in RESULT.yaml)
+- [ ] `AT-FALL-005-01` EMDREQ-FALL-005 Kennzeichnung auffälliger Werte im Einzelfall (AT case; steps in RESULT.yaml)
+- [ ] `AT-FALL-006-01` EMDREQ-FALL-006 Vergleich eines Falls mit Kohortenwerten (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-001-01` EMDREQ-KOH-001 Filterparameter konfigurieren (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-001-02` EMDREQ-KOH-001 Filterparameter konfigurieren (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-002-01` EMDREQ-KOH-002 Definition von Filterkriterien für Kohorten (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-002-02` EMDREQ-KOH-002 Definition von Filterkriterien für Kohorten (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-002-03` EMDREQ-KOH-002 Definition von Filterkriterien für Kohorten (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-003-01` EMDREQ-KOH-003 Filterung und Anzeige von Kohorten und Subkohorten (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-003-02` EMDREQ-KOH-003 Filterung und Anzeige von Kohorten und Subkohorten (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-003-03` EMDREQ-KOH-003 Filterung und Anzeige von Kohorten und Subkohorten (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-004-01` EMDREQ-KOH-004 Speichern von Suchdefinitionen (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-004-02` EMDREQ-KOH-004 Speichern von Suchdefinitionen (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-005-01` EMDREQ-KOH-005 Anzeige und Sortierung gespeicherter Suchdefinitionen (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-006-01` EMDREQ-KOH-006 Erneute Ausführung gespeicherter Suchdefinitionen (AT case; steps in RESULT.yaml)
+- [ ] `AT-KOH-007-01` EMDREQ-KOH-007 Export von Kohorten (AT case; steps in RESULT.yaml)
+- [ ] `AT-QUAL-009-01` EMDREQ-QUAL-009 Kennzeichnung von Therapieabbruch/-unterbrechung (AT case; steps in RESULT.yaml)
+- [ ] `AT-QUAL-010-01` EMDREQ-QUAL-010 Filterung therapiebezogener Kennzeichnungen (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-001-01` EMDREQ-USM-001 Einrichtung von Nutzerkonten (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-001-02` EMDREQ-USM-001 Einrichtung von Nutzerkonten (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-001-03` EMDREQ-USM-001 Einrichtung von Nutzerkonten (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-004-01` EMDREQ-USM-004 Autorisierung (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-004-02` EMDREQ-USM-004 Autorisierung (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-004-03` EMDREQ-USM-004 Autorisierung (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-005-01` EMDREQ-USM-005 Authentisierung (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-005-02` EMDREQ-USM-005 Authentisierung (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-005-03` EMDREQ-USM-005 Authentisierung (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-006-01` EMDREQ-USM-006 Behandlung fehlerhafter Anmeldeversuche (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-006-02` EMDREQ-USM-006 Behandlung fehlerhafter Anmeldeversuche (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-007-01` EMDREQ-USM-007 Aktive Abmeldung (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-008-01` EMDREQ-USM-008 Automatische Abmeldung bei Inaktivität (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-008-02` EMDREQ-USM-008 Automatische Abmeldung bei Inaktivität (AT case; steps in RESULT.yaml)
+- [ ] `AT-USM-008-03` EMDREQ-USM-008 Automatische Abmeldung bei Inaktivität (AT case; steps in RESULT.yaml)
+
+## Pflichtenheft Must requirements without automated check, traced to changed files
+
+- [ ] `EMDREQ-QUAL-009` Kennzeichnung von Therapieabbruch/-unterbrechung (Must, no automated check)
+
+## Regression: registry browser procedures on changed files
+
+- [ ] `UIR-ADMIN-001` Non-admin never sees the user table on /admin — Route `/admin`
+- [ ] `UIR-ADMIN-002` User list columns: username, name, role, centres, dates, sessions — Route `/admin`
+- [ ] `UIR-ADMIN-004` Full-text search filters users by name, centre, role key — Route `/admin`
+- [ ] `UIR-ADMIN-005` Role filter dropdown restricts the user list — Route `/admin`
+- [ ] `UIR-ADMIN-006` Centre filter restricts the user list — Route `/admin`
+- [ ] `UIR-ADMIN-008` "Nutzer anlegen" opens form with name, role, centre fields — Route `/admin`
+- [ ] `UIR-ADMIN-009` Role select offers exactly six German role names — Route `/admin`
+- [ ] `UIR-ADMIN-010` Create form shows "Pflichtfeld" errors for empty fields — Route `/admin`
+- [ ] `UIR-ADMIN-011` Create without centre shows centre-required error — Route `/admin`
+- [ ] `UIR-ADMIN-013` Green banner shows one-time generated password — Route `/admin`
+- [ ] `UIR-ADMIN-014` "Kopieren" copies password and shows "Kopiert!" — Route `/admin`
+- [ ] `UIR-ADMIN-018` Row edit allows names, role, centres and Aktiv — Route `/admin`
+- [ ] `UIR-ADMIN-020` Deactivated user shows inactive badge, cannot log in — Route `/admin`
+- [ ] `UIR-ADMIN-022` "Passwort zurücksetzen" confirms, then shows new password — Route `/admin`
+- [ ] `UIR-ADMIN-024` "TOTP zurücksetzen" works after confirmation — Route `/admin`
+- [ ] `UIR-ADMIN-025` "Sitzungen" accordion lists a user's sessions — Route `/admin`
+- [ ] `UIR-ADMIN-026` "Sitzung beenden" revokes a single session — Route `/admin`
+- [ ] `UIR-ADMIN-027` "Überall abmelden" signs a user out everywhere — Route `/admin`
+- [ ] `UIR-ADMIN-029` Own row's delete action is disabled — Route `/admin`
+- [ ] `UIR-ADMIN-032` "Abbrechen" closes the create form and clears its values — Route `/admin`
+- [ ] `UIR-AGG-001` Analyse page reachable with Aggregiert/Verläufe tabs — Route `/analysis`
+- [ ] `UIR-AGG-002` Tab selection is driven by ?tab= URL param — Route `/analysis`
+- [ ] `UIR-AGG-003` ?filters= applies cohort filters to the Analyse page — Route `/analysis?filters={"gender":["female"]}`
+- [ ] `UIR-AGG-004` Derived cohort name shown for ?filters= cohorts — Route `/analysis?filters={"gender":["female"],"ageRange":[60,80]}`
+- [ ] `UIR-AGG-005` ?cohort=<savedId> resolves saved search and shows its name — Route `/analysis?cohort=<savedId>`
+- [ ] `UIR-AGG-006` Header shows case count of current cohort — Route `/analysis?cohort=<savedId>`
+- [ ] `UIR-AGG-007` Header critical-value count opens the list of critical cases — Route `/analysis`
+- [ ] `UIR-AGG-008` Critical count uses the CRT threshold from Einstellungen — Route `/analysis`
+- [ ] `UIR-AGG-009` Centre multi-select chips narrow count and charts — Route `/analysis`
+- [ ] `UIR-AGG-010` Centre chips never list unassigned centres — Route `/analysis`
+- [ ] `UIR-AGG-011` Centre distribution bar chart — Route `/analysis?tab=aggregate`
+- [ ] `UIR-AGG-012` Diagnosis distribution pie with legend and full-text tooltip — Route `/analysis?tab=aggregate`
+- [ ] `UIR-AGG-013` Mean visus per quarter line chart — Route `/analysis?tab=aggregate`
+- [ ] `UIR-AGG-014` CRT distribution histogram with visible bars — Route `/analysis?tab=aggregate`
+- [ ] `UIR-AGG-015` Age vs. visus scatter with median line and ascending axis — Route `/analysis?tab=aggregate`
+- [ ] `UIR-AGG-016` Comparison on Aggregiert: button, drawer and every chart per cohort — Route `/analysis?cohorts=<id1>,<id2>&tab=aggregate`
+- [ ] `UIR-AGG-018` Aggregate charts restyle for dark mode — Route `/analysis?tab=aggregate`
+- [ ] `UIR-AGG-019` Opening Analyse records a Weitermachen entry — Route `/analysis?tab=trajectories&cohort=<savedId>`
+- [ ] `UIR-AGG-020` Diagnosis labels follow the UI language — Route `/analysis?tab=aggregate`
+- [ ] `UIR-AUDIT-002` Audit table has five columns, newest entry first — Route `/audit`
+- [ ] `UIR-AUDIT-005` Count line reads 'N von M' when fewer rows shown than server total — Route `/audit`
+- [ ] `UIR-AUDIT-006` Own login appears as a new entry with username as actor — Route `/audit`
+- [ ] `UIR-AUDIT-011` Admin can filter the Protokoll by user — Route `/audit`
+- [ ] `UIR-AUDIT-012` User can filter the Protokoll by category — Route `/audit`
+- [ ] `UIR-AUDIT-013` User can filter the Protokoll by date range — Route `/audit`
+- [ ] `UIR-AUDIT-014` Admin can search the Protokoll by cohort hash — Route `/audit`
+- [ ] `UIR-AUDIT-015` 'Nur Fehler' shows only failed entries — Route `/audit`
+- [ ] `UIR-AUDIT-016` 'CSV exportieren' downloads the displayed entries — Route `/audit`
+- [ ] `UIR-AUDIT-017` Admin-only 'JSON exportieren' downloads the full log — Route `/audit`
+- [ ] `UIR-AUDIT-018` No edit or delete control for audit entries — Route `/audit`
+- [ ] `UIR-AUDIT-019` Empty-filter state message when no entries match — Route `/audit`
+- [ ] `UIR-AUTH-001` Unauthenticated access to protected routes redirects to /login — Route `/cohort`
+- [ ] `UIR-AUTH-002` Login page shows Benutzerkennung, Passwort and Weiter — Route `/login`
+- [ ] `UIR-AUTH-003` Password field has a show/hide toggle — Route `/login`
+- [ ] `UIR-AUTH-004` Login page offers a language toggle — Route `/login`
+- [ ] `UIR-AUTH-006` Valid credentials log the user in and land on Startseite — Route `/login`
+- [ ] `UIR-AUTH-008` Wrong credentials show one generic, non-revealing error — Route `/login`
+- [ ] `UIR-AUTH-009` Remaining-attempts hint counts down after failures — Route `/login`
+- [ ] `UIR-AUTH-010` Lockout after max failed attempts with mm:ss countdown — Route `/login`
+- [ ] `UIR-AUTH-012` OTP step appears after correct password when 2FA is enabled — Route `/login`
+- [ ] `UIR-AUTH-013` Zurück aborts the OTP step without logging in — Route `/login`
+- [ ] `UIR-AUTH-014` Wrong OTP shows an error and returns to the credentials step — Route `/login`
+- [ ] `UIR-AUTH-015` Sidebar footer shows logged-in user and opens /account — Route `/`
+- [ ] `UIR-AUTH-016` Abmelden logs out and returns to /login — Route `/cohort`
+- [ ] `UIR-AUTH-017` Logout clears session and recent-item storage — Route `/`
+- [ ] `UIR-AUTH-018` Logout in one tab logs out sibling tabs — Route `/analysis`
+- [ ] `UIR-AUTH-019` New browser session requires a fresh login — Route `/login`
+- [ ] `UIR-AUTH-020` Inactivity warning banner with mm:ss countdown — Route `/`
+- [ ] `UIR-AUTH-021` Activity dismisses the inactivity warning — Route `/`
+- [ ] `UIR-AUTH-022` Automatic logout when inactivity timeout elapses — Route `/`
+- [ ] `UIR-AUTH-023` Account page lets the user change their password — Route `/account`
+- [ ] `UIR-AUTH-024` Password change shows a success banner that clears after 30 s — Route `/account`
+- [ ] `UIR-AUTH-025` Account page shows TOTP status and allows enrol/disable — Route `/account`
+- [ ] `UIR-AUTH-026` Empty login fields are rejected client-side with a hint — Route `/login`
+- [ ] `UIR-AUTH-027` Rejected token refresh ends the session and redirects to /login — Route `/cohort`
+- [ ] `UIR-CASE-001` Open case from Kohortenbildung Detailansicht row — Route `/cohort`
+- [ ] `UIR-CASE-002` Open case from Datenqualität detail panel — Route `/quality`
+- [ ] `UIR-CASE-003` Unknown case id shows not-found message — Route `/case/does-not-exist`
+- [ ] `UIR-CASE-004` Patient header fields and Zurück button — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-005` No identifying data anywhere on the case page — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-006` Diagnosis pills with short label and full-term tooltip — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-007` Behandlungsindikation in header — Route `/case/:caseId`
+- [ ] `UIR-CASE-008` Adverse-events badge count matches AE section — Route `/case/:caseId`
+- [ ] `UIR-CASE-009` Kritische Überschreitungen badge with per-metric counts — Route `/case/:caseId`
+- [ ] `UIR-CASE-012` Kohorten-Referenz toggle in header, off by default — Route `/case/:caseId`
+- [ ] `UIR-CASE-013` Kohorten vergleichen button with the Vergleichskohorte wählen panel — Route `/case/:caseId`
+- [ ] `UIR-CASE-014` Active cohort label with name and N — Route `/case/:caseId`
+- [ ] `UIR-CASE-015` Behandlungsverlauf timeline strip with per-contact icons — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-016` Timeline tile click highlights the visit date — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-017` Injection highlight via strip or list — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-018` Highlights and cohort selection reset on case change — Route `/case/:caseId`
+- [ ] `UIR-CASE-019` Timeline camera icon jumps to OCT image — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-020` Dual-axis Visus/CRT time-course chart — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-021` Clickable injection markers on the time axis — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-022` CRT legend label and upright right-axis title — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-023` Visus axis title and full legend label (logMAR) — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-024` Filled markers only, no 'Offene Kreise' — Route `/case/:caseId`
+- [ ] `UIR-CASE-025` Legend never describes an undrawn style — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-027` Red critical CRT threshold line follows settings — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-028` Calendar-date x-axis is linear in time — Route `/case/:caseId`
+- [ ] `UIR-CASE-029` Overlay switches x-axis to months since first visit — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-030` Cohort median line and IQR band on Visus/CRT — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-031` Four cohort legend entries with translucent IQR swatches — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-032` Band labelled as IQR, never standard deviation — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-033` Cohort aggregated by relative time since first visit — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-034` Tooltips show medians, never IQR band values — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-035` Info icons explain plots and overlay aggregation — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-036` Intravitreale Injektionen list with count and substance badge — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-037` Baseline-change chart titled with quantities and reference — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-038` Baseline change anchored per metric — Route `/case/:caseId`
+- [ ] `UIR-CASE-039` Baseline chart overlay with unified legend — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-040` Visus and CRT count histograms — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-041` Paired patient/cohort % bars with overlay on — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-042` Visus vs. CRT scatter with labelled axes — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-043` Scatter shows cohort cloud with overlay on — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-044` Augeninnendruck (IOD) chart with method and threshold — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-045` IOD overlay as median line plus IQR band — Route `/case/:caseId`
+- [ ] `UIR-CASE-046` Refraktion card with sphere, cylinder, axis — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-047` HbA1c card with diabetes onset and red >7.0 — Route `/case/:caseId`
+- [ ] `UIR-CASE-048` Anamnese split into ophthalmic and non-ophthalmic — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-049` Befunde split into anterior and posterior segment — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-050` Unerwünschte Ereignisse section with status badges — Route `/case/:caseId`
+- [ ] `UIR-CASE-051` Medikation card with switch marker — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-052` OCT viewer with thumbnails, stepping and dropdown — Route `/case/:caseId`
+- [ ] `UIR-CASE-053` OCT zoom and fullscreen — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-054` OCT Vergleich compare mode — Route `/case/:caseId`
+- [ ] `UIR-CASE-055` OCT images served only through authenticated API — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-056` Cohort average reference lines always shown on Visus/CRT — Route `/case/pat-uka-003`
+- [ ] `UIR-CASE-057` Visus measurement method line under the chart title — Route `/case/pat-uka-003`
+- [ ] `UIR-COH-001` Non-admin users see only their assigned centres — Route `/cohort`
+- [ ] `UIR-COH-002` Filter panel offers six filter groups — Route `/cohort`
+- [ ] `UIR-COH-003` Diagnosis checkboxes AMD / DR filter the case list — Route `/cohort`
+- [ ] `UIR-COH-004` Gender checkboxes filter the case list — Route `/cohort`
+- [ ] `UIR-COH-005` Centre checkboxes filter the case list — Route `/cohort`
+- [ ] `UIR-COH-006` Age range filter (min–max years) — Route `/cohort`
+- [ ] `UIR-COH-007` Visus range filter accepts comma or dot decimals — Route `/cohort`
+- [ ] `UIR-COH-008` CRT (retinal thickness) range filter — Route `/cohort`
+- [ ] `UIR-COH-009` All active filters combine; no filter shows all cases — Route `/cohort`
+- [ ] `UIR-COH-010` Live case count "Kohorte: N Fälle von M" — Route `/cohort`
+- [ ] `UIR-COH-011` Inline validation for invalid numeric ranges — Route `/cohort`
+- [ ] `UIR-COH-013` "Zurücksetzen" clears all filters — Route `/cohort`
+- [ ] `UIR-COH-014` Filter state survives reload and navigation — Route `/cohort`
+- [ ] `UIR-COH-015` "Schnellauswahl" presets filter with one click — Route `/cohort`
+- [ ] `UIR-COH-016` Editing a manual filter clears the active preset — Route `/cohort`
+- [ ] `UIR-COH-017` "Markierte Qualitätsfälle" preset = open quality flags — Route `/cohort`
+- [ ] `UIR-COH-018` Excluded cases are absent from the cohort list — Route `/cohort`
+- [ ] `UIR-COH-019` "Erweiterte Filter" opens an accessible modal dialog — Route `/cohort`
+- [ ] `UIR-COH-020` Advanced filter dialog sections — Route `/cohort`
+- [ ] `UIR-COH-021` "Filter anwenden" applies and badges active groups — Route `/cohort`
+- [ ] `UIR-COH-023` Toggle between "Zusammenfassung" and "Detailansicht" — Route `/cohort`
+- [ ] `UIR-COH-024` Detail table columns per case — Route `/cohort`
+- [ ] `UIR-COH-025` Table row opens the Fallansicht; diagnosis chip tooltip — Route `/cohort`
+- [ ] `UIR-COH-026` CSV / JSON export of the filtered cohort — Route `/cohort`
+- [ ] `UIR-COH-028` Save current filters as a named search — Route `/cohort`
+- [ ] `UIR-COH-029` Cohort name validation: duplicates and colon forms — Route `/cohort`
+- [ ] `UIR-COH-030` Cohort name input is legible in both themes — Route `/cohort`
+- [ ] `UIR-COH-032` No quality-check checklist; new cohort has all checks on — Route `/cohort`
+- [ ] `UIR-COH-033` "Gespeicherte Suchen (n)" panel lists saved searches — Route `/cohort`
+- [ ] `UIR-COH-034` Sort saved searches "Nach Datum" / "Nach Name" — Route `/cohort`
+- [ ] `UIR-COH-036` "Löschen" removes a saved search everywhere — Route `/cohort`
+- [ ] `UIR-COH-037` "Outcomes anzeigen" opens Verläufe for the cohort — Route `/cohort`
+- [ ] `UIR-COH-038` "Als Unterkohorte aufteilen" creates one Parent:Sub — Route `/cohort`
+- [ ] `UIR-COH-039` "Kohorte aufteilen" dialog with attribute and preview — Route `/cohort`
+- [ ] `UIR-COH-040` Categorical split yields one sub-cohort per value — Route `/cohort`
+- [ ] `UIR-COH-041` Split confirm creates Parent:Group sub-cohorts — Route `/cohort`
+- [ ] `UIR-COH-042` After split, Verläufe compare opens with children preselected — Route `/analysis?tab=trajectories`
+- [ ] `UIR-COH-043` Logout clears the persisted cohort filter state — Route `/cohort`
+- [ ] `UIR-DEPLOY-002` Container runs with no environment variables — Route `/`
+- [ ] `UIR-DEPLOY-003` First start seeds users, centres and settings — Route `/admin`
+- [ ] `UIR-DEPLOY-005` SPA and API served from one origin on port 3000 — Route `/login`
+- [ ] `UIR-DEPLOY-008` index.html has no inline script; theme via /theme-init.js — Route `/`
+- [ ] `UIR-DEPLOY-009` Dark theme shows no light flash on load — Route `/`
+- [ ] `UIR-DEPLOY-011` Refresh cookie is httpOnly/Strict with single-flight refresh — Route `/`
+- [ ] `UIR-DEPLOY-012` Session survives >10 min active use over plain HTTP — Route `/`
+- [ ] `UIR-DEPLOY-013` Deep links survive a reload (SPA fallback) — Route `/analysis?tab=trajectories`
+- [ ] `UIR-DEPLOY-014` Verläufe renders under the production CSP without Plotly — Route `/analysis?tab=trajectories`
+- [ ] `UIR-DEPLOY-018` Settings changes persist on the volume across restart — Route `/settings`
+- [ ] `UIR-DEPLOY-019` Feedback reports persist on the volume across restart — Route `/settings`
+- [ ] `UIR-DEPLOY-020` Session stays valid across a container restart — Route `/`
+- [ ] `UIR-DEPLOY-021` UI version matches the image version label — Route `/`
+- [ ] `UIR-DOCQ-001` Header: Zeitraum toggle reveals time-range bar — Route `/doc-quality`
+- [ ] `UIR-DOCQ-002` Time-range presets incl. Benutzerdefiniert with date picker — Route `/doc-quality`
+- [ ] `UIR-DOCQ-004` Subtitle badge shows active non-default time range — Route `/doc-quality`
+- [ ] `UIR-DOCQ-007` Grundgesamtheit label in overview only — Route `/doc-quality`
+- [ ] `UIR-DOCQ-008` Four KPI cards with info tooltips — Route `/doc-quality`
+- [ ] `UIR-DOCQ-009` Gesamtbewertung tooltip states 40/30/30 weighting — Route `/doc-quality`
+- [ ] `UIR-DOCQ-010` Cards show patient count, progress bar and 80 % target — Route `/doc-quality`
+- [ ] `UIR-DOCQ-011` Vollzähligkeit matches Startseite definition — Route `/doc-quality`
+- [ ] `UIR-DOCQ-012` Plausibilität reflects ranges set in Einstellungen — Route `/doc-quality`
+- [ ] `UIR-DOCQ-015` Clicking a centre row opens the detail panel — Route `/doc-quality`
+- [ ] `UIR-DOCQ-019` Bericht exportieren downloads per-centre CSV — Route `/doc-quality`
+- [ ] `UIR-FEEDBACK-001` "Problem melden" tab visible on every authenticated page — Route `/`
+- [ ] `UIR-FEEDBACK-002` Screenshot captured automatically before the dialog opens — Route `/analysis`
+- [ ] `UIR-FEEDBACK-003` Dialog shows page label and build version — Route `/analysis`
+- [ ] `UIR-FEEDBACK-004` Case pages labelled with case id in the dialog — Route `/case/:caseId`
+- [ ] `UIR-FEEDBACK-005` Description field autofocused; "Absenden" disabled while empty — Route `/`
+- [ ] `UIR-FEEDBACK-008` Submit shows success check and auto-closes after 2 s — Route `/cohort`
+- [ ] `UIR-FEEDBACK-010` Admin can export collected issues as JSON — Route `/settings`
+- [ ] `UIR-FEEDBACK-011` Feedback tab and dialog follow the language switch — Route `/cohort`
+- [ ] `UIR-LAND-002` Loading text while FHIR bundles load — Route `/`
+- [ ] `UIR-LAND-003` Greeting by display name from the server — Route `/`
+- [ ] `UIR-LAND-004` Today's date in the active locale — Route `/`
+- [ ] `UIR-LAND-005` Four KPI tiles for the user's visible data — Route `/`
+- [ ] `UIR-LAND-007` Datenvollzähligkeit card with % and n / m — Route `/`
+- [ ] `UIR-LAND-008` Completeness info tooltip — Route `/`
+- [ ] `UIR-LAND-009` Kohortenbildung button navigates to /cohort — Route `/`
+- [ ] `UIR-LAND-010` Export button disabled with not-available hint — Route `/`
+- [ ] `UIR-LAND-016` Weitermachen tile lists recent entries — Route `/`
+- [ ] `UIR-LAND-017` Weitermachen empty state — Route `/`
+- [ ] `UIR-LAND-019` Prüfen buttons open pre-filtered Datenqualität — Route `/`
+- [ ] `UIR-LAND-020` Return to Startseite via sidebar — Route `/cohort`
+- [ ] `UIR-LAND-021` Centres tile heading, subtitle and Alle aktiv badge — Route `/`
+- [ ] `UIR-NAV-001` Fixed sidebar with logo and independent content scroll — Route `/analysis`
+- [ ] `UIR-NAV-002` Research sidebar entries visible for every role — Route `/`
+- [ ] `UIR-NAV-003` Active sidebar item marked with teal accent — Route `/analysis`
+- [ ] `UIR-NAV-004` Dokumentationsqualität entry gated to quality roles — Route `/`
+- [ ] `UIR-NAV-005` Direct /doc-quality redirects non-quality roles — Route `/doc-quality`
+- [ ] `UIR-NAV-006` Admin sidebar group only for admin role — Route `/`
+- [ ] `UIR-NAV-009` Unknown case id shows not-found with back button — Route `/case/unknown-id`
+- [ ] `UIR-NAV-010` Sidebar language button toggles DE/EN immediately — Route `/`
+- [ ] `UIR-NAV-014` Sidebar user row opens the account page — Route `/account`
+- [ ] `UIR-NAV-015` Case search "Fall öffnen (Pseudonym)" in the sidebar on every page — Route `/`
+- [ ] `UIR-QUAL-001` Kohorte scope dropdown restricts the review set — Route `/quality`
+- [ ] `UIR-QUAL-002` Per-cohort quality-check checklist persists — Route `/quality`
+- [ ] `UIR-QUAL-003` Cohort checks use live global thresholds — Route `/settings`
+- [ ] `UIR-QUAL-004` Time-range bar scopes the population — Route `/quality`
+- [ ] `UIR-QUAL-006` Centre chip multi-select narrows the view — Route `/quality`
+- [ ] `UIR-QUAL-008` Pseudonym search narrows the case list — Route `/quality`
+- [ ] `UIR-QUAL-009` Prüfstatus filter on the case list — Route `/quality`
+- [ ] `UIR-QUAL-011` Case list therapy badges in their own colour family — Route `/quality`
+- [ ] `UIR-QUAL-012` URL params seed filters and open the panel — Route `/quality?crt=implausible`
+- [ ] `UIR-QUAL-013` Ausgeschlossene anzeigen reveals excluded cases — Route `/quality`
+- [ ] `UIR-QUAL-014` CSV export of the filtered list — Route `/quality`
+- [ ] `UIR-QUAL-015` Clicking a case opens its review detail panel — Route `/quality`
+- [ ] `UIR-QUAL-016` Selecting a case records a Weitermachen entry — Route `/quality`
+- [ ] `UIR-QUAL-017` Case detail header content and links — Route `/quality`
+- [ ] `UIR-QUAL-018` Therapy classification with gap days in header — Route `/quality?therapy=breaker`
+- [ ] `UIR-QUAL-019` Exclude / include a case from analyses — Route `/quality`
+- [ ] `UIR-QUAL-020` Measurement and OCT tabs in the case detail — Route `/quality`
+- [ ] `UIR-QUAL-021` Filter chips Alle / Nur auffällige / Offen — Route `/quality?crt=implausible`
+- [ ] `UIR-QUAL-022` Measurement table with six fixed columns — Route `/quality`
+- [ ] `UIR-QUAL-023` Anomalous and missing values highlighted inline — Route `/quality?crt=implausible`
+- [ ] `UIR-QUAL-024` Status pill vocabulary with legend tooltips — Route `/quality`
+- [ ] `UIR-QUAL-025` Fortschritt line counts judged values — Route `/quality`
+- [ ] `UIR-QUAL-026` Per-row Bestätigen with tooltip and reset — Route `/quality`
+- [ ] `UIR-QUAL-027` Only Bestätigen and Fehler melden row actions — Route `/quality?status=flagged`
+- [ ] `UIR-QUAL-028` Bulk confirm skips anomalous and judged rows — Route `/quality?crt=implausible`
+- [ ] `UIR-QUAL-029` Fehler melden dialog with error-type select — Route `/quality`
+- [ ] `UIR-QUAL-030` Annotation column shows flag content, wraps inside — Route `/quality`
+- [ ] `UIR-QUAL-031` Annotation survives confirm; no placeholders — Route `/quality`
+- [ ] `UIR-QUAL-032` Multiple flags on one parameter are independent — Route `/quality`
+- [ ] `UIR-QUAL-033` Resolved flag shown as Behoben with upstream note — Route `/quality`
+- [ ] `UIR-QUAL-034` Read-only Fallstatus & Prüfprotokoll log — Route `/quality`
+- [ ] `UIR-QUAL-035` Als geprüft markieren / Prüfung aufheben — Route `/quality`
+- [ ] `UIR-QUAL-037` Case list rows show status icon, pseudonym and centre — Route `/quality`
+- [ ] `UIR-SET-001` Einstellungen reachable only by administrators — Route `/settings`
+- [ ] `UIR-SET-002` "YAML exportieren" downloads current settings.yaml — Route `/settings`
+- [ ] `UIR-SET-003` Successful save shows "Einstellungen gespeichert" for 3 s — Route `/settings`
+- [ ] `UIR-SET-004` Failed save shows red error banner — Route `/settings`
+- [ ] `UIR-SET-007` 2FA switch saves immediately, amber warning while off — Route `/settings`
+- [ ] `UIR-SET-008` 2FA setting change is recorded in the Protokoll — Route `/audit`
+- [ ] `UIR-SET-009` Per-user TOTP enrollment with QR and recovery codes — Route `/settings`
+- [ ] `UIR-SET-010` Per-user TOTP can be disabled with a code — Route `/settings`
+- [ ] `UIR-SET-011` Session section shows token lifetime fields only — Route `/settings`
+- [ ] `UIR-SET-012` Session lifetime inputs validate live, Save disabled — Route `/settings`
+- [ ] `UIR-SET-013` Therapy thresholds editable with defaults 120/365 — Route `/settings`
+- [ ] `UIR-SET-014` Therapy thresholds require 0 < t < t' — Route `/settings`
+- [ ] `UIR-SET-015` "Auf Standardwerte zurücksetzen" restores defaults — Route `/settings`
+- [ ] `UIR-SET-016` Clinical thresholds editable with defaults — Route `/settings`
+- [ ] `UIR-SET-017` Clinical thresholds show inline validation error — Route `/settings`
+- [ ] `UIR-SET-018` Plausibility ranges editable with defaults — Route `/settings`
+- [ ] `UIR-SET-019` Plausibility ranges require min < max — Route `/settings`
+- [ ] `UIR-SET-020` Plausibility ranges feed Dokumentationsqualität — Route `/doc-quality`
+- [ ] `UIR-SET-021` Data source choice, Blaze URL and "Verbindung testen" — Route `/settings`
+- [ ] `UIR-SET-023` Issues section shows count, export disabled at zero — Route `/settings`
+- [ ] `UIR-THEME-001` Theme menu offers Hell, Dunkel, System with active marked — Route `/`
+- [ ] `UIR-THEME-007` Dark mode restyles all Analyse charts and raw-data preview — Route `/analysis?tab=trajectories`
+- [ ] `UIR-THEME-008` Dark mode restyles case view header, charts and cards — Route `/case/:caseId`
+- [ ] `UIR-THEME-009` Dark mode restyles quality and doc-quality pages — Route `/quality`
+- [ ] `UIR-THEME-010` Every page fully German by default, fully English after switch — Route `/`
+- [ ] `UIR-THEME-011` Language switch keeps current page and state — Route `/doc-quality`
+- [ ] `UIR-THEME-013` Text in Inter Variable, data numbers in JetBrains Mono — Route `/`
+- [ ] `UIR-TRAJ-001` Metric tablist Visus/CRT/Behandlungsintervall/Responder via ?metric= — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-002` Header buttons Kohorten vergleichen and Diagramm-Anzeige — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-003` Visus shows four summary cards above three panels OD/OS/combined — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-004` Computing status shown; no blank cards; controls stay responsive — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-005` Heavy cohorts mount panels one at a time with placeholders — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-006` First visit defaults to X-axis days and Y-metric Δ from baseline — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-007` Every panel shows Y- and X-axis titles matching metric and mode — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-008` Drag-to-zoom and Brush with "Zoom zurücksetzen" (Plotly modebar removed) — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-009` Panel has role=img aria-label with count and drill-down hint — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-010` Settings drawer offers axis, Y-mode, layer and grid controls — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-011` Settings drawer focuses first radio on open and closes on Escape — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-012` Settings drawer shows no-controls note for Behandlungsintervall — Route `/analysis?tab=trajectories&metric=interval`
+- [ ] `UIR-TRAJ-013` Settings drawer shows responder-threshold input for Responder — Route `/analysis?tab=trajectories&metric=responder`
+- [ ] `UIR-TRAJ-014` Auf Standard zurücksetzen restores axis, Y, grid and layer defaults — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-015` Layer toggles add/remove traces in place on all panels — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-017` Empty states for no cohort, no visus data and no CRT data — Route `/analysis?tab=trajectories&cohort=does-not-exist`
+- [ ] `UIR-TRAJ-018` Large cohorts default scatter and per-patient curves off with note — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-019` Layer toggles survive metric-tab and compare-selection changes — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-021` Scatter and individual curves render the full cloud (SVG, no cap) — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-022` Repeated toggles and tab switches keep all panels rendering — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-023` Patient tooltip shows the hovered point and names the click action — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-024` Exactly one tooltip; heading names the x-axis, rows name the series — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-025` Hovered scatter point gets an enlarged ringed highlight marker — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-026` Hovering a per-patient line thickens it and shows patient tooltip — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-027` Line hover and emphasis along the whole curve, tooltip names the nearest measurement — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-028` Click a scatter point opens that patient's Fallansicht — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-029` Click an individual curve opens that patient's case — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-030` Drill-down is disabled in cross-cohort compare mode — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-031` Compare drawer lists saved cohorts, locks primary, max 4, subgroups — Route `/analysis?tab=trajectories&cohort=<savedId>`
+- [ ] `UIR-TRAJ-032` Compare drawer keeps any non-empty selection and stays interactive — Route `/analysis?tab=trajectories&cohorts=<id1>,<id2>`
+- [ ] `UIR-TRAJ-033` ≥2 cohorts enter cross mode with one coloured median per cohort — Route `/analysis?tab=trajectories&cohorts=<id1>,<id2>`
+- [ ] `UIR-TRAJ-034` Compare mode renders scatter and curves per cohort colour, opt-in — Route `/analysis?tab=trajectories&cohorts=<id1>,<id2>`
+- [ ] `UIR-TRAJ-035` ?compare=open auto-opens the compare drawer — Route `/analysis?tab=trajectories&compare=open`
+- [ ] `UIR-TRAJ-036` Behandlungsintervall histogram with eye toggle and median text — Route `/analysis?tab=trajectories&metric=interval`
+- [ ] `UIR-TRAJ-037` Interval histogram groups bars per cohort with legend in cross mode — Route `/analysis?tab=trajectories&metric=interval&cohorts=<id1>,<id2>`
+- [ ] `UIR-TRAJ-038` Responder view: grouped bars, overlay, per-cohort small multiples — Route `/analysis?tab=trajectories&metric=responder`
+- [ ] `UIR-TRAJ-039` Responder ℹ tooltip states the responder definition — Route `/analysis?tab=trajectories&metric=responder`
+- [ ] `UIR-TRAJ-040` Rohdaten anzeigen table with CSV export per metric — Route `/analysis?tab=trajectories&metric=crt`
+- [ ] `UIR-TRAJ-041` Dark mode uses lighter eye colours and light axis/legend text — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-042` Header names the active cohort with patient and case count — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-043` Visible single-case hint above the Verläufe charts follows the layer state — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-044` Help dialog "Hilfe zu Verläufen" explains the Verläufe tab — Route `/analysis?tab=trajectories`
+- [ ] `UIR-TRAJ-045` Rounded axis ticks, curves clipped to the plot area, locale number format in all analysis charts — Route `/analysis?tab=trajectories`
+
+## Not covered by this checklist
+
