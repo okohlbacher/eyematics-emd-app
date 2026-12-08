@@ -93,7 +93,6 @@ Feature: Z0-P23 Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen
     And the same quantity uses the same colour in all three views
     And on "Verläufe" the median of a cohort has the same colour in the panels "OD", "OS" and "OD+OS"
     And with the theme "Dunkel" the median stays clearly visible on the card background (a lighter shade of the same colour is allowed)
-    And the same quantity uses the same colour in all three views
 
   # Added by NF on 2026-11-23 (drafted_by: ai-assisted) from the /useavibe-release 0 browser pass on emd-smoke built
   # from c6edd3b: regressions of the Recharts migration in Verläufe (D1–D3) and the number format across the three
