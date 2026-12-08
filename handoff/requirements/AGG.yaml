@@ -339,10 +339,10 @@ requirements:
       expect: "Six bins labelled \"<200\", \"200–250\", \"250–300\", \"300–350\", \"350–400\", \">400\"; bars have visible heights proportional to counts; the tooltip reads \"Messungen: <N>\"."
     notes: "Rendering height cannot be verified statically; this is a plain BarChart (not the cohort-overlay histogram where the Recharts height-0 regression was observed in Fallansicht), so the browser check is the only guard. computeCrtDistribution has no unit test and is stubbed to [] in tests/AnalysisPage.test.tsx."
   - id: UIR-AGG-015
-    title: "Age vs. visus scatter with median line and ascending axis"
-    statement: "The \"Aggregiert\" tab shows an \"Alter vs. Visus (letzter Messwert)\" scatter with one point per case, a monotonically ascending age x-axis and a dashed red \"Median: x.xx\" reference line."
+    title: "Age vs. visus scatter in the cohort colour with median line and ascending axis"
+    statement: "The \"Aggregiert\" tab shows an \"Alter vs. Visus (letzter Messwert)\" scatter with one point per case in the colour of its cohort (the same colour the cohort has on \"Verläufe\"; one colour per cohort in compare mode), a monotonically ascending age x-axis and a dashed red \"Median: x.xx\" reference line (amended per Z0 round 1 Z0-R1-F2, team decision NF 2026-12-08: Z0-P23 'the same quantity uses the same colour' supersedes the fixed orange points)."
     status: implemented
-    sources: ["EMDREQ-ANL-003 / N02.10 (docs/Anforderungsabgleich.md: Umgesetzt)", "manual: docs/Benutzerhandbuch.md §5.1", "uat: v1.10 ANL-003", "code: src/pages/AnalysisPage.tsx:284-302,668-700"]
+    sources: ["EMDREQ-ANL-003 / N02.10 (docs/Anforderungsabgleich.md: Umgesetzt)", "manual: docs/Benutzerhandbuch.md §5.1", "uat: v1.10 ANL-003", "code: src/pages/AnalysisPage.tsx:284-302,668-700", "acceptance: acceptance/Z0/Z0-P23.feature (Gleiche Kohortenfarben in Aggregiert und Verläufe; Einheitliches Erscheinungsbild der Diagramme)"]
     evidence:
       - "src/pages/AnalysisPage.tsx:284-294 — ageVisusScatter: latest LOINC_VISUS per case → {age, visus}, cases without visus skipped, sorted ascending by age"
       - "src/pages/AnalysisPage.tsx:296-302 — medianVisus over the scatter points"
@@ -352,12 +352,12 @@ requirements:
     browser:
       route: "/analysis?tab=aggregate"
       steps:
-        - "Open /analysis as admin and locate the full-width card \"Alter vs. Visus (letzter Messwert)\"."
+        - "Open /analysis as admin and locate the full-width card \"Alter vs. Visus (letzter Messwert)\"; note the colour of the active cohort on \"Verläufe\"."
         - "Read the x-axis ticks from left to right (unit \"J.\")."
         - "Locate the dashed red horizontal line and its label in the top-right."
         - "Hover a point and read the tooltip."
-      expect: "Orange points; x-axis ages increase strictly left to right; a dashed red line labelled \"Median: 0.xx\" is drawn; the tooltip shows \"Alter: <n> J.\" and \"Visus: <v>\"."
-    notes: "One point per case (cases without a visus observation are skipped). Not asserted by tests (recharts stubbed)."
+      expect: "Points in the colour of the active cohort, the same colour as its median on \"Verläufe\" (in compare mode each cohort's points in its own colour); x-axis ages increase strictly left to right; a dashed red line labelled \"Median: 0.xx\" is drawn; the tooltip shows \"Alter: <n> J.\" and \"Visus: <v>\"."
+    notes: "One point per case (cases without a visus observation are skipped). Not asserted by tests (recharts stubbed). Amended 2026-12-08 (Z0-R1-F2): point colour follows the cohort colour instead of fixed orange #f59e0b. Evidence lines predate the Z0-P23 Recharts/compare changes (Scatter fill #f59e0b, line numbers) and are to be re-pointed after the Z0-P23 follow-up fix."
   - id: UIR-AGG-016
     title: "Comparison on Aggregiert: button, drawer and every chart per cohort"
     statement: "The \"Aggregiert\" tab has the \"Kohorten vergleichen\" button and drawer of Verläufe (shared ?cohorts= selection); with ≥2 cohorts (max 4) it shows a cohort legend \"<Name> (N=<n> Patient:innen)\" and every chart per cohort: centre and CRT as grouped bars, diagnosis as one pie per cohort, visus trend as one line per cohort, age vs. visus as one scatter per cohort (Z0-P23, Q17)."
