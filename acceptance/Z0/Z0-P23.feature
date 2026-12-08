@@ -83,10 +83,16 @@ Feature: Z0-P23 Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen
     Then the chart shows the new state at most "2" s after the click
     And after ticking "Streuband (IQR)" again the chart shows the new state at most "2" s after the click
 
+  # Amended by NF on 2026-12-08 (drafted_by: ai-assisted) after acceptance round 1, finding Z0-R1-F8 (class C),
+  # team decision: "the same quantity" includes the cohort median; the median has one colour in the
+  # OD, OS and OD+OS panels instead of eye colours. Supersedes UIR-TRAJ-041 for the median colour.
   @visual
   Scenario: Einheitliches Erscheinungsbild der Diagramme
     When I compare the chart cards on "Aggregiert", "Verläufe" and in the "Einzelfallansicht"
     Then card frame, title style, grid lines, axis font and tooltip box look the same in all three views
+    And the same quantity uses the same colour in all three views
+    And on "Verläufe" the median of a cohort has the same colour in the panels "OD", "OS" and "OD+OS"
+    And with the theme "Dunkel" the median stays clearly visible on the card background (a lighter shade of the same colour is allowed)
     And the same quantity uses the same colour in all three views
 
   # Added by NF on 2026-11-23 (drafted_by: ai-assisted) from the /useavibe-release 0 browser pass on emd-smoke built
