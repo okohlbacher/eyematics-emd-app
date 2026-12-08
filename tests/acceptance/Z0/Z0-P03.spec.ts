@@ -224,6 +224,8 @@ async function expectIconClearOfAxis(page: Page, context: string, iconName: stri
 }
 
 test('[Z0-P03] Infosymbol verdeckt den Y-Achsentitel nicht', async ({ page }) => {
+  // 12 configurations in one test; ~30 s on the e2e container alone (Z0 deviation 45) → own limit, assertions unchanged.
+  test.setTimeout(60_000);
   for (const locale of ['de', 'en'] as const) {
     if (locale === 'en') {
       await page.evaluate(() => localStorage.setItem('emd-locale', 'en'));
