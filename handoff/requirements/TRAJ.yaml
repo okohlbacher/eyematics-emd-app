@@ -938,10 +938,10 @@ requirements:
       expect: "Step 2: a table with columns Pseudonym, Auge, Datum, 'CRT (µm)', 'Δ CRT (µm)' and a caption '<n> Messzeilen · identisch zum CSV-Export'. Step 3: a file outcomes-crt-YYYY-MM-DD.csv with the same headers and n rows. Step 4: files outcomes-intervals-… (Lücken-Index, Tage (Lücke), Behandlungsdatum) and outcomes-responder-… (Responder-Bucket, Δ Visus (Buchstaben), Messdatum); Visus exports outcomes-cohort-….csv. Step 5: the Einzelfallansicht of that pseudonym opens (header \"Pseudonym\" + the same value); \"Zurück\" returns to Verläufe. The CSV contains plain pseudonyms, no links."
     notes: "Tests cover the Visus variant only; CRT/interval/responder column sets and filenames are verified by code reading. The pseudonym link and the unchanged CSV are covered by tests/acceptance/Z0/Z0-P19.spec.ts (container e2e, 13dfe78). In compare mode the table links work although the chart drill-down is off (Q12 b concerns the charts)."
   - id: UIR-TRAJ-041
-    title: "Dark mode uses lighter eye colours and light axis/legend text"
-    statement: "The trajectory panels use lighter eye colours and light axis, grid and legend text in dark mode."
+    title: "Dark mode uses light axis/legend text; the median keeps one colour across panels"
+    statement: "The trajectory panels use light axis, grid and legend text in dark mode, and the cohort median has the same colour in the OD, OS and OD+OS panels, clearly visible on the dark card (amended per Z0 round 1 Z0-R1-F8, team decision NF 2026-12-08: Z0-P23 'the same quantity uses the same colour' supersedes the earlier per-eye dark median colours)."
     status: implemented
-    sources: ["code: src/components/outcomes/OutcomesPanel.tsx:100-129", "code: src/components/outcomes/palette.ts:46-60"]
+    sources: ["code: src/components/outcomes/OutcomesPanel.tsx:100-129", "code: src/components/outcomes/palette.ts:46-60", "acceptance: acceptance/Z0/Z0-P23.feature (Einheitliches Erscheinungsbild der Diagramme, amended 2026-12-08)"]
     evidence:
       - "src/components/outcomes/OutcomesPanel.tsx:100-101 — useThemeSafe → isDark; 118-129 grid #374151, tick #9ca3af, axisLabel/legend #d1d5db in dark; eyeColors = DARK_EYE_COLORS; 336-359 colours applied to layout font/axes/legend"
       - "src/components/outcomes/palette.ts:54-58 — DARK_EYE_COLORS OD #93c5fd blue-300, OS #fca5a5, OD+OS #c4b5fd"
@@ -954,11 +954,11 @@ requirements:
     browser:
       route: "/analysis?tab=trajectories"
       steps:
-        - "Open Analyse → \"Verläufe\" (Visus) in light mode and note the OD median colour (dark blue) and axis text (dark grey)."
+        - "Open Analyse → \"Verläufe\" (Visus) in light mode and note the median colour and the axis text (dark grey)."
         - "Switch the theme to \"Dunkel\" via the account/theme control."
         - "Look at the OD, OS and combined panels."
-      expect: "OD median becomes light blue (#93c5fd), OS light red, combined light violet; axis titles, tick labels and the 'Median' legend text turn light grey on the dark card background; grid lines are a subtle dark grey."
-    notes: "Cited tests assert the dark palette contrast values and theme tokens, not that OutcomesPanel applies them (Plotly layout is not rendered in jsdom). The palette test title is generated from a template literal (`DARK_EYE_COLORS['OD']=#93c5fd ratio >= 4.5` etc.); the substring 'DARK_EYE_COLORS[' matches all three."
+      expect: "Axis titles, tick labels and the 'Median' legend text turn light grey on the dark card background; grid lines are a subtle dark grey; the median line has the same colour in the OD, OS and combined panels (a lighter shade of that colour in dark mode is allowed) and is clearly visible."
+    notes: "Cited tests assert the dark palette contrast values and theme tokens, not that OutcomesPanel applies them (Plotly layout is not rendered in jsdom). The palette test title is generated from a template literal (`DARK_EYE_COLORS['OD']=#93c5fd ratio >= 4.5` etc.); the substring 'DARK_EYE_COLORS[' matches all three. Amended 2026-12-08 (Z0-R1-F8, class C): the median colour no longer follows the eye; the DARK_EYE_COLORS test remains a palette contrast check and does not evidence the median colour. Evidence lines predate the Z0-P23 Recharts migration and are to be re-pointed after the Z0-P23 follow-up fix."
   - id: UIR-TRAJ-042
     title: "Header names the active cohort with patient and case count"
     statement: "The Verläufe heading names the active cohort with the same text as the analysis header after 'Aktive Kohorte: ' — the saved cohort's name, 'Gefilterte Kohorte · <filter summary>' for an unsaved filtered cohort, or 'Alle Patienten' without a cohort; there is no 'Outcomes' prefix — and the subtitle '<p> Patient:innen · <c> Fälle' (amended per Z0 C4/C5 a after Z0-P04 and Z0-P17, and per Z0 Q27/Q43/Q47 a; the shared analysis header above both tabs names the active cohort, UIR-AGG-004)."
