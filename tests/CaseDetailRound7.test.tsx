@@ -231,7 +231,7 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
   };
 
   // Z0-P23 (C11, Q22, Q32): the <select> is replaced by the always-visible button "Kohorten vergleichen" that opens a
-  // radio panel "Vergleichskohorte wählen" (more cases: tests/CaseCompareSelection.test.tsx).
+  // checkbox panel "Vergleichskohorte wählen", exactly one ticked (Z0 PLAN Q55 a; more cases: tests/CaseCompareSelection.test.tsx).
   it('N11: the button opens a panel listing the patient-containing cohorts (Z0-P23)', () => {
     const { getByRole, getAllByRole } = render(
       <PatientHeader
@@ -243,7 +243,7 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
       />,
     );
     fireEvent.click(getByRole('button', { name: 'outcomesCompareOpenDrawer' }));
-    const radios = getAllByRole('radio') as HTMLInputElement[];
+    const radios = getAllByRole('checkbox') as HTMLInputElement[];
     expect(radios.length).toBe(2);
     expect(radios.find((r) => r.checked)?.getAttribute('aria-label')).toBe('AMD Tübingen (N=42 outcomesComparePatientsUnit)');
   });
@@ -260,7 +260,7 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
       />,
     );
     fireEvent.click(getByRole('button', { name: 'outcomesCompareOpenDrawer' }));
-    expect(getAllByRole('radio').length).toBe(1);
+    expect(getAllByRole('checkbox').length).toBe(1);
   });
 
   it('N10: shows the active cohort label + N only when the overlay is ON', () => {

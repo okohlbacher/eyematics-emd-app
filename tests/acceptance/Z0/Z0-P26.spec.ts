@@ -8,7 +8,7 @@
 //   = each entry reads "<Name> (N=<n> Patient:innen)" with the n of the drawer option.
 // - "the diagnosis chart shows 2 cohorts" = 2 [data-cohort-series] groups in data-testid "compare-diagnosis".
 // - "Alle Patienten" = the included cases (accessible cases minus the user's exclusions, Q23). The case view's
-//   selector "Vergleichskohorte wählen" (aside opened by "Kohorten vergleichen") lists it as its first radio option.
+//   selector "Vergleichskohorte wählen" (aside opened by "Kohorten vergleichen") lists it as its first checkbox option (Z0 PLAN Q55 a).
 import type { APIRequestContext, Locator, Page } from '@playwright/test';
 
 import { apiToken, bearer } from '../../acceptance-at/helpers';
@@ -134,7 +134,7 @@ test('[Z0-P26] Grundgesamtheit im Vergleich nutzt die Fälle aller berechtigten 
   await page.waitForURL(/\/case\//);
   await compareButton(page).click();
   const caseDrawer = page.getByRole('complementary', { name: 'Vergleichskohorte wählen', exact: true });
-  await expect(caseDrawer.getByRole('radio').first()).toBeVisible();
+  await expect(caseDrawer.getByRole('checkbox').first()).toBeVisible();
   const caseLabel = await optionRow(caseDrawer, 'Alle Patienten').locator('[data-compare-option-label]').innerText();
   expect(countOf(caseLabel, 'Alle Patienten')).toBe(analysisN);
 });
