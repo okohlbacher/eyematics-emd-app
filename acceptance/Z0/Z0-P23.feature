@@ -70,10 +70,14 @@ Feature: Z0-P23 Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen
     And it allows exactly "1" comparison cohort at a time
     And it lists only cohorts that contain this case, plus "Alle Patienten"
 
+  # Amended by NF on 2026-12-08 (drafted_by: ai-assisted) after acceptance round 1, finding Z0-R1-F1, PLAN Q55 a,
+  # Q56 b, Q57 a: checkboxes in all three views (exactly one ticked in the case view); headings and hints per Q56/Q57.
   @visual
   Scenario: Einheitliches Erscheinungsbild der Kohortenauswahl
     When I compare the comparison selection on "Aggregiert", "Verläufe" and in the "Einzelfallansicht"
-    Then panel layout, checkbox or radio style, colour swatches and the hint text look the same in all three views
+    Then panel layout, checkbox style, colour swatches, option format and order look the same in all three views
+    And the hint reads "Bis zu 4 Kohorten auswählen" on "Aggregiert" and "Verläufe" and "Genau 1 Kohorte auswählen (Kohorten, die diesen Fall enthalten)" in the "Einzelfallansicht"
+    And with the theme "Dunkel" the panel background is dark and every option label is clearly readable in all three views
 
   Scenario: Verläufe bleiben bei großen Kohorten bedienbar
     Given I open the cohort analysis without choosing a cohort, so that it shows "Alle Patienten"
