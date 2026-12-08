@@ -48,7 +48,7 @@ vi.mock('recharts', async (importOriginal) => {
   };
 });
 
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { cleanup, fireEvent, render, within } from '@testing-library/react';
 
 import ClinicalParametersRow from '../src/components/case-detail/ClinicalParametersRow';
 import PatientHeader from '../src/components/case-detail/PatientHeader';
@@ -232,8 +232,9 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
 
   // Z0-P23 (C11, Q22, Q32): the <select> is replaced by the always-visible button "Kohorten vergleichen" that opens a
   // checkbox panel "Vergleichskohorte wählen", exactly one ticked (Z0 PLAN Q55 a; more cases: tests/CaseCompareSelection.test.tsx).
+  // Checkboxes are counted inside the panel only: the "Kohorten-Referenz anzeigen" toggle is a checkbox too.
   it('N11: the button opens a panel listing the patient-containing cohorts (Z0-P23)', () => {
-    const { getByRole, getAllByRole } = render(
+    const { getByRole } = render(
       <PatientHeader
         {...headerBase}
         {...overlayProps}
@@ -243,13 +244,13 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
       />,
     );
     fireEvent.click(getByRole('button', { name: 'outcomesCompareOpenDrawer' }));
-    const radios = getAllByRole('checkbox') as HTMLInputElement[];
+    const radios = within(getByRole('complementary', { name: 'overlayCohortSelectorLabel' })).getAllByRole('checkbox') as HTMLInputElement[];
     expect(radios.length).toBe(2);
     expect(radios.find((r) => r.checked)?.getAttribute('aria-label')).toBe('AMD Tübingen (N=42 outcomesComparePatientsUnit)');
   });
 
   it('N11: shows the button even with a single option ("Alle Patienten" only, Z0-P23)', () => {
-    const { getByRole, getAllByRole } = render(
+    const { getByRole } = render(
       <PatientHeader
         {...headerBase}
         overlayCohortOptions={[{ id: '__all_patients__', label: 'overlayCohortAllPatients', patientCount: 120 }]}
@@ -260,7 +261,7 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
       />,
     );
     fireEvent.click(getByRole('button', { name: 'outcomesCompareOpenDrawer' }));
-    expect(getAllByRole('checkbox').length).toBe(1);
+    expect(within(getByRole('complementary', { name: 'overlayCohortSelectorLabel' })).getAllByRole('checkbox').length).toBe(1);
   });
 
   it('N10: shows the active cohort label + N only when the overlay is ON', () => {
