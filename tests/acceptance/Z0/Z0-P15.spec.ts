@@ -5,7 +5,9 @@
 //   patients); the precondition is asserted via the measured Visus dots of the first chart (as in Z0-P23).
 // - "the second chart" = the chart card directly after the row holding the first chart (data-testid
 //   "visus-crt-chart"); "titled" = the full text of that card's h3 heading (the info icon has no text content).
-// - "I tick 'Kohorten-Referenz anzeigen'" = the header checkbox with that accessible name (as in Z0-P23).
+// - "I click 'Kohorten vergleichen' and tick 'Alle Patienten'" = the header button of that name and the checkbox of the
+//   option "Alle Patienten (N=…)" in its panel "Vergleichskohorte wählen" (Z0 PLAN Q61 a, Q63; the header checkbox
+//   "Kohorten-Referenz anzeigen" is removed, C18). "Without comparison" = no option ticked (Q62 a).
 // - "the UI language is English" = locale 'en' (localStorage `emd-locale`, as in Z0-P03/P05/P13) followed by a reload.
 // - @visual proxy (full check in the browser pass): with the overlay on, the legend entries (`li` of the custom
 //   legend) and the axis titles (`.recharts-label`) of the second chart equal the pre-change strings (added by the
@@ -38,6 +40,15 @@ async function openCaseWithVisusSeries(page: Page): Promise<void> {
   await expect(chart.locator('circle[r="4"][fill="#10b981"]').nth(1)).toBeAttached();
 }
 
+async function compareWithAllPatients(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Kohorten vergleichen', exact: true }).click();
+  const panel = page.getByRole('complementary', { name: 'Vergleichskohorte wählen', exact: true });
+  const box = panel.locator('label').filter({ hasText: /^Alle Patienten \(N=/ }).getByRole('checkbox');
+  await box.check();
+  await expect(box).toBeChecked();
+  await page.keyboard.press('Escape');
+}
+
 function secondChartTitle(page: Page): Locator {
   const card = page.getByTestId('visus-crt-chart').locator('xpath=../..').locator('xpath=following-sibling::div[1]');
   return card.locator('xpath=./h3');
@@ -49,29 +60,26 @@ test.beforeEach(async ({ page, loginAs }) => {
 });
 
 test('[Z0-P15] Vollständiger Titel ohne Kohortenvergleich', async ({ page }) => {
-  const box = page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true });
-  await expect(box).not.toBeChecked();
+  // No comparison: nothing ticked when the case opens (Q62 a), so no cohort-reference legend entry.
+  await expect(page.getByRole('button', { name: 'Kohorten vergleichen', exact: true })).toBeVisible();
+  await expect(page.locator('.recharts-legend-wrapper li').filter({ hasText: /^\s*Kohorte/ })).toHaveCount(0);
   await expect(secondChartTitle(page)).toHaveText(TITLE_DE);
 });
 
 test('[Z0-P15] Vollständiger Titel mit Kohortenvergleich', async ({ page }) => {
-  const box = page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true });
-  await box.check();
-  await expect(box).toBeChecked();
+  await compareWithAllPatients(page);
   await expect(secondChartTitle(page)).toHaveText(TITLE_DE);
 });
 
 test('[Z0-P15] Englische Oberfläche', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('emd-locale', 'en'));
   await page.reload();
-  await expect(page.getByRole('checkbox', { name: 'Show cohort reference', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Compare cohorts', exact: true })).toBeVisible();
   await expect(secondChartTitle(page)).toHaveText(TITLE_EN);
 });
 
 test('[Z0-P15] Legende und Achsenbeschriftung bleiben unverändert', async ({ page }) => {
-  const box = page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true });
-  await box.check();
-  await expect(box).toBeChecked();
+  await compareWithAllPatients(page);
   const chart = secondChartTitle(page).locator('xpath=..');
   const legend = chart.locator('ul li');
   await expect(legend).toHaveCount(LEGEND_WITH_OVERLAY_DE.length);
