@@ -922,6 +922,110 @@ The Z0-P26 session (base fcd21f4) found its scenario-5 test green before any fix
 - **Q60 (Z0-P26 scenario 5):** a) read "switch" as tick first, then untick, without changing the .feature; b) spell out the order in the scenario and re-freeze.
   Answer: b) (NF, 2026-12-09). The scenario names the order: tick "Alle Patienten" first, then untick "Vergleichskohorte". The session's fix proposal (zIndex per series following the descending-N order of Q44 a, colours and legend unchanged) stays within Q44 a; not binding.
 
+### Follow-up questions (round 18, 2026-12-09, from the closed acceptance round 2; addendum after approval)
+Acceptance round 2 (`acceptance-rounds/Z0/round-2/`, closed in 9994fcd) left two findings: Z0-R2-F1 (class C, item Z0-P23/S10) and Z0-R2-F5 (class A, item Z0-P26/S4). The class-D defects Z0-R2-D1…D19 (`findings/defects.md`) go to the AT defect track and are not planned here. Code opened for this round: `src/components/case-detail/PatientHeader.tsx:225-293`, `src/pages/CaseDetailPage.tsx:58-67` (grep lines), `src/pages/AnalysisPage.tsx:440-449, 700-716`, `src/utils/aggregateDistributions.ts:72-81`, `tests/acceptance/Z0/Z0-P26.spec.ts:140-180`, `tests/CaseDetailRound5.test.tsx:285-313`, `tests/CaseDetailRound7.test.tsx:201-221`, `tests/AnalysisPage.test.tsx:188-198`, `handoff/requirements/CASE.yaml:210-240`, `handoff/requirements/AGG.yaml:341-392`, `docs/Pflichtenheft.md:704-714`, and the screenshot `acceptance-rounds/Z0/round-2/manual-run/Z0-P26-S4.jpg`.
+
+**Z0-R2-F1 (Z0-P23/S10, class C): two controls for one comparison in the case view**
+- Observed in code: the case view has two independent states. `showCohortReference` is the header checkbox "Kohorten-Referenz anzeigen" (`PatientHeader.tsx:242-259`, off by default). `overlayCohortId` is the comparison cohort chosen in the drawer (`PatientHeader.tsx:266-280`: `maxSelections={1}`; `onChange` ignores an empty selection, so the ticked cohort cannot be unticked, per Q55 a). Choosing a cohort while the checkbox is off changes nothing visible. The "Aktiver Vergleich" label (`:286-295`) appears only when the checkbox is on.
+- Class C means the frozen criteria hold the redundant control. The checkbox is named in `acceptance/Z0/Z0-P15.feature:14, 23` (S2, S4) and `acceptance/Z0/Z0-P23.feature:51` (S7, "with 'Kohorten-Referenz anzeigen' ticked").
+- Registry: UIR-CASE-012 (`CASE.yaml:214-240`) states the header checkbox, off by default, as the rightmost element. Its mapped tests assert exactly that: `tests/CaseDetailRound5.test.tsx:285-313` (aria-label `cohortReferenceToggle`, toggle callback, omitted without handler) and `tests/CaseDetailRound7.test.tsx:201-221` (checkbox is the last element of the cluster). Removing or moving the checkbox makes UIR-CASE-012 untrue and these tests red, so it is a conflict (C18).
+- Browser steps of these entries tick the checkbox (`grep` hits, line of the hit, not re-read one by one): UIR-CASE-013 (`CASE.yaml:256`), -014 (`:276`), -018 (`:359`), -025 (`:495`), -029 (`:581`), -030 (`:586`), -031 (`:627`), -032 (`:646`), -033 (`:669`), -034 (`:687`), -035 (`:710`), -037 (`:747`), -039 (`:783`), -041 (`:828`), -043 (`:870`), -045 (`:917`), -056 (`:1106`); UIR-THEME-007/-008 (`THEME.yaml:176, 197`); UIR-TRAJ-045 (`TRAJ.yaml:1044`). Under Q61 a or b their steps need rewording; the expectations themselves do not change.
+- Session tests that locate the checkbox by role: `tests/acceptance/Z0/Z0-P15.spec.ts:52, 58, 72`; `tests/acceptance/Z0/Z0-P23.spec.ts:375, 1137-1162` (Z0-R1-F4, the checkbox stays ticked on a change of case, UIR-CASE-018), `:1176`. A grep over `tests/` found no AT spec (`tests/acceptance-at/`) that names the checkbox; not verified otherwise.
+- EMDREQ-FALL-006 (`Pflichtenheft.md:704-714`, Must) only requires that a case can be shown against aggregated cohort values; every option below keeps it.
+- REG `src/components/case-detail/PatientHeader.tsx src/pages/CaseDetailPage.tsx src/components/outcomes/CohortCompareDrawer.tsx src/components/outcomes/outcomesViewStatePersist.ts src/i18n/translations.ts`; the fix session re-runs it.
+- Test approach: Playwright in `tests/acceptance/Z0/Z0-P23.spec.ts`, titled after the amended or new scenario; DE and EN. Synthetic data: case EM-UKA-0001 (`/case/pat-uka-001`) of "Testkohorte", as in the finding. Visibility of the overlay is checked through the legend entry "Kohorten-Median Visus" (`translations.ts:1283`) of the Visus/CRT chart. Size M (a, b), S (c).
+
+- **Q61 (F1 → Z0-P23 S10, Z0-P15 S2/S4):** How many controls does the case view keep?
+  a) One control: the checkbox is removed. Ticking a cohort in the drawer shows its reference; unticking it (allowed again, which changes Q55 a "the ticked one cannot be unticked") removes the reference.
+  b) One entry point: the checkbox moves from the header into the drawer, as its first row "Kohorten-Referenz anzeigen" above the cohort list; ticking a cohort also switches the reference on. The accessible name stays, so the P15/P23 steps still read literally, but the tests have to open the drawer first.
+  c) Keep both controls, coupled: choosing a cohort in the drawer also ticks the checkbox. Smallest change, but two controls remain.
+  d) No change in Z0: close F1 as accepted with a backlog entry for Z1 (the finding notes that none exists).
+  For a and b: C18 applies, and `acceptance/Z0/Z0-P15.feature` (S2, S4) and `Z0-P23.feature` (S7, S10) must be amended and re-frozen. For c: a new scenario is needed, otherwise the fix session is green before the fix.
+  Answer: a) (NF, 2026-12-09). The checkbox "Kohorten-Referenz anzeigen" is removed. Ticking a cohort in the panel shows its reference, and unticking it removes the reference. Q55 a "the ticked one cannot be unticked" is superseded; "at most one ticked" still applies.
+- **Q62 (F1, only for Q61 a or b):** What is the state when a case is opened, and what happens on a change of case? Today the reference is off by default (UIR-CASE-012), "Alle Patienten" is the preselected cohort (`CaseDetailPage.tsx:67`), and on a change of case the cohort resets while the checkbox stays ticked (UIR-CASE-018, Z0-R1-F4, `Z0-P23.spec.ts:1137-1162`). Options: a) no cohort ticked and no reference when a case opens; a cohort chosen by the user stays chosen on a change of case if the new case belongs to it, otherwise "Alle Patienten"; b) "Alle Patienten" ticked, reference on, when a case opens (changes "off by default"); c) another rule.
+  Answer: a), recommended in the plan session and adopted by NF (2026-12-09). Reasons: the case keeps today's default "no reference" (UIR-CASE-012 "off by default"), and a comparison the user switched on stays on across cases, as Z0-R1-F4 decided for the checkbox. When a case opens without an earlier choice, no cohort is ticked. On a change of case, the ticked cohort stays if the new case belongs to it, otherwise "Alle Patienten" is ticked (comparison stays on); nothing ticked stays nothing ticked. Highlights still reset (UIR-CASE-018).
+- **Q63 (F1, scenario text):** Draft for Q61 a, as an amendment of Z0-P23 S10 (DE UI; the EN variant uses "Compare cohorts", "Show cohort reference", "Cohort median visual acuity"):
+  ```gherkin
+  Scenario: Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte
+    Given I open the "Einzelfallansicht" of a case of "Testkohorte"
+    Then the header shows no checkbox "Kohorten-Referenz anzeigen"
+    When I click "Kohorten vergleichen"
+    Then the same selection panel as on "Verläufe" opens
+    And it allows at most "1" comparison cohort at a time
+    And it lists only cohorts that contain this case, plus "Alle Patienten"
+    When I tick "Testkohorte"
+    Then the chart "Visusverlauf und Netzhautdicke (CRT)" shows the legend entry "Kohorten-Median Visus"
+    When I untick "Testkohorte"
+    Then no chart of the case shows a cohort reference
+  ```
+  For Q61 b, the second step reads "Then the header shows no checkbox … and the panel has the checkbox 'Kohorten-Referenz anzeigen' as its first row". Z0-P15 S2/S4 and Z0-P23 S7 replace "I tick 'Kohorten-Referenz anzeigen'" with "I compare with 'Alle Patienten'". Agree, or other wording?
+  Answer: as drafted, extended by the Q62 a steps; recommended in the plan session and adopted by NF (2026-12-09). Wording for the re-freeze (the operator writes `acceptance/`):
+  ```gherkin
+  Scenario: Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte
+    Given I open the "Einzelfallansicht" of a case of "Testkohorte"
+    Then the header shows no checkbox "Kohorten-Referenz anzeigen"
+    And no chart of the case shows a cohort reference
+    When I click "Kohorten vergleichen"
+    Then the same selection panel as on "Verläufe" opens
+    And no cohort is ticked
+    And it allows at most "1" comparison cohort at a time
+    And it lists only cohorts that contain this case, plus "Alle Patienten"
+    When I tick "Testkohorte"
+    Then the chart "Visusverlauf und Netzhautdicke (CRT)" shows the legend entry "Kohorten-Median Visus"
+    When I open the "Einzelfallansicht" of another case of "Testkohorte"
+    Then "Testkohorte" is still ticked and its reference is shown
+    When I untick "Testkohorte"
+    Then no chart of the case shows a cohort reference
+  ```
+  - Z0-P15 S2 and S4: "When I tick 'Kohorten-Referenz anzeigen'" becomes "When I click 'Kohorten vergleichen' and tick 'Alle Patienten'".
+  - Z0-P23 S7 (`Z0-P23.feature:51`): "with 'Kohorten-Referenz anzeigen' ticked" becomes "with 'Testkohorte' ticked in 'Kohorten vergleichen'".
+  - EN wording in the test only: "Compare cohorts", "All patients", "Cohort median visual acuity".
+
+**Z0-R2-F5 (Z0-P26/S4, class A): cohort points hidden where a point belongs to several cohorts**
+- Observed in code: the series are drawn in descending N (`AnalysisPage.tsx:710-715`, Q44 a, zIndex per rank for Q59/Q60). `ageVisusOf` (`aggregateDistributions.ts:72-81`) gives each case exactly one point (integer age, latest visus). "Alle Patienten" contains every case of "Testkohorte" (Q23), so every "Testkohorte" point lies exactly on an "Alle Patienten" point of the same size and covers it completely. In the screenshot, orange points ("Alle Patienten") appear only up to about age 70; to the right only green ("Testkohorte") is visible. The chart therefore reads as if "Alle Patienten" had no patients above that age. The tooltip (`AnalysisPage.tsx:440-449`) shows age and visus only, not the cohort.
+- The frozen S4 passes as written: "Testkohorte" is drawn on top in its legend colour. `Z0-P26.spec.ts:140-180` checks the drawing order only. T1's expectation ("also where a point belongs to several cohorts") is not in the scenario, so as in Q59/Q60 a fix session would find no red test without an amended scenario.
+- Which cohort must stay visible is open (Q64). With 2 cohorts, the covered one is "Alle Patienten". With 3 or more cohorts, a smaller cohort that overlaps "Testkohorte" (e.g. "Alterskohorte") is drawn on top of it, so points of the base cohort are covered as well.
+- Registry: UIR-AGG-015 (`AGG.yaml:341-360`, "one point per case in the colour of its cohort", tooltip "Alter: <n> J." / "Visus: <v>") and UIR-AGG-016 (`AGG.yaml:361-392`, "age vs. visus as one scatter per cohort"). Options a and b of Q65 keep both statements; option c moves points off their exact age, which makes the x-position no longer the age (conflict with UIR-AGG-015 unless amended). The mapped tests in `tests/AnalysisPage.test.tsx:188-198` only check that `compare-age-visus` exists and are not affected by a, b or c.
+- REG `src/pages/AnalysisPage.tsx src/utils/aggregateDistributions.ts`; the fix session re-runs it.
+- Test approach: Playwright in `tests/acceptance/Z0/Z0-P26.spec.ts`, own test for the new or amended scenario (not registry-mapped, as in Q59 a). For every "Testkohorte" symbol, the "Alle Patienten" symbol at the same data point must keep a visible part: option a compares symbol bounding-box sizes, option b checks fill `none` and a stroke in the cohort colour, option c compares the centres. The visual impression stays @visual (browser pass). Size S.
+
+- **Q64 (F5, meaning):** What must be visible where a point belongs to several cohorts? a) every cohort the point belongs to (with 2 cohorts: "Alle Patienten" too); b) only the base cohort ("Testkohorte"), also under smaller overlapping cohorts; c) other.
+  Answer: a) (NF, 2026-12-09). Every cohort a point belongs to stays visible. With 2 cohorts that includes "Alle Patienten".
+- **Q65 (F5, mechanism):** How is membership in several cohorts made visible?
+  a) Symbol size by drawing rank: larger cohorts are drawn with larger symbols, so an overlapped point shows concentric rings in each member cohort's colour. Keeps Q44 a.
+  b) Outline symbols: all series except the top one are drawn as rings (no fill), so the point below stays visible around the filled one. Keeps Q44 a.
+  c) A small fixed horizontal offset per cohort (dodge). The age position is no longer exact (UIR-AGG-015, see above).
+  d) Semi-transparent points, or e) the tooltip names all cohorts of the point, or f) "Alle übrigen Patienten" (complement) instead of "Alle Patienten". All three were ruled out by the Q44 answer (C19).
+  The legend colours stay unchanged in every option.
+  Answer: a) (NF, 2026-12-09). Symbol size follows the drawing rank: the largest cohort, drawn at the bottom, gets the largest symbol, and each smaller cohort on top gets a smaller one, so an overlapped point shows concentric rings in each member cohort's colour. Positions, colours, the descending-N order (Q44 a) and the tooltip stay unchanged. The concrete sizes are the session's choice, as long as each ring stays visibly distinct at up to 4 cohorts.
+- **Q66 (F5, scope and scenario):** Does the change apply only to "Alter vs. Visus nach Kohorte" (Aggregiert, compare mode), or also to the single-cohort chart "Alter vs. Visus (letzter Messwert)" (`AnalysisPage.tsx:828-835`, one series, so no overlap of cohorts)? Proposed: only the compare chart. Draft of the new scenario for `acceptance/Z0/Z0-P26.feature` (S4 stays @visual):
+  ```gherkin
+  Scenario: Punkte mehrerer Kohorten bleiben im Vergleich sichtbar
+    When I compare "Testkohorte" with "Alle Patienten"
+    Then in the chart "Alter vs. Visus nach Kohorte" every point of "Testkohorte" also shows the point of "Alle Patienten" at the same position in the colour of "Alle Patienten"
+  ```
+  The wording of "also shows" depends on Q64/Q65. Agree?
+  Answer: compare chart only, recommended in the plan session and adopted by NF (2026-12-09). The single-cohort chart has one series and no overlap of cohorts. Wording for the re-freeze, following Q64 a and Q65 a (the operator writes `acceptance/`; S4 stays @visual):
+  ```gherkin
+  Scenario: Punkte mehrerer Kohorten bleiben im Vergleich sichtbar
+    When I compare "Testkohorte" with "Alle Patienten"
+    Then in the chart "Alter vs. Visus nach Kohorte" each point of "Testkohorte" lies inside a larger point of "Alle Patienten" at the same position
+    And the visible ring of that larger point has the colour of "Alle Patienten" in the legend
+  ```
+  Test (`Z0-P26.spec.ts`, own test): for every "Testkohorte" symbol, a symbol of "Alle Patienten" has the same centre and a larger bounding box. Its fill matches the legend swatch of "Alle Patienten". Red before the fix, because both series have the same symbol size today.
+
+- **C18 (F1 → UIR-CASE-012, Z0-P15, Z0-P23):** Q61 a or b contradicts UIR-CASE-012 (`CASE.yaml:214-240`, header checkbox, rightmost, off by default) and its mapped tests (`CaseDetailRound5.test.tsx:285-313`, `CaseDetailRound7.test.tsx:201-221`), Z0-P15 S2/S4 and Z0-P23 S7 (feature lines above), and the session tests that locate the checkbox (`Z0-P15.spec.ts:52, 58, 72`; `Z0-P23.spec.ts:375, 1143, 1162, 1176`). Are UIR-CASE-012 and its mapped tests released for amendment by the operator before the session (O-49 c, as for Q55), and are the browser steps of the UIR entries listed above reworded in the same commit series?
+  Answer: yes, recommended in the plan session and adopted by NF (2026-12-09). Development sessions cannot write `handoff/requirements/`, so the operator does the registry part before the fix session (O-49 c, as for Q55):
+  - UIR-CASE-012 is amended to "no header checkbox; the reference is shown when a cohort is ticked in 'Kohorten vergleichen'; none is ticked when a case opens".
+  - The mapped tests `CaseDetailRound5.test.tsx` (the three "M4" tests, `:285-313`) and `CaseDetailRound7.test.tsx` "orders the cluster … → [cohort toggle]" (`:201-221`) are released. The operator amends them to the new subject, keeping their titles where they still fit (badges left of the "Kohorten vergleichen" button), or replaces them with a reason in the commit body.
+  - UIR-CASE-018 follows Q62 a.
+  - The browser steps of UIR-CASE-013/-014/-025/-029…-045/-056, UIR-THEME-007/-008 and UIR-TRAJ-045 read "pick a cohort in 'Kohorten vergleichen'" instead of "tick 'Kohorten-Referenz anzeigen'". Their expectations are unchanged.
+  - For the session: `tests/acceptance/Z0/Z0-P15.spec.ts` and `tests/acceptance/Z0/Z0-P23.spec.ts` are not registry-mapped (grep over `handoff/requirements/` finds them only in notes, `CASE.yaml:748`, `TRAJ.yaml:1046`). They are released so that the step "tick the checkbox" becomes "tick a cohort in the panel". Assertions stay unchanged, except that the Z0-R1-F4 test (`Z0-P23.spec.ts:1137-1162`) asserts "the cohort stays ticked and the reference is shown" per Q62 a.
+- **C19 (F5 → Q44):** T1's expectation goes beyond the frozen S4 and, for Q65 d/e/f, against the Q44 answer ("a) only … No transparency, no tooltip change"). Q65 a/b/c keep Q44 a. Which answer applies if the two disagree?
+  Answer: Q44 a stays binding, recommended in the plan session and adopted by NF (2026-12-09). Series stay in descending N, with no transparency and no tooltip change, and the comparison is against "Alle Patienten", not its complement. The F5 fix is limited to Q65 a, b or c, and Q65 d/e/f are excluded.
+
+Order: F5 (`/useavibe-fix Z0-P26`) and F1 (`/useavibe-fix Z0-P23`) touch different files (`AnalysisPage.tsx` vs. `PatientHeader.tsx`/`CaseDetailPage.tsx`), so either order works; F5 is smaller and needs no registry release, so it can go first. Each runs in a fresh session after the features are amended and re-frozen and the plan is re-approved. If Q61 d is chosen, only F5 needs a session.
+
 ## Decisions applied from the study team's answers (2026-11-18)
 Settled answers are applied here per problem; they take precedence over the option lists in the problem sections above. Items that are still ambiguous are only referenced (Q20–Q30). Registry and AT amendments that the team approved (C1–C4, C7–C10, C14–C17) are made in the fix session of the problem that triggers them, in the same commit series, and named in the commit body. The registry-mapped Vitest tests named in C4 and C7 are released for amendment by those answers. No registry or test file is changed during planning.
 
@@ -996,3 +1100,4 @@ Settled answers are applied here per problem; they take precedence over the opti
 - Update 2026-12-08 (round 15): the Z0-P23 follow-up session on the round-1 findings blocked on Z0-R1-F1 (S11 vs Q22/S10); answered by NF as Q55 a (checkboxes, exactly one ticked, in the case view), Q56 b (heading kept), Q57 a (one hint pattern) and Q58 a (one session for all findings); UIR-CASE-013 and the released radio tests amended by the operator (O-49 c); feature amended and re-frozen; plan re-approved, follow-up session Z0-P23.
 - Update 2026-12-09 (round 16): the fifth release pre-check found Z0-P26 scenario 4 failing on the switching path; answered by NF as Q59 a; feature amended and re-frozen, plan re-approved, follow-up session Z0-P26. The pie-label finding is pre-existing (class D, defect track after the close).
 - Update 2026-12-09 (round 17): the Z0-P26 session found scenario 5 green before the fix because "switch" allowed the order that rebuilds the chart; answered by NF as Q60 b; scenario 5 states the order, criteria re-frozen, plan re-approved, follow-up session Z0-P26.
+- Update 2026-12-09 (round 18): acceptance round 2 closed with Z0-R2-F1 (class C, Z0-P23/S10: checkbox and drawer as two controls) and Z0-R2-F5 (class A, Z0-P26/S4: points of several cohorts covered). F1 answered (Q61 a; Q62 a, Q63, C18 and C19 as recommended, adopted by NF). F5 answered (Q64 a, Q65 a; Q66 as recommended, adopted by NF). All round-18 items are answered. Before the sessions: the operator's registry and test release under C18, the amended and re-frozen features Z0-P15/Z0-P23/Z0-P26, and plan re-approval.
