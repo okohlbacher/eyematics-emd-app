@@ -91,6 +91,16 @@ const ALL_PATIENTS_OPTION = '';
 const FILTERED_COHORT_OPTION = '__filtered__';
 // Recharts' default z-index of Scatter series (DefaultZIndexes.scatter, recharts 3.x); stays below active dots/labels.
 const SCATTER_Z_INDEX = 600;
+// Z0-P26 (Q65 a): symbol radius (px) per drawing rank of the compare scatter, largest cohort (drawn at the bottom) first,
+// so a point of several cohorts shows concentric rings, 1.5 px each, in every member cohort's colour (up to 4 cohorts).
+// The circle keeps the class of Recharts' default scatter symbol (`recharts-symbols`).
+const COMPARE_SCATTER_SHAPES = [7.5, 6, 4.5, 3].map(
+  (r) =>
+    function CompareScatterSymbol({ cx, cy, fill }: { cx?: number; cy?: number; fill?: string }) {
+      return <circle className="recharts-symbols" cx={cx} cy={cy} r={r} fill={fill} />;
+    },
+);
+const compareScatterShape = (rank: number) => COMPARE_SCATTER_SHAPES[Math.min(rank, COMPARE_SCATTER_SHAPES.length - 1)];
 
 function isAnalysisTab(v: string | null): v is AnalysisTab {
   return v === 'aggregate' || v === 'trajectories';
@@ -711,7 +721,7 @@ export default function AnalysisPage() {
                         keeps its own order (Recharts sorts it by name). The zIndex per series keeps this order when a
                         series is added to the mounted chart (Recharts draws it after the existing ones; Q59 a/Q60 b). */}
                     {[...centeredCrossCohorts].sort((a, b) => b.patientCount - a.patientCount).map((cohort, rank) => (
-                      <Scatter key={cohort.cohortId} data={ageVisusOf(cohort.cases)} fill={cohort.color} name={cohort.cohortName} zIndex={SCATTER_Z_INDEX + rank} />
+                      <Scatter key={cohort.cohortId} data={ageVisusOf(cohort.cases)} fill={cohort.color} name={cohort.cohortName} zIndex={SCATTER_Z_INDEX + rank} shape={compareScatterShape(rank)} />
                     ))}
                   </ScatterChart>
                 </ResponsiveContainer>

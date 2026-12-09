@@ -240,3 +240,64 @@ test('[Z0-P26] Basis-Kohorte bleibt nach Wechsel der Vergleichskohorte sichtbar'
   );
   expect(fills, 'drawing order of the series (bottom → top)').toEqual([allColour, cohortColour]);
 });
+
+// Scenario 6 (round-2 finding Z0-R2-F5; PLAN Q64 a, Q65 a, Q66). "I compare Testkohorte with Alle Patienten" = the
+// drawer selection is exactly these two (as in scenarios 3 and 4). In "compare-age-visus" (titled "Alter vs. Visus nach
+// Kohorte") each `.recharts-scatter` group is one series, identified by the computed fill of its symbols against the
+// cohort legend swatch. "each point of Testkohorte lies inside a larger point of Alle Patienten at the same position"
+// = for every symbol of "Testkohorte" a symbol of "Alle Patienten" has the same centre (±0.5 px) and a bounding box at
+// least 2 px wider and higher (a ring of ≥ 1 px on each side). "the visible ring … has the colour of Alle Patienten in
+// the legend" = that larger symbol's computed fill equals the legend swatch colour of "Alle Patienten".
+test('[Z0-P26] Punkte mehrerer Kohorten bleiben im Vergleich sichtbar', async ({ page }) => {
+  const d = await openCompareDrawer(page);
+  const all = optionRow(d, 'Alle Patienten').getByRole('checkbox');
+  if (!(await all.isChecked())) await all.check();
+  await expect(d.locator('input[type="checkbox"]:checked')).toHaveCount(2);
+  await expect(optionRow(d, COHORT).getByRole('checkbox')).toBeChecked();
+  await page.keyboard.press('Escape');
+  await expect(d).not.toBeInViewport();
+
+  const panel = aggregatePanel(page);
+  const swatchColour = async (name: string): Promise<string> =>
+    panel
+      .locator('.legend li')
+      .filter({ has: page.locator('.legendtext', { hasText: new RegExp(`^${name} \\(N=`) }) })
+      .locator('[data-legend-swatch]')
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+  const cohortColour = await swatchColour(COHORT);
+  const allColour = await swatchColour('Alle Patienten');
+  expect(cohortColour).not.toBe(allColour);
+
+  const chart = panel.getByTestId('compare-age-visus');
+  await expect(chart.getByRole('heading', { name: 'Alter vs. Visus nach Kohorte', exact: true })).toBeVisible();
+  const series = chart.locator('.recharts-scatter');
+  await expect(series).toHaveCount(2);
+  await expect(series.nth(0).locator('.recharts-scatter-symbol').first()).toBeAttached();
+  await expect(series.nth(1).locator('.recharts-scatter-symbol').first()).toBeAttached();
+
+  type Sym = { fill: string; cx: number; cy: number; w: number; h: number };
+  // Retried until the entry animation of the symbols has settled.
+  await expect(async () => {
+    const groups = await series.evaluateAll((gs) =>
+      gs.map((g) =>
+        [...g.querySelectorAll('.recharts-scatter-symbol')].map((s) => {
+          const shape = s.querySelector('path, circle') ?? s;
+          const r = shape.getBoundingClientRect();
+          return { fill: getComputedStyle(shape).fill, cx: r.x + r.width / 2, cy: r.y + r.height / 2, w: r.width, h: r.height };
+        }),
+      ),
+    );
+    const bySeries = (colour: string): Sym[] => groups.find((g) => g.length > 0 && g.every((s) => s.fill === colour)) ?? [];
+    const cohortSyms = bySeries(cohortColour);
+    const allSyms = groups.flat().filter((s) => s.fill === allColour);
+    expect(cohortSyms.length, 'symbols of "Testkohorte"').toBeGreaterThan(0);
+    expect(allSyms.length, 'symbols of "Alle Patienten"').toBeGreaterThanOrEqual(cohortSyms.length);
+    const uncovered = cohortSyms.filter(
+      (c) =>
+        !allSyms.some(
+          (a) => Math.abs(a.cx - c.cx) <= 0.5 && Math.abs(a.cy - c.cy) <= 0.5 && a.w >= c.w + 2 && a.h >= c.h + 2 && a.fill === allColour,
+        ),
+    );
+    expect(uncovered, 'Testkohorte points without a larger "Alle Patienten" point at the same position').toEqual([]);
+  }).toPass({ timeout: 10_000 });
+});
