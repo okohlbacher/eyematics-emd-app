@@ -14,12 +14,14 @@
 // - Series hooks: Recharts className "series-median" (Verläufe median), "series-visus"/"series-crt" (case view).
 // - Tooltips use one shared box data-testid "chart-tooltip": one [data-tooltip-heading] line, rows [data-tooltip-row].
 // - The case-view selection (Q22) is an analogous panel: aside named "Vergleichskohorte wählen", opened by the button
-//   "Kohorten vergleichen", radio options, "Alle Patienten" first.
+//   "Kohorten vergleichen", "Alle Patienten" first; since Z0-R1-F1 / Q55 a checkbox options of which exactly one is
+//   ticked (ticking another replaces it, the ticked one cannot be unticked), Q56 b heading kept, Q57 a hint pattern.
 // - Performance: time from the click on "Streuband (IQR)" until the IQR bands (`.recharts-area` in the Verläufe panels)
 //   have changed and a frame has been painted, measured in the page with performance.now().
 import type { APIRequestContext, Locator, Page } from '@playwright/test';
 
-import { apiToken, bearer, cohortCount, filterGroup } from '../../acceptance-at/helpers';
+import { extractPatientCases } from '../../../shared/patientCases';
+import { apiToken, bearer, cohortCount, filterGroup, localBundles } from '../../acceptance-at/helpers';
 import { expect, test } from '../fixtures';
 
 const COHORTS = {
@@ -178,6 +180,89 @@ async function hoverPlotCentre(chart: Locator): Promise<void> {
   await chart.page().mouse.move(box.x + box.width * 0.35, box.y + box.height * 0.5);
 }
 
+// --- Round-1 findings (Z0-R1-F1, F2, F4, F5, F7, F8, F9, F10; PLAN Q55–Q58) -------------------------------------------
+// Readings:
+// - "the theme 'Dunkel'" = the dark theme; the default theme follows the system, so the test emulates a dark system
+//   colour scheme (`html.dark`).
+// - "clearly readable" / "visible" (text) = WCAG 2.1 contrast ≥ 4.5:1 of the text colour against the first opaque
+//   background behind it (computed colours, converted to sRGB by a canvas); "the panel background is dark" = relative
+//   luminance of the panel background < 0.2. "clearly visible" (a line) = contrast ≥ 3:1 (WCAG 1.4.11) against the card.
+// - Colours of chart marks are compared after conversion to sRGB (hex attributes and computed rgb() strings alike).
+
+const allCases = extractPatientCases(localBundles() as unknown as Parameters<typeof extractPatientCases>[0]);
+
+async function switchToDarkTheme(page: Page): Promise<void> {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+}
+
+/** sRGB "r,g,b" of any CSS colour (hex, rgb(), oklch()). */
+async function srgb(page: Page, colour: string): Promise<string> {
+  return page.evaluate((c) => {
+    const cv = document.createElement('canvas');
+    cv.width = 1;
+    cv.height = 1;
+    const ctx = cv.getContext('2d', { willReadFrequently: true })!;
+    ctx.fillStyle = '#000';
+    ctx.fillStyle = c;
+    ctx.fillRect(0, 0, 1, 1);
+    return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)].join(',');
+  }, colour);
+}
+
+/**
+ * Contrast of an element's colour (`color` for text, or the given CSS colour, e.g. a line stroke) against the first
+ * opaque background behind it, and that background's relative luminance.
+ */
+async function contrastOf(el: Locator, colour?: string): Promise<{ ratio: number; bgLuminance: number }> {
+  return el.evaluate((node, given) => {
+    const cv = document.createElement('canvas');
+    cv.width = 1;
+    cv.height = 1;
+    const ctx = cv.getContext('2d', { willReadFrequently: true })!;
+    const rgba = (c: string): number[] => {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = 'rgba(0,0,0,0)';
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, 1, 1);
+      const d = ctx.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2], d[3] / 255];
+    };
+    const lum = ([r, g, b]: number[]) => {
+      const f = (v: number) => {
+        const x = v / 255;
+        return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    let bg = [255, 255, 255, 1];
+    for (let n: Element | null = node as Element; n; n = n.parentElement) {
+      const c = rgba(getComputedStyle(n).backgroundColor);
+      if (c[3] >= 0.9) { bg = c; break; }
+    }
+    const fg = rgba(given ?? getComputedStyle(node as Element).color);
+    const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+    return { ratio: (a + 0.05) / (b + 0.05), bgLuminance: lum(bg) };
+  }, colour);
+}
+
+async function expectReadableText(el: Locator, what: string): Promise<void> {
+  await expect(el).toBeVisible();
+  const { ratio } = await contrastOf(el);
+  expect(ratio, `${what}: contrast ${ratio.toFixed(2)}:1 ≥ 4.5:1`).toBeGreaterThanOrEqual(4.5);
+}
+
+/** Dark panel background, readable heading, hint and every option label. */
+async function expectReadablePanel(d: Locator, where: string): Promise<void> {
+  const { bgLuminance } = await contrastOf(d);
+  expect(bgLuminance, `${where}: dark panel background (luminance ${bgLuminance.toFixed(2)})`).toBeLessThan(0.2);
+  await expectReadableText(d.getByRole('heading').first(), `${where}: panel heading`);
+  await expectReadableText(d.getByTestId('compare-hint'), `${where}: hint`);
+  const labels = optionLabels(d);
+  expect(await labels.count()).toBeGreaterThan(0);
+  for (const l of await labels.all()) await expectReadableText(l, `${where}: option "${await l.innerText()}"`);
+}
+
 test.beforeEach(async ({ page, request, loginAs }) => {
   await seedCohorts(request);
   await loginAs('klinikleitung');
@@ -330,7 +415,7 @@ test('[Z0-P23] Gleiche Kohortenauswahl in Aggregiert, Verläufe und Einzelfallan
   await openCaseOfTestkohorte(page);
   await compareButton(page).click();
   const caseDrawer = caseCompareDrawer(page);
-  await expect(caseDrawer.getByRole('radio').first()).toBeVisible();
+  await expect(caseDrawer.getByRole('checkbox').first()).toBeVisible();
   lists.push((await optionLabels(caseDrawer).allInnerTexts()).map((s) => s.trim()));
 
   for (const labels of lists) {
@@ -360,49 +445,79 @@ test('[Z0-P23] Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleic
   await expect(d.getByRole('heading', { name: 'Vergleichskohorte wählen', exact: true })).toBeVisible();
   expect(await d.getAttribute('class'), 'same panel look as on Verläufe').toBe(drawerClass);
 
-  await expect(d.getByRole('checkbox')).toHaveCount(0);
-  const radios = d.getByRole('radio');
-  expect(await radios.count()).toBeGreaterThanOrEqual(2);
+  // Q55 a: checkboxes styled like Aggregiert/Verläufe, exactly one ticked at a time.
+  await expect(d.getByRole('radio')).toHaveCount(0);
+  const boxes = d.getByRole('checkbox');
+  expect(await boxes.count()).toBeGreaterThanOrEqual(2);
   await expect(optionLabels(d).first()).toHaveText(/^Alle Patienten \(N=\d+ Patient:innen\)$/);
   await expect(optionRow(d, 'Testkohorte')).toHaveCount(1);
   await expect(optionRow(d, 'Vergleichskohorte')).toHaveCount(0);
 
-  const checked = d.locator('input[type="radio"]:checked');
-  await optionRow(d, 'Testkohorte').getByRole('radio').check();
+  const checked = d.locator('input[type="checkbox"]:checked');
   await expect(checked).toHaveCount(1);
-  await optionRow(d, 'Alle Patienten').getByRole('radio').check();
+  const testBox = optionRow(d, 'Testkohorte').getByRole('checkbox');
+  const all = optionRow(d, 'Alle Patienten').getByRole('checkbox');
+  await testBox.click();
+  await expect(testBox).toBeChecked();
   await expect(checked).toHaveCount(1);
-  await expect(optionRow(d, 'Testkohorte').getByRole('radio')).not.toBeChecked();
+  await all.click();
+  await expect(all).toBeChecked();
+  await expect(checked).toHaveCount(1);
+  await expect(testBox).not.toBeChecked();
+  // The ticked one cannot be unticked: still exactly one comparison cohort.
+  await all.click();
+  await expect(all).toBeChecked();
+  await expect(checked).toHaveCount(1);
 });
 
 test('[Z0-P23] Einheitliches Erscheinungsbild der Kohortenauswahl @visual', async ({ page }) => {
-  // DOM proxy for the browser pass: same panel element, input style, swatches and hint text in all three views.
-  const looks: Array<{ cls: string | null; inputCls: string | null; swatches: number; options: number; hint: string }> = [];
-  const collect = async (d: Locator, role: 'checkbox' | 'radio') => {
-    await expect(d.getByRole(role).first()).toBeVisible();
-    looks.push({
+  // DOM proxy for the browser pass (amended per Z0-R1-F1, Q55 a, Q56 b, Q57 a): same panel element, checkbox style,
+  // one swatch per option, the hint per view; with the theme "Dunkel" a dark panel with readable option labels.
+  type Look = { cls: string | null; inputCls: string | null; radios: number; swatches: number; options: number; hint: string };
+  const collect = async (d: Locator): Promise<Look> => {
+    await expect(d.getByRole('checkbox').first()).toBeVisible();
+    return {
       cls: await d.getAttribute('class'),
-      inputCls: await d.getByRole(role).first().getAttribute('class'),
+      inputCls: await d.getByRole('checkbox').first().getAttribute('class'),
+      radios: await d.getByRole('radio').count(),
       swatches: await d.locator('[data-compare-swatch]').count(),
       options: await optionLabels(d).count(),
       hint: (await d.getByTestId('compare-hint').innerText()).trim(),
-    });
+    };
   };
-  for (const tab of ['Aggregiert', 'Verläufe'] as const) {
-    await openTab(page, tab);
-    await collect(await openCompareDrawer(page), 'checkbox');
+  const pass = async (dark: boolean): Promise<Look[]> => {
+    const looks: Look[] = [];
+    if (dark) await switchToDarkTheme(page);
+    await openCohortAnalysis(page, 'Testkohorte');
+    for (const tab of ['Aggregiert', 'Verläufe'] as const) {
+      await openTab(page, tab);
+      const d = await openCompareDrawer(page);
+      looks.push(await collect(d));
+      if (dark) await expectReadablePanel(d, tab);
+      await page.keyboard.press('Escape');
+    }
+    await openCaseOfTestkohorte(page);
+    await compareButton(page).click();
+    const d = caseCompareDrawer(page);
+    looks.push(await collect(d));
+    if (dark) await expectReadablePanel(d, 'Einzelfallansicht');
     await page.keyboard.press('Escape');
-  }
-  await openCaseOfTestkohorte(page);
-  await compareButton(page).click();
-  await collect(caseCompareDrawer(page), 'radio');
+    return looks;
+  };
 
+  const looks = await pass(false);
   for (const l of looks) {
     expect(l.cls).toBe(looks[0].cls);
     expect(l.inputCls).toBe(looks[0].inputCls);
+    expect(l.radios, 'checkboxes, no radio buttons').toBe(0);
     expect(l.swatches, 'one colour swatch per option').toBe(l.options);
-    expect(l.hint.length).toBeGreaterThan(0);
   }
+  expect(looks.map((l) => l.hint)).toEqual([
+    'Bis zu 4 Kohorten auswählen',
+    'Bis zu 4 Kohorten auswählen',
+    'Genau 1 Kohorte auswählen (Kohorten, die diesen Fall enthalten)',
+  ]);
+  await pass(true);
 });
 
 test('[Z0-P23] Verläufe bleiben bei großen Kohorten bedienbar', async ({ page }) => {
@@ -983,4 +1098,135 @@ test('[Z0-P23] Zeitachsentitel steht unterhalb des Zeitbereichsreglers', async (
   await expectXTitleBelowSlider(page, 'Behandlung #', 'comparison, Anzahl Behandlungen');
   await chooseXAxis(page, 'Tage seit Baseline');
   await expectXTitleBelowSlider(page, 'Tag', 'comparison, Tage seit Baseline');
+});
+
+// --- Round-1 findings -----------------------------------------------------------------------------------------------
+
+test('[Z0-P23] Z0-R1-F2 Alter-vs-Visus-Punkte in der Farbe der Kohorte wie auf Verläufe', async ({ page }) => {
+  // UIR-AGG-015 (amended 2026-12-08): one colour per cohort, the colour of that cohort on "Verläufe".
+  for (const dark of [false, true]) {
+    const theme = dark ? 'Dunkel' : 'Hell';
+    if (dark) await switchToDarkTheme(page);
+    await openTab(page, 'Aggregiert');
+    const point = aggregatePanel(page).getByTestId('age-visus-chart').locator('.recharts-scatter .recharts-symbols').first();
+    await expect(point).toBeVisible();
+    const pointColour = await srgb(page, (await point.getAttribute('fill'))!);
+    await openTab(page, 'Verläufe');
+    await openMetric(page, 'visus');
+    const median = trajectoriesPanel(page).getByTestId('outcomes-panel-od').locator('.series-median .recharts-line-curve').first();
+    await expect(median).toBeAttached();
+    expect(pointColour, `${theme}: points = the cohort's median colour on Verläufe`)
+      .toBe(await srgb(page, (await median.getAttribute('stroke'))!));
+  }
+
+  await openTab(page, 'Aggregiert');
+  await compareWith(page, 'Vergleichskohorte');
+  const scatters = aggregatePanel(page).getByTestId('compare-age-visus').locator('.recharts-scatter');
+  await expect(scatters).toHaveCount(2);
+  const fills = [];
+  for (const sc of await scatters.all()) fills.push(await srgb(page, (await sc.locator('.recharts-symbols').first().getAttribute('fill'))!));
+  await openTab(page, 'Verläufe');
+  await openMetric(page, 'visus');
+  const legend = [
+    await srgb(page, await legendSwatchColour(trajectoriesPanel(page), 'Testkohorte')),
+    await srgb(page, await legendSwatchColour(trajectoriesPanel(page), 'Vergleichskohorte')),
+  ];
+  expect(fills, 'Dunkel, comparison: points of each cohort in its colour on Verläufe').toEqual(legend);
+});
+
+test('[Z0-P23] Z0-R1-F4 Kohorten-Referenz anzeigen bleibt beim Wechsel zu einem anderen Fall angehakt', async ({ page }) => {
+  // UIR-CASE-018: highlights and the comparison cohort reset, the "Kohorten-Referenz anzeigen" checkbox stays ticked.
+  // "amber highlight" = a Behandlungsverlauf tile or injection row with the amber emphasis (class *amber-300).
+  const amber = page.locator('div[class*="amber-300"]');
+  await openCaseOfTestkohorte(page);
+  const firstCase = new URL(page.url()).pathname;
+  const toggle = page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true });
+  await toggle.check();
+  await expect(toggle).toBeChecked();
+  await page.locator('div[role="button"][class*="min-w-[40px]"]').first().click();
+  await expect(amber.first()).toBeVisible();
+  await compareButton(page).click();
+  const before = caseCompareDrawer(page);
+  await optionRow(before, 'Testkohorte').getByRole('checkbox').click();
+  await expect(optionRow(before, 'Testkohorte').getByRole('checkbox')).toBeChecked();
+  await expect(optionRow(before, 'Alle Patienten').getByRole('checkbox')).not.toBeChecked();
+  await page.keyboard.press('Escape');
+
+  await page.goBack();
+  await page.waitForURL((url) => url.pathname === '/cohort');
+  const rows = page.locator('tbody tr');
+  if ((await rows.count()) === 0) await page.getByRole('button', { name: 'Detailansicht', exact: true }).click();
+  await rows.nth(1).click();
+  await page.waitForURL((url) => url.pathname.startsWith('/case/') && url.pathname !== firstCase);
+  await expect(page.getByTestId('visus-crt-chart')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true })).toBeChecked();
+  await expect(amber).toHaveCount(0);
+  await compareButton(page).click();
+  await expect(optionRow(caseCompareDrawer(page), 'Alle Patienten').getByRole('checkbox')).toBeChecked();
+});
+
+test('[Z0-P23] Z0-R1-F5 IOD mit Kohorten-Referenz zeigt ganze Monate auf der x-Achse', async ({ page }) => {
+  // UIR-CASE-045: only integer month ticks, axis title "Monate seit Erstvisite".
+  const iopCount = (c: (typeof allCases)[number]) =>
+    c.observations.filter((o) => o.code?.coding?.some((cd) => cd.code === '56844-4')).length;
+  const target = [...allCases].sort((a, b) => iopCount(b) - iopCount(a))[0];
+  expect(iopCount(target)).toBeGreaterThan(2);
+  await page.goto(`/case/${encodeURIComponent(target.id)}`);
+  await expect(page.getByTestId('visus-crt-chart')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true }).check();
+  const card = page.locator('h3', { hasText: 'Augeninnendruck (IOD)' }).locator('xpath=ancestor::div[contains(@class,"rounded-xl")][1]');
+  await expect(card.locator('.recharts-label').filter({ hasText: /^Monate seit Erstvisite$/ })).toHaveCount(1);
+  const xs = await tickLabels(card, 'x');
+  expect(xs.length).toBeGreaterThan(1);
+  for (const l of xs) expect(/^-?\d+$/.test(l.replace('−', '-')), `IOD x tick "${l}" is a whole number`).toBe(true);
+});
+
+test('[Z0-P23] Z0-R1-F7 Leerzustand der Verläufe ist im Theme Dunkel lesbar', async ({ page }) => {
+  // UIR-TRAJ-017.
+  await switchToDarkTheme(page);
+  await page.goto('/analysis?tab=trajectories&cohort=does-not-exist');
+  await expectReadableText(page.getByRole('heading', { name: 'Keine Patient:innen in dieser Kohorte', exact: true }), 'empty-state title');
+});
+
+test('[Z0-P23] Z0-R1-F8 Median hat in OD, OS und OD+OS dieselbe Farbe und ist im Theme Dunkel sichtbar', async ({ page }) => {
+  // UIR-TRAJ-041 (amended 2026-12-08) and scenario "Einheitliches Erscheinungsbild der Diagramme".
+  await openTab(page, 'Verläufe');
+  await openMetric(page, 'visus');
+  for (const dark of [false, true]) {
+    if (dark) await switchToDarkTheme(page);
+    await expect(chartPanels(page)).toHaveCount(3, { timeout: 30_000 });
+    const strokes: string[] = [];
+    for (const card of await chartPanels(page).all()) {
+      const median = card.locator('.series-median .recharts-line-curve').first();
+      await expect(median).toBeAttached();
+      const stroke = (await median.getAttribute('stroke'))!;
+      strokes.push(await srgb(page, stroke));
+      if (dark) {
+        const { ratio } = await contrastOf(card, stroke);
+        expect(ratio, `median on the dark card: ${ratio.toFixed(2)}:1 ≥ 3:1`).toBeGreaterThanOrEqual(3);
+      }
+    }
+    expect(new Set(strokes).size, `one median colour in OD, OS and OD+OS (${strokes.join(' / ')})`).toBe(1);
+  }
+});
+
+test('[Z0-P23] Z0-R1-F9 Überschrift der Verläufe mit dem Kohortennamen ist im Theme Dunkel lesbar', async ({ page }) => {
+  // UIR-TRAJ-042.
+  await switchToDarkTheme(page);
+  await openTab(page, 'Verläufe');
+  await expectReadableText(trajectoriesPanel(page).getByRole('heading', { name: 'Testkohorte', exact: true }), 'Verläufe heading');
+});
+
+test('[Z0-P23] Z0-R1-F10 Englischer Mouseover im Alter-vs-Visus-Diagramm ohne deutsche Einheit', async ({ page }) => {
+  // UIR-TRAJ-045: "Age: 62 J." in English is a German unit; the English heading reads "Age: <n> yr".
+  await openTab(page, 'Aggregiert');
+  await switchLanguage(page, 'English');
+  const point = aggregatePanel(page).getByTestId('age-visus-chart').locator('.recharts-scatter-symbol').first();
+  await expect(point).toBeVisible();
+  await page.mouse.move(0, 0);
+  await point.hover({ force: true });
+  await expectTooltipFormat(page, /^Age: \d+ yr$/);
+  const ticks = await tickLabels(aggregatePanel(page).getByTestId('age-visus-chart'), 'x');
+  for (const l of ticks) expect(l, `English age tick "${l}" has no German unit`).not.toMatch(/J\./);
+  await switchLanguage(page, 'Deutsch');
 });

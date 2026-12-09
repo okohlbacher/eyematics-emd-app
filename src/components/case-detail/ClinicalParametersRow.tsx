@@ -18,7 +18,7 @@ import type { IopDataPoint } from '../../hooks/useCaseData';
 import type { TranslationKey } from '../../i18n/translations';
 import type { Condition, Observation } from '../../types/fhir';
 import { translateClinical } from '../../utils/clinicalTerms';
-import { chartNumberFormat } from '../charts/chartStyle';
+import { chartNumberFormat, niceTicks } from '../charts/chartStyle';
 import { InfoTooltip } from '../primitives';
 import { caseChartColors, IQR_FILL_OPACITY } from './chartTheme';
 
@@ -87,6 +87,13 @@ export default function ClinicalParametersRow({
           .values(),
       ).sort((a, b) => a.relMonths - b.relMonths)
     : iopData;
+  // Z0-R1-F5 (UIR-CASE-045): whole-month ticks on the relative axis (relMonths itself is fractional, e.g. 3.4). The
+  // axis spans the whole months around the data, so a single reading or a span within one month still gets ticks.
+  const iopMonthLo = chartData.length > 0 ? Math.floor(chartData[0].relMonths) : 0;
+  const iopMonthHi = chartData.length > 0
+    ? Math.max(Math.ceil(chartData[chartData.length - 1].relMonths), iopMonthLo + 1)
+    : 1;
+  const iopMonthTicks = useIopRelativeAxis ? niceTicks(iopMonthLo, iopMonthHi, 5, 1) : [];
 
   // L4b: custom legend so the IQR band swatch reproduces the rendered band colour
   // (semi-transparent fill), not the opaque patient series colour.
@@ -200,11 +207,12 @@ export default function ClinicalParametersRow({
                 <XAxis
                   dataKey="relMonths"
                   type="number"
-                  domain={['dataMin', 'dataMax']}
-                  /* N4: numeric ticks derived strictly from the relMonths values
+                  domain={[iopMonthLo, iopMonthHi]}
+                  /* N4: numeric ticks derived strictly from the relMonths range
                      so the axis can never fall back to per-row calendar-date
-                     ticks; the formatter only ever sees a number. */
-                  ticks={chartData.map((d) => d.relMonths)}
+                     ticks; the formatter only ever sees a number. Z0-R1-F5:
+                     whole months only. */
+                  ticks={iopMonthTicks}
                   allowDuplicatedCategory={false}
                   tickFormatter={fmtTick}
                   tick={{ fontSize: 9, fill: colors.axisTick }}

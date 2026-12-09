@@ -1341,7 +1341,7 @@ const translations = {
   // N10/N11: overlay-cohort label + selector near the cohort-reference toggle.
   overlayCohortSelectorLabel: { de: 'Vergleichskohorte wählen', en: 'Select comparison cohort' },
   // Z0-P23 (Q22): hint of the case-view comparison panel (exactly one comparison cohort).
-  overlayCohortCompareHint: { de: 'Genau eine Vergleichskohorte auswählen (Kohorten, die diesen Fall enthalten)', en: 'Select exactly one comparison cohort (cohorts that contain this case)' },
+  overlayCohortCompareHint: { de: 'Genau 1 Kohorte auswählen (Kohorten, die diesen Fall enthalten)', en: 'Select exactly 1 cohort (cohorts that contain this case)' },
   overlayCohortActiveLabel: { de: 'Vergleichskohorte', en: 'Comparison cohort' },
   // Default overlay cohort = all other patients (the v1.18 behaviour).
   overlayCohortAllPatients: { de: 'Alle Patienten', en: 'All patients' },

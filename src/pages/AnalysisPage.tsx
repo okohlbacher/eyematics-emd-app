@@ -440,7 +440,7 @@ export default function AnalysisPage() {
     if (!props.active || !pt) return null;
     return (
       <ChartTooltipBox
-        heading={`${t('age')}: ${pt.age} J.`}
+        heading={`${t('age')}: ${pt.age} ${t('yearsShort')}`}
         rows={[{ key: 'v', label: t('visus'), value: fmtVisus2(pt.visus) }]}
       />
     );
@@ -701,7 +701,7 @@ export default function AnalysisPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <ScatterChart>
                     <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
-                    <XAxis type="number" dataKey="age" name={t('age')} unit=" J." tickFormatter={fmtTick} domain={['dataMin', 'dataMax']} tick={axisTick} stroke={ct.axisTick} />
+                    <XAxis type="number" dataKey="age" name={t('age')} unit={` ${t('yearsShort')}`} tickFormatter={fmtTick} domain={['dataMin', 'dataMax']} tick={axisTick} stroke={ct.axisTick} />
                     <YAxis tickFormatter={fmtTick} type="number" dataKey="visus" name={t('visus')} domain={[0, 1]} tick={axisTick} stroke={ct.axisTick} />
                     <Tooltip cursor={{ strokeDasharray: '3 3' }} content={ageVisusTooltip} />
                     <Legend wrapperStyle={{ color: ct.legend, fontSize: AXIS_TICK_FONT_SIZE }} />
@@ -826,7 +826,7 @@ export default function AnalysisPage() {
               <ResponsiveContainer width="100%" height={280}>
                 <ScatterChart>
                   <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
-                  <XAxis type="number" dataKey="age" name={t('age')} unit=" J." tickFormatter={fmtTick} domain={['dataMin', 'dataMax']} tick={axisTick} stroke={ct.axisTick} />
+                  <XAxis type="number" dataKey="age" name={t('age')} unit={` ${t('yearsShort')}`} tickFormatter={fmtTick} domain={['dataMin', 'dataMax']} tick={axisTick} stroke={ct.axisTick} />
                   <YAxis tickFormatter={fmtTick} type="number" dataKey="visus" name={t('visus')} domain={[0, 1]} tick={axisTick} stroke={ct.axisTick} />
                   <Tooltip cursor={{ strokeDasharray: '3 3' }} content={ageVisusTooltip} />
                   <Scatter data={ageVisusScatter} className="series-visus" fill={VISUS_COLOR} name={displayCohortName ?? t('overlayCohortAllPatients')} />

@@ -56,15 +56,15 @@ function panel() {
 }
 
 describe('PatientHeader — comparison panel (Z0-P23)', () => {
-  it('opens the panel with the button "Kohorten vergleichen"; radios, "Alle Patienten" first, then by name', () => {
+  it('opens the panel with the button "Kohorten vergleichen"; checkboxes, "Alle Patienten" first, then by name', () => {
     render(
       <PatientHeader {...(headerBase as never)} overlayCohortOptions={options} overlayCohortId="coh-1" onSelectOverlayCohort={() => {}} />,
     );
     fireEvent.click(screen.getByRole('button', { name: 'Kohorten vergleichen' }));
     const p = panel();
     expect(within(p).getByRole('heading', { name: 'Vergleichskohorte wählen' })).not.toBeNull();
-    expect(within(p).queryAllByRole('checkbox')).toEqual([]);
-    const radios = within(p).getAllByRole('radio') as HTMLInputElement[];
+    expect(within(p).queryAllByRole('radio')).toEqual([]);
+    const radios = within(p).getAllByRole('checkbox') as HTMLInputElement[];
     expect(radios.map((r) => r.getAttribute('aria-label'))).toEqual([
       'Alle Patienten (N=120 Patient:innen)',
       'AMD Tübingen (N=42 Patient:innen)',
@@ -79,7 +79,7 @@ describe('PatientHeader — comparison panel (Z0-P23)', () => {
       <PatientHeader {...(headerBase as never)} overlayCohortOptions={options} overlayCohortId="coh-1" onSelectOverlayCohort={onSelect} />,
     );
     fireEvent.click(screen.getByRole('button', { name: 'Kohorten vergleichen' }));
-    fireEvent.click(within(panel()).getByRole('radio', { name: /^Zeta/ }));
+    fireEvent.click(within(panel()).getByRole('checkbox', { name: /^Zeta/ }));
     expect(onSelect).toHaveBeenCalledWith('coh-z');
   });
 
@@ -93,7 +93,7 @@ describe('PatientHeader — comparison panel (Z0-P23)', () => {
       />,
     );
     fireEvent.click(screen.getByRole('button', { name: 'Kohorten vergleichen' }));
-    expect(within(panel()).getAllByRole('radio').map((r) => r.getAttribute('aria-label'))).toEqual([
+    expect(within(panel()).getAllByRole('checkbox').map((r) => r.getAttribute('aria-label'))).toEqual([
       'Alle Patienten (N=120 Patient:innen)',
     ]);
   });
@@ -136,7 +136,7 @@ describe('CohortCompareDrawer — options and swatches (Z0-P23)', () => {
     expect(swatches[2].style.backgroundColor).toBe('rgb(180, 83, 9)');
   });
 
-  it('with maxSelections=1 renders radios and no reset button', () => {
+  it('with maxSelections=1 renders checkboxes and no reset button', () => {
     const onChange = vi.fn();
     render(
       <CohortCompareDrawer
@@ -152,9 +152,16 @@ describe('CohortCompareDrawer — options and swatches (Z0-P23)', () => {
         maxSelections={1}
       />,
     );
-    expect(screen.queryAllByRole('checkbox')).toEqual([]);
+    expect(screen.queryAllByRole('radio')).toEqual([]);
     expect(screen.queryByText('outcomesCompareReset')).toBeNull();
-    fireEvent.click(screen.getByRole('radio', { name: /^Testkohorte/ }));
+    // Q55 a: exactly one ticked; ticking another replaces it; the ticked one cannot be unticked.
+    const checked = () => (screen.getAllByRole('checkbox') as HTMLInputElement[]).filter((c) => c.checked);
+    expect(checked().map((c) => c.getAttribute('aria-label'))).toEqual(['Vergleichskohorte (N=20 Patient:innen)']);
+    fireEvent.click(screen.getByRole('checkbox', { name: /^Testkohorte/ }));
     expect(onChange).toHaveBeenCalledWith(['base']);
+    expect(checked().map((c) => c.getAttribute('aria-label'))).toEqual(['Testkohorte (N=30 Patient:innen)']);
+    fireEvent.click(screen.getByRole('checkbox', { name: /^Testkohorte/ }));
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(checked().map((c) => c.getAttribute('aria-label'))).toEqual(['Testkohorte (N=30 Patient:innen)']);
   });
 });

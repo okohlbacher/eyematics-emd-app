@@ -305,7 +305,7 @@ export default function OutcomesView(
     <div>
       <header className="mb-6 flex items-start justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
             {/* Z0-P04 (Q27, Q43): the active cohort, the same text as after "Aktive Kohorte: " in the header. */}
             {s.cohort?.name ?? s.t('overlayCohortAllPatients')}
           </h2>

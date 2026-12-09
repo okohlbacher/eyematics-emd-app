@@ -230,7 +230,7 @@ export default function PatientHeader({
             <div className="flex items-center gap-2">
               {/* N11 + Z0-P23 (C11, Q22, Q32): the comparison cohort is chosen in a panel analogous to Verläufe —
                   the always-visible button "Kohorten vergleichen" opens it; "Alle Patienten" first, then the cohorts
-                  that CONTAIN this patient, exactly one selectable (radio group "Vergleichskohorte wählen"). */}
+                  that CONTAIN this patient, exactly one ticked (checkbox panel "Vergleichskohorte wählen", Q55 a). */}
               {onSelectOverlayCohort && (
                 <CompareCohortsButton
                   label={t('outcomesCompareOpenDrawer')}

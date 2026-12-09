@@ -74,7 +74,8 @@ export const CRT_MEDIAN_COLOR = '#c4b5fd';
 
 /**
  * Z0-P23 (Q42): the one number format of chart tooltips and axis tick labels — decimal comma in the German UI, decimal
- * point in English; no digit grouping (so "1000" never reads as "1.000" next to a decimal comma).
+ * point in English; no digit grouping (so "1000" never reads as "1.000" next to a decimal comma). A value that rounds
+ * to zero reads "0", never "-0" (Z0-R1-F10).
  */
 export function chartNumberFormat(locale: string, maxFractionDigits = 2, minFractionDigits = 0): (v: number) => string {
   const fmt = new Intl.NumberFormat(locale, {
@@ -82,7 +83,10 @@ export function chartNumberFormat(locale: string, maxFractionDigits = 2, minFrac
     maximumFractionDigits: maxFractionDigits,
     useGrouping: false,
   });
-  return (v: number) => fmt.format(v);
+  return (v: number) => {
+    const s = fmt.format(v);
+    return /^-0(?:[.,]0*)?$/.test(s) ? s.slice(1) : s;
+  };
 }
 
 /**

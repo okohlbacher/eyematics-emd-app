@@ -44,6 +44,7 @@ vi.mock('../../../src/components/outcomes/OutcomesView', () => ({ default: () =>
 
 import { MemoryRouter, useLocation } from 'react-router-dom';
 
+import { chartNumberFormat } from '../../../src/components/charts/chartStyle';
 import OutcomesPanel from '../../../src/components/outcomes/OutcomesPanel';
 import { translations } from '../../../src/i18n/translations';
 import AnalysisPage from '../../../src/pages/AnalysisPage';
@@ -204,5 +205,20 @@ describe('[Z0-P23] "Kohorte wählen" wiring of the filtered cohort during a comp
     expect(p.get('cohorts')?.split(',')).toEqual([FILTERED_COHORT_ID, ALL_PATIENTS_COHORT_ID]);
     expect(p.get('filters')).not.toBeNull();
     expect(options.indexOf(filteredOption!.textContent ?? '')).toBe(1);
+  });
+});
+
+// Z0 round 1, Z0-R1-F10 (UIR-TRAJ-045): an IQR bound that rounds to zero read "-0" in the tooltip. The one chart number
+// format (tooltips and ticks of Aggregiert, Verläufe and the case view) never shows a negative zero.
+describe('[Z0-P23] Z0-R1-F10 no "-0" in chart numbers', () => {
+  it('a value that rounds to zero reads "0" in German and English', () => {
+    for (const locale of ['de', 'en']) {
+      const fmt = chartNumberFormat(locale, 2);
+      expect(fmt(-0.001)).toBe('0');
+      expect(fmt(-0)).toBe('0');
+      expect(chartNumberFormat(locale, 0)(-0.4)).toBe('0');
+    }
+    expect(chartNumberFormat('de', 2)(-0.25)).toBe('-0,25');
+    expect(chartNumberFormat('en', 2)(-0.25)).toBe('-0.25');
   });
 });

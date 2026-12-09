@@ -179,9 +179,10 @@ export default function OutcomesPanel({
   // Z0-P08: unit of the y value in the compare-mode median rows.
   const yUnit = yMetric === 'delta_percent' ? '%' : metric === 'crt' ? 'µm' : 'logMAR';
 
-  const numberFmt = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 2, useGrouping: false }), [locale]);
+  // Z0-R1-F10: the shared chart number format (no "-0" for an IQR bound that rounds to zero).
+  const numberFmt = useMemo(() => chartNumberFormat(locale, 2), [locale]);
   const formatX = useCallback((x: number) => `${tooltipXLabel}: ${Math.round(x)}`, [tooltipXLabel]);
-  const formatY = useCallback((y: number) => numberFmt.format(y), [numberFmt]);
+  const formatY = useCallback((y: number) => numberFmt(y), [numberFmt]);
   // Z0-P23 (Q41, Q42): x ticks are whole days / treatment counts in the locale's number format.
   const formatXTick = useMemo(() => chartNumberFormat(locale, 0), [locale]);
 

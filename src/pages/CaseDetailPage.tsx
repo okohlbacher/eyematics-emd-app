@@ -24,6 +24,7 @@ import PatientHeader from '../components/case-detail/PatientHeader';
 import VisusCrtChart from '../components/case-detail/VisusCrtChart';
 import { chartNumberFormat } from '../components/charts/chartStyle';
 import OctViewer from '../components/OctViewer';
+import { readPersistedViewState, writePersistedViewState } from '../components/outcomes/outcomesViewStatePersist';
 import { InfoTooltip } from '../components/primitives';
 import { useData } from '../context/DataContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -52,8 +53,15 @@ export default function CaseDetailPage() {
   // K3d: the currently-highlighted injection date (temporary emphasis in the plot
   // + the Intravitreale Injektionen list). Independent of the visit highlight.
   const [highlightInjectionDate, setHighlightInjectionDate] = useState<string | null>(null);
-  // FALL-011: cohort reference overlay toggle (off by default to avoid visual clutter)
-  const [showCohortReference, setShowCohortReference] = useState(false);
+  // FALL-011: cohort reference overlay toggle (off by default to avoid visual clutter). Z0-R1-F4 (UIR-CASE-018): the
+  // choice outlives the case page for the session, so it stays ticked on another case; logout clears it.
+  const [showCohortReference, setShowCohortReferenceState] = useState(
+    () => readPersistedViewState()?.caseCohortReference ?? false,
+  );
+  const setShowCohortReference = (on: boolean) => {
+    setShowCohortReferenceState(on);
+    writePersistedViewState(null, { caseCohortReference: on });
+  };
   // N11 (v1.19 WS-B): the chosen overlay cohort id. ALL_PATIENTS_COHORT_ID is the
   // default — the v1.18 behaviour where the overlay aggregates over every patient.
   const [overlayCohortId, setOverlayCohortId] = useState(ALL_PATIENTS_COHORT_ID);

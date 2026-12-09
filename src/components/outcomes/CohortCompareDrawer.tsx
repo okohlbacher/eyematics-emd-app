@@ -21,7 +21,10 @@ export interface CohortCompareDrawerProps {
   t: (key: string) => string;
   /** Z0-P23: panel title and accessible name (default "Kohorten vergleichen"). */
   title?: string;
-  /** Z0-P23 (Q22): 1 = exactly one comparison cohort (radio group, case view); default 4 (checkboxes). */
+  /**
+   * Z0-P23 (Q22, Q55 a): 1 = exactly one comparison cohort (case view): the same checkboxes, ticking another cohort
+   * replaces the ticked one and the ticked one cannot be unticked; default 4.
+   */
   maxSelections?: number;
   /** Swatch colour of a selected option by its comparison order; default: the cohort palette of the charts. */
   swatchColor?: (order: number) => string;
@@ -72,6 +75,7 @@ export default function CohortCompareDrawer({
   const toggle = (id: string) => {
     if (id === primaryCohortId) return; // primary is locked
     if (single) {
+      if (selected.includes(id)) return; // exactly one stays ticked (Q55 a)
       setPending([id]);
       onChange([id]);
       return;
@@ -121,8 +125,7 @@ export default function CohortCompareDrawer({
         className={`flex items-center gap-2 text-sm${extraClass ? ` ${extraClass}` : ''}`}
       >
         <input
-          type={single ? 'radio' : 'checkbox'}
-          name={single ? 'compare-cohort' : undefined}
+          type="checkbox"
           aria-label={label}
           className="accent-blue-600"
           checked={checked}
@@ -152,17 +155,17 @@ export default function CohortCompareDrawer({
     <aside
       id="outcomes-compare-drawer"
       aria-label={drawerTitle}
-      className={`fixed right-0 top-0 h-screen w-full sm:w-96 bg-white border-l border-gray-200 shadow-lg z-40 transition-transform duration-200 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
+      className={`fixed right-0 top-0 h-screen w-full sm:w-96 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 shadow-lg z-40 transition-transform duration-200 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
     >
       <div className="flex items-center justify-between p-6 pb-4">
-        <h2 className="text-base font-semibold text-gray-900">
+        <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
           {drawerTitle}
         </h2>
         <button
           type="button"
           onClick={onClose}
           aria-label={t('outcomesCompareCloseDrawer')}
-          className="p-1 rounded hover:bg-gray-100"
+          className="p-1 rounded text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
         >
           <X className="w-4 h-4" />
         </button>
@@ -172,7 +175,7 @@ export default function CohortCompareDrawer({
         className="p-6 pt-0 space-y-4 overflow-y-auto"
         style={{ maxHeight: 'calc(100vh - 120px)' }}
       >
-        <p data-testid="compare-hint" className="text-sm text-gray-500">
+        <p data-testid="compare-hint" className="text-sm text-gray-500 dark:text-gray-400">
           {single ? t('overlayCohortCompareHint') : t('outcomesCompareDrawerHint')}
         </p>
 
@@ -230,11 +233,11 @@ export default function CohortCompareDrawer({
       </div>
 
       {onReset && (
-        <div className="border-t border-gray-100 p-6 pt-4">
+        <div className="border-t border-gray-100 dark:border-gray-700 p-6 pt-4">
           <button
             type="button"
             onClick={onReset}
-            className="text-sm text-gray-600 hover:text-gray-900 underline"
+            className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 underline"
           >
             {t('outcomesCompareReset')}
           </button>
