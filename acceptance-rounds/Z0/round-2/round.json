@@ -2458,5 +2458,199 @@
       "kind": "pflichtenheft",
       "problem": ""
     }
-  ]
+  ],
+  "closed": "2026-12-09T20:00:31Z",
+  "result_sha256": "b08479db2a981a04c11515032c8792a4f4ad6de5930555a0df1896f5a1e0d93d",
+  "date": "2026-12-09",
+  "findings": [
+    {
+      "id": "Z0-R2-F1",
+      "class": "C",
+      "problems": [
+        "Z0-P23"
+      ],
+      "item": "Z0-P23/S10",
+      "summary": "Case view keeps the checkbox 'Kohorten-Referenz anzeigen' next to the new button 'Kohorten vergleichen'; two controls for one comparison",
+      "attribution": "uncertain"
+    },
+    {
+      "id": "Z0-R2-F5",
+      "class": "A",
+      "problems": [
+        "Z0-P26"
+      ],
+      "item": "Z0-P26/S4",
+      "summary": "Age-versus-visus chart: Testkohorte is painted on top in its legend colour, but it is not visible when a point belongs to several cohorts"
+    }
+  ],
+  "defects": [
+    {
+      "id": "Z0-R2-D17",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-QUAL-025",
+      "summary": "Confirming one row in the Datenqualität also confirms the other row with the same parameter and date"
+    },
+    {
+      "id": "Z0-R2-D18",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-QUAL-028",
+      "summary": "'Alle sichtbaren … als bestätigt' leaves value-less finding rows 'Offen'"
+    },
+    {
+      "id": "Z0-R2-D19",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-DOCQ-011",
+      "summary": "Dokumentationsqualität: overview Vollzähligkeit disagrees with the per-site values under a time filter"
+    },
+    {
+      "id": "Z0-R2-D1",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-AUTH-014",
+      "summary": "No lockout after five combined password + OTP failures"
+    },
+    {
+      "id": "Z0-R2-D2",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-SET-010",
+      "summary": "Wrong code when disabling TOTP logs the user out instead of showing 'Ungültiger Code.'"
+    },
+    {
+      "id": "Z0-R2-D3",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-AUDIT-012",
+      "summary": "Protokoll lists user-management and session actions as unlabelled 'Sonstige Aktion'",
+      "attribution": "uncertain"
+    },
+    {
+      "id": "Z0-R2-D4",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-ADMIN-025",
+      "summary": "Sidebar 'Abmelden' does not end the server-side session; the session stays listed as active",
+      "attribution": "uncertain"
+    },
+    {
+      "id": "Z0-R2-D5",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-QUAL-003",
+      "summary": "Visus annotation keeps the old threshold text after the critical threshold is changed",
+      "attribution": "uncertain"
+    },
+    {
+      "id": "Z0-R2-D6",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-TRAJ-032",
+      "summary": "Verläufe shows 'Alle Patienten' after unticking down to one compared cohort"
+    },
+    {
+      "id": "Z0-R2-D7",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-COH-014",
+      "summary": "Repeat of Z0-R1-F6 (not addressed in Z0): After reload the visus upper bound becomes 2 with a range error and the cohort changes"
+    },
+    {
+      "id": "Z0-R2-D8",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-COH-025",
+      "summary": "Repeat of Z0-R1-D2 (not addressed in Z0): Diagnosis tooltip in the cohort table shows the raw SNOMED code instead of the full term"
+    },
+    {
+      "id": "Z0-R2-D9",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-FEEDBACK-010",
+      "summary": "Repeat of Z0-R1-D3 (not addressed in Z0): Issue export: screenshot field missing / only one screenshot although two reports were made"
+    },
+    {
+      "id": "Z0-R2-D10",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-THEME-008",
+      "summary": "Repeat of Z0-R1-D4 (not addressed in Z0): Dark mode: light pills and a light hover cursor remain in the case view"
+    },
+    {
+      "id": "Z0-R2-D11",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-THEME-009",
+      "summary": "Repeat of Z0-R1-D5 (not addressed in Z0): Dark mode: status pills and the inactive filter chip on /quality keep light backgrounds"
+    },
+    {
+      "id": "Z0-R2-D12",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-THEME-010",
+      "summary": "Repeat of Z0-R1-D6 (not addressed in Z0): English UI keeps the German term 'Visus'"
+    },
+    {
+      "id": "Z0-R2-D13",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-TRAJ-001",
+      "summary": "Repeat of Z0-R1-D7 (not addressed in Z0): Metric tablist: arrow-key navigation skips 'CRT'"
+    },
+    {
+      "id": "Z0-R2-D14",
+      "class": "D",
+      "problems": [],
+      "item": "AT-KOH-002-01",
+      "summary": "Repeat of Z0-R1-D10 (not addressed in Z0): No range filter for a time period in Kohortenbildung; further parameters (e.g. IOD) not filterable"
+    },
+    {
+      "id": "Z0-R2-D15",
+      "class": "D",
+      "problems": [],
+      "item": "AT-KOH-002-03",
+      "summary": "Repeat of Z0-R1-D11 (not addressed in Z0): Non-numeric input in the Visus range field is accepted without a validation message"
+    },
+    {
+      "id": "Z0-R2-D16",
+      "class": "D",
+      "problems": [],
+      "item": "AT-KOH-003-02",
+      "summary": "Repeat of Z0-R1-D12 (not addressed in Z0): Second-level sub-cohort cannot be saved; no hierarchy exploration of saved cohorts"
+    }
+  ],
+  "earlier_failed": [],
+  "dispositions": {
+    "Z0-R1-F1": {
+      "disposition": "confirmed"
+    },
+    "Z0-R1-F2": {
+      "disposition": "withdrawn",
+      "reason": "Z0-P23/S13 (same quantity, same colour) supersedes UIR-AGG-015: visus points are emerald by design; UIR-AGG-015 to be amended"
+    },
+    "Z0-R1-F3": {
+      "disposition": "confirmed"
+    },
+    "Z0-R1-F4": {
+      "disposition": "confirmed"
+    },
+    "Z0-R1-F5": {
+      "disposition": "confirmed"
+    },
+    "Z0-R1-F6": {
+      "disposition": "confirmed"
+    },
+    "Z0-R1-F7": {
+      "disposition": "confirmed"
+    },
+    "Z0-R1-F9": {
+      "disposition": "confirmed"
+    },
+    "Z0-R1-F10": {
+      "disposition": "confirmed"
+    }
+  },
+  "next": "fix iterations (fresh /useavibe-fix sessions): Z0-P26; criteria to amend by the study team (deviation, criteria-freeze): Z0-P23; then /useavibe-release and the next round; pre-existing defects (class D, AT defect track; they block neither the close nor PL07/PL09, but the next user test: defect phase after the close, O-32): Z0-R2-D17, Z0-R2-D18, Z0-R2-D19, Z0-R2-D1, Z0-R2-D2, Z0-R2-D3, Z0-R2-D4, Z0-R2-D5, Z0-R2-D6, Z0-R2-D7, Z0-R2-D8, Z0-R2-D9, Z0-R2-D10, Z0-R2-D11, Z0-R2-D12, Z0-R2-D13, Z0-R2-D14, Z0-R2-D15, Z0-R2-D16 — see findings/defects.md"
 }
