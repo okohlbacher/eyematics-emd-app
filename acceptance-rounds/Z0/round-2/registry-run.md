@@ -357,6 +357,44 @@ Totals: 325 items — pass 283, fail 14, review 17, not testable 11 (of which to
 | 324 | [UIR-TRAJ-044](#uir-traj-044) | pass | Dialog 'Hilfe zu Verläufen' with 'Einzelfallansicht öffnen', 'Kohorten vergleichen', 'Diagramm-Anzeige', 'Rohdaten anzeigen' matching behaviour; Tab ×6 stays inside; Escape closes, focus on 'Hilfe zu Verläufen' button; EN 'Help on trajectories' | [UIR-TRAJ-044.jpg](registry-run/UIR-TRAJ-044.jpg) |
 | 325 | [UIR-TRAJ-045](#uir-traj-045) | pass | Ticks: CRT Δ x 0…1000 step 200, y -100/0/100; Visus x 0…1000 step 250, y -1 -0,5 0 0,5 1 (EN -0.5 0.5); tooltips DE '-0,13', 'Visus: 0,35' / EN '-0.09', 'Visual Acuity: 0.35'; no thousands separator; curves clipped | [UIR-TRAJ-045.png](registry-run/UIR-TRAJ-045.png) |
 
+## Tester review of fail and review items (T1, 2026-12-09)
+
+T1 judged all 14 fail and 17 review items. Items whose fail repeats an unaddressed finding from round 1 (D defects, and findings outside this cycle's fixes) were recorded as confirmed by operator rule without a demonstration. All others were shown interactively in Claude in Chrome on a fresh container of the same digest (`emd-registry`, new volume `emd-registry-vol`, healthz 1.21.1, image sha256:ef183af4…a312479a). During the demonstrations the following state was created on that throwaway volume: saved searches DR and AMD-Test; forscher1 edited and TOTP-reset; 2FA switched on and off; visus threshold 0.5 and back to 0.1; confirmations and flags on EM-UKC-0004 and EM-UKA-0001.
+
+| ID | T1 decision |
+|---|---|
+| UIR-AUDIT-002 | withdrawn/pass |
+| UIR-AUDIT-012 | confirmed fail (probably pre-existing defect) |
+| UIR-AUTH-014 | confirmed fail |
+| UIR-COH-025 | confirmed fail (Z0-R1-D2 unaddressed) |
+| UIR-FEEDBACK-010 | confirmed fail (Z0-R1-D3 unaddressed, per operator rule) |
+| UIR-THEME-008 | confirmed fail (Z0-R1-D4 unaddressed, per operator rule) |
+| UIR-THEME-009 | confirmed fail (Z0-R1-D5 unaddressed, per operator rule) |
+| UIR-THEME-010 | confirmed fail (Z0-R1-D6 unaddressed, per operator rule) |
+| UIR-TRAJ-001 | confirmed fail (Z0-R1-D7 unaddressed, per operator rule) |
+| UIR-CASE-001 | withdrawn/pass |
+| UIR-COH-014 | confirmed fail (Z0-R1-F6 repeated) |
+| UIR-SET-010 | confirmed fail (round-1 behaviour, not in fix scope, per operator rule) |
+| UIR-QUAL-025 | confirmed fail |
+| UIR-QUAL-032 | withdrawn/pass (log is the protocol of the actions) |
+| UIR-ADMIN-025 | review → fail (logout does not end the server-side session) |
+| UIR-AGG-010 | review → pass |
+| UIR-AGG-018 | review → pass |
+| UIR-CASE-006 | review → pass |
+| UIR-CASE-035 | review → pass |
+| UIR-CASE-047 | review → pass |
+| UIR-CASE-052 | review → not testable (all OCT images of a case share one date in the demo data) |
+| UIR-COH-030 | review → pass |
+| UIR-DEPLOY-009 | review → pass (operator: no flash on 5 hard reloads in dark mode) |
+| UIR-DOCQ-011 | review → fail (overview Vollzähligkeit 100 % vs 0–10 % per site under 'Letztes Jahr') |
+| UIR-SET-008 | review → pass (same pattern as AUDIT-002) |
+| UIR-NAV-014 | review → pass |
+| UIR-QUAL-003 | review → fail (annotation keeps 'Visus < 0.1' at threshold 0.5) |
+| UIR-QUAL-028 | review → fail (value-less rows stay Offen after bulk confirm; first click confirmed only 14 rows, possibly script timing) |
+| UIR-TRAJ-014 | review → pass |
+| UIR-TRAJ-036 | review → not testable (median equal for OD/OS/both in this data: 43 d) |
+| UIR-TRAJ-032 | review → fail (single view shows 'Alle Patienten' while only DR remains selected) |
+
 ## State changes during the run (throwaway volume)
 
 - After UIR-AGG-005: admin has saved search `AMD-Test` (Diagnose AMD, 149 Fälle), id 5a9bd821-8421-4ac4-9cb7-738110d76279.
