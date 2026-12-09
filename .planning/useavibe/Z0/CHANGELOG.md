@@ -1,6 +1,6 @@
 # Changelog Z0 (generated from commit trailers — do not edit)
 
-Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-09T12:54:52Z
+Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-09T22:00:21Z
 
 ## Z0-P01
 
@@ -158,10 +158,11 @@ Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-09T12:54:
 
 ## Z0-P23
 
-- Commits: c8d3cbd859, dae3de03dd, 29f32d3c2e, b71d94214a, 1538700208, 1593829209
+- Commits: c8d3cbd859, dae3de03dd, 29f32d3c2e, b71d94214a, 1538700208, 1593829209, 0cbb6ceb7c
 - Files: .planning/useavibe/Z0/attempts.jsonl, package-lock.json, package.json, src/components/case-detail/ClinicalParametersRow.tsx, src/components/case-detail/DistributionCharts.tsx, src/components/case-detail/PatientHeader.tsx, src/components/case-detail/VisusCrtChart.tsx, src/components/charts/ChartLegend.tsx, src/components/charts/ChartTooltipBox.tsx, src/components/charts/CompareCohortsButton.tsx, src/components/charts/chartStyle.ts, src/components/outcomes/CohortCompareDrawer.tsx, src/components/outcomes/CrtMetricContainer.tsx, src/components/outcomes/OutcomesEmptyState.tsx, src/components/outcomes/OutcomesPanel.tsx, src/components/outcomes/OutcomesView.tsx, src/components/outcomes/PlotlyChart.tsx, src/components/outcomes/ResponderView.tsx, src/components/outcomes/VisusMetricContainer.tsx, src/components/outcomes/compareSelection.ts, src/components/outcomes/outcomesViewStatePersist.ts, src/components/outcomes/plotlyRenderable.ts, src/components/outcomes/plotlyTraces.ts, src/components/outcomes/plotlyTypes.ts, src/components/outcomes/trajectoryTraces.ts, src/components/outcomes/useOutcomesRouteState.ts, src/hooks/useCaseData.ts, src/i18n/translations.ts, src/pages/AnalysisPage.tsx, src/pages/CaseDetailPage.tsx, src/services/filteredCompareCohort.ts, src/utils/aggregateDistributions.ts, src/vite-env.d.ts, tests/CaseCompareSelection.test.tsx, tests/VisusCrtChartLogmar.test.tsx, tests/acceptance/Z0/Z0-P23.spec.ts, tests/acceptance/Z0/Z0-P23.test.ts, tests/acceptance/Z0/Z0-P23.test.tsx, tests/chartStyleLogmar.test.ts, tests/filteredCompareCohort.test.ts
-- Gate attempts: 18 · reviewer: findings-open, findings-fixed, findings-open, pass, findings-fixed, findings-open
-- Acceptance rounds with findings (round numbers): 1
+- Gate attempts: 26 · reviewer: findings-open, findings-fixed, findings-open, pass, findings-fixed, findings-open, findings-fixed
+- Acceptance rounds with findings (round numbers): 1, 2
+- False findings, not counted for PL09: Z0-R1-F2 (withdrawn)
 
 ## Z0-P24
 
@@ -179,9 +180,9 @@ Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-09T12:54:
 
 ## Z0-P26
 
-- Commits: b50af8ea2b, ff43ecd09a, ff874e1877
+- Commits: b50af8ea2b, ff43ecd09a, ff874e1877, 37ab3198b1
 - Files: .planning/useavibe/Z0/attempts.jsonl, src/pages/AnalysisPage.tsx, tests/acceptance/Z0/Z0-P26.spec.ts
-- Gate attempts: 5 · reviewer: not-run, pass, pass
-- Acceptance rounds with findings (round numbers): none
+- Gate attempts: 8 · reviewer: not-run, pass, pass, pass
+- Acceptance rounds with findings (round numbers): 2
 
 ## Defect track (not study work: not in PL07/PL09; non-method changes, ZA02)
