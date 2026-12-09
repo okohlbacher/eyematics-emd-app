@@ -89,6 +89,8 @@ interface TooltipProps {
 // Z0-P22: "Kohorte wählen" values that are not saved-cohort ids.
 const ALL_PATIENTS_OPTION = '';
 const FILTERED_COHORT_OPTION = '__filtered__';
+// Recharts' default z-index of Scatter series (DefaultZIndexes.scatter, recharts 3.x); stays below active dots/labels.
+const SCATTER_Z_INDEX = 600;
 
 function isAnalysisTab(v: string | null): v is AnalysisTab {
   return v === 'aggregate' || v === 'trajectories';
@@ -706,9 +708,10 @@ export default function AnalysisPage() {
                     <Tooltip cursor={{ strokeDasharray: '3 3' }} content={ageVisusTooltip} />
                     <Legend wrapperStyle={{ color: ct.legend, fontSize: AXIS_TICK_FONT_SIZE }} />
                     {/* Z0-P26 (Q44 a): drawn in descending N, so subsets lie on top of "Alle Patienten". The legend
-                        keeps its own order (Recharts sorts it by name). */}
-                    {[...centeredCrossCohorts].sort((a, b) => b.patientCount - a.patientCount).map((cohort) => (
-                      <Scatter key={cohort.cohortId} data={ageVisusOf(cohort.cases)} fill={cohort.color} name={cohort.cohortName} />
+                        keeps its own order (Recharts sorts it by name). The zIndex per series keeps this order when a
+                        series is added to the mounted chart (Recharts draws it after the existing ones; Q59 a/Q60 b). */}
+                    {[...centeredCrossCohorts].sort((a, b) => b.patientCount - a.patientCount).map((cohort, rank) => (
+                      <Scatter key={cohort.cohortId} data={ageVisusOf(cohort.cases)} fill={cohort.color} name={cohort.cohortName} zIndex={SCATTER_Z_INDEX + rank} />
                     ))}
                   </ScatterChart>
                 </ResponsiveContainer>

@@ -174,3 +174,69 @@ test('[Z0-P26] Basis-Kohorte bleibt im Vergleich mit der Grundgesamtheit sichtba
   );
   expect(fills, 'drawing order of the series (bottom → top)').toEqual([allColour, cohortColour]);
 });
+
+// Scenario 5 (PLAN Q59 a, Q60 b). "I compare Testkohorte with Vergleichskohorte" = the drawer selection is exactly these
+// two and the comparison view shows two series. Then, in the open drawer, tick "Alle Patienten" (three series, the
+// chart stays mounted) and untick "Vergleichskohorte" (two series). "the series Testkohorte is drawn on top of the
+// series Alle Patienten" = same DOM proxy as scenario 4: the `.recharts-scatter` group of "Testkohorte" comes after
+// the one of "Alle Patienten" in "compare-age-visus" (titled "Alter vs. Visus nach Kohorte"); series are matched to
+// the cohort legend swatch colours.
+test('[Z0-P26] Basis-Kohorte bleibt nach Wechsel der Vergleichskohorte sichtbar', async ({ page, request }) => {
+  const OTHER = 'Vergleichskohorte';
+  const headers = bearer(await apiToken(request, 'klinikleitung'));
+  const list = await request.get('/api/data/saved-searches', { headers });
+  expect(list.status()).toBe(200);
+  const { savedSearches } = (await list.json()) as { savedSearches: { id: string; name: string }[] };
+  for (const s of savedSearches.filter((x) => x.name === OTHER)) {
+    expect((await request.delete(`/api/data/saved-searches/${s.id}`, { headers })).status()).toBe(200);
+  }
+  const created = await request.post('/api/data/saved-searches', { headers, data: { name: OTHER, filters: { ageRange: [null, 60] } } });
+  expect(created.status()).toBe(201);
+  // The cohort was saved after the page loaded: reload so that the drawer lists it.
+  await page.reload();
+  await page.getByRole('tab', { name: 'Aggregiert', exact: true }).click();
+
+  const panel = aggregatePanel(page);
+  const chart = panel.getByTestId('compare-age-visus');
+  const series = chart.locator('.recharts-scatter');
+
+  // When I compare "Testkohorte" with "Vergleichskohorte".
+  let d = await openCompareDrawer(page);
+  await optionRow(d, 'Alle Patienten').getByRole('checkbox').uncheck();
+  await optionRow(d, OTHER).getByRole('checkbox').check();
+  await expect(d.locator('input[type="checkbox"]:checked')).toHaveCount(2);
+  await expect(optionRow(d, COHORT).getByRole('checkbox')).toBeChecked();
+  await page.keyboard.press('Escape');
+  await expect(d).not.toBeInViewport();
+  await expect(chart.getByRole('heading', { name: 'Alter vs. Visus nach Kohorte', exact: true })).toBeVisible();
+  await expect(series).toHaveCount(2);
+
+  // And I tick "Alle Patienten", then untick "Vergleichskohorte" in the comparison panel.
+  d = await openCompareDrawer(page);
+  await optionRow(d, 'Alle Patienten').getByRole('checkbox').check();
+  await expect(series).toHaveCount(3);
+  await optionRow(d, OTHER).getByRole('checkbox').uncheck();
+  await expect(d.locator('input[type="checkbox"]:checked')).toHaveCount(2);
+  await expect(optionRow(d, COHORT).getByRole('checkbox')).toBeChecked();
+  await expect(optionRow(d, 'Alle Patienten').getByRole('checkbox')).toBeChecked();
+  await expect(series).toHaveCount(2);
+
+  const swatchColour = async (name: string): Promise<string> =>
+    panel
+      .locator('.legend li')
+      .filter({ has: page.locator('.legendtext', { hasText: new RegExp(`^${name} \\(N=`) }) })
+      .locator('[data-legend-swatch]')
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+  const cohortColour = await swatchColour(COHORT);
+  const allColour = await swatchColour('Alle Patienten');
+  expect(cohortColour).not.toBe(allColour);
+  await expect(series.nth(0).locator('.recharts-scatter-symbol').first()).toBeAttached();
+  await expect(series.nth(1).locator('.recharts-scatter-symbol').first()).toBeAttached();
+  const fills = await series.evaluateAll((groups) =>
+    groups.map((g) => {
+      const sym = g.querySelector('.recharts-scatter-symbol path, .recharts-scatter-symbol circle, .recharts-symbols');
+      return sym ? getComputedStyle(sym).fill : null;
+    }),
+  );
+  expect(fills, 'drawing order of the series (bottom → top)').toEqual([allColour, cohortColour]);
+});
