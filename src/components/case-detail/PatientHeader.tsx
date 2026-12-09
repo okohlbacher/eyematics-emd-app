@@ -5,7 +5,6 @@ import {
   Calendar,
   Eye,
   FileWarning,
-  Layers,
   ScanEye,
   Stethoscope,
   Syringe,
@@ -63,19 +62,14 @@ export interface PatientHeaderProps {
    *  strip — toggles the same temporary injection highlight used by the IVI list
    *  and the trajectory plot marker. */
   onInjectionClick?: (date: string) => void;
-  /** M4 (v1.18): the cohort-reference overlay toggle now lives in the header. It
-   *  governs ALL case-detail plots (Visus/CRT, baseline-change, IOD,
-   *  distributions), so it is a prominent header-level control. Optional so the
-   *  header still renders standalone in tests that don't exercise the toggle. */
-  showCohortReference?: boolean;
-  onToggleCohortReference?: (next: boolean) => void;
   /** N10/N11 (v1.19 WS-B): overlay-cohort selection. The overlay can aggregate
    *  any saved/derived cohort that CONTAINS this patient; these props surface
    *  the current choice (label + N) and let the user switch it. All optional so
    *  the header still renders standalone in tests. */
   overlayCohortOptions?: Array<{ id: string; label: string; patientCount: number }>;
-  overlayCohortId?: string;
-  onSelectOverlayCohort?: (id: string) => void;
+  /** Z0-R2-F1 (Q61 a): the ticked comparison cohort; null = none ticked, so no cohort reference is shown. */
+  overlayCohortId?: string | null;
+  onSelectOverlayCohort?: (id: string | null) => void;
   /** N10: label + N of the currently-active overlay cohort (shown when the
    *  overlay is on). */
   activeOverlayCohortLabel?: string;
@@ -144,8 +138,6 @@ export default function PatientHeader({
   onOctTimelineClick,
   highlightInjectionDate = null,
   onInjectionClick,
-  showCohortReference = false,
-  onToggleCohortReference,
   overlayCohortOptions = [],
   overlayCohortId,
   onSelectOverlayCohort,
@@ -220,44 +212,21 @@ export default function PatientHeader({
               {criticalIopCount > 0 && <span className="ml-1">{t('criticalIopCount').replace('{0}', String(criticalIopCount))}</span>}
             </div>
           )}
-          {/* M4 (v1.18): cohort-reference overlay toggle — a prominent header
-              control because it governs ALL case-detail plots (Visus/CRT,
-              baseline-change, IOD, distributions), not a single chart. N3: the
-              toggle is the RIGHTMOST item in the cluster. N11 (v1.19): the
-              overlay-cohort selector sits immediately left of the toggle so the
-              peer group is chosen right where the overlay is switched on. */}
-          {onToggleCohortReference && (
+          {/* M4 (v1.18) / N3: the comparison control is the RIGHTMOST item of the cluster; it governs ALL
+              case-detail plots (Visus/CRT, baseline-change, IOD, distributions). N11 + Z0-P23 (C11, Q22, Q32): the
+              always-visible button "Kohorten vergleichen" opens a panel analogous to Verläufe — "Alle Patienten"
+              first, then the cohorts that CONTAIN this patient, at most one ticked (Q55 a). Z0-R2-F1 (Q61 a): no
+              separate checkbox "Kohorten-Referenz anzeigen" — the reference is shown exactly while a cohort is ticked. */}
+          {onSelectOverlayCohort && (
             <div className="flex items-center gap-2">
-              {/* N11 + Z0-P23 (C11, Q22, Q32): the comparison cohort is chosen in a panel analogous to Verläufe —
-                  the always-visible button "Kohorten vergleichen" opens it; "Alle Patienten" first, then the cohorts
-                  that CONTAIN this patient, exactly one ticked (checkbox panel "Vergleichskohorte wählen", Q55 a). */}
-              {onSelectOverlayCohort && (
-                <CompareCohortsButton
-                  label={t('outcomesCompareOpenDrawer')}
-                  onClick={() => setCompareOpen(true)}
-                  expanded={compareOpen}
-                  controls="outcomes-compare-drawer"
-                />
-              )}
-              <label
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer select-none border transition-colors ${
-                  showCohortReference
-                    ? 'bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700'
-                    : 'bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:bg-indigo-50 dark:hover:bg-gray-600'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <input
-                  type="checkbox"
-                  className="w-3.5 h-3.5 cursor-pointer"
-                  checked={showCohortReference}
-                  onChange={(e) => onToggleCohortReference(e.target.checked)}
-                  aria-label={t('cohortReferenceToggle')}
-                />
-                {t('cohortReferenceToggle')}
-                {/* K-bl1: explain how the cohort overlay is aggregated. */}
-                <InfoTooltip text={t('cohortAggregationInfo')} />
-              </label>
+              {/* K-bl1: explain how the cohort overlay is aggregated (left of the button, which stays rightmost). */}
+              <InfoTooltip text={t('cohortAggregationInfo')} />
+              <CompareCohortsButton
+                label={t('outcomesCompareOpenDrawer')}
+                onClick={() => setCompareOpen(true)}
+                expanded={compareOpen}
+                controls="outcomes-compare-drawer"
+              />
             </div>
           )}
         </div>
@@ -269,13 +238,14 @@ export default function PatientHeader({
           onClose={closeCompare}
           title={t('overlayCohortSelectorLabel')}
           maxSelections={1}
+          allowUntick
           // The comparison cohort is drawn as the cohort median/band in the Visus colour tone of the case view.
           swatchColor={() => VISUS_MEDIAN_COLOR}
           savedSearches={overlayCohortOptions.map((o) => ({ id: o.id, name: o.label, createdAt: '', filters: {} }))}
           patientCounts={Object.fromEntries(overlayCohortOptions.map((o) => [o.id, o.patientCount]))}
           primaryCohortId={null}
           selectedIds={overlayCohortId ? [overlayCohortId] : []}
-          onChange={(ids) => { if (ids[0]) onSelectOverlayCohort(ids[0]); }}
+          onChange={(ids) => onSelectOverlayCohort(ids[0] ?? null)}
           t={t as (key: string) => string}
         />
       )}
@@ -283,7 +253,7 @@ export default function PatientHeader({
       {/* N10 (v1.19 WS-B): when the overlay is active, surface WHICH cohort it
           aggregates (label + patient count N) under the control cluster, so the
           peer group the overlay represents is unambiguous. */}
-      {showCohortReference && activeOverlayCohortLabel && (
+      {overlayCohortId && activeOverlayCohortLabel && (
         <div className="mt-2 flex justify-end">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-medium">
             <Users className="w-3.5 h-3.5" />

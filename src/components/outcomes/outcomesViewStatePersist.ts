@@ -40,10 +40,11 @@ export interface PersistedOutcomesViewState {
   /** Z0-P12: "Fälle mit kritischen Werten hervorheben" (default off). */
   highlightCritical?: boolean;
   /**
-   * Z0-R1-F4 (UIR-CASE-018): the case view's "Kohorten-Referenz anzeigen" stays ticked on a change of case (also via
-   * the cohort list); cleared with the rest of the session view state on logout.
+   * Z0-R2-F1 (Q61 a, Q62 a; UIR-CASE-018): the comparison cohort ticked in the case view's "Kohorten vergleichen"
+   * (null = none, no cohort reference). It carries over to another case (also via the cohort list); cleared with the
+   * rest of the session view state on logout.
    */
-  caseCohortReference?: boolean;
+  caseOverlayCohortId?: string | null;
 }
 
 /** Z0-P06: a single session-wide key (the former per-cohort suffix is dropped). */

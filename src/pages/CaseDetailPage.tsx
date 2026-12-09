@@ -1,6 +1,6 @@
 /** Case detail page — EMDREQ-FALL-001 to FALL-006 (single case analysis, clinical parameters, cohort comparison). */
 import { ArrowLeft, Syringe, TrendingDown, TrendingUp } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate,useParams } from 'react-router-dom';
 import {
   Area,
@@ -37,7 +37,7 @@ import { getDateLocale } from '../utils/dateFormat';
 
 export default function CaseDetailPage() {
   const { caseId } = useParams<{ caseId: string }>();
-  const { cases, activeCases, savedSearches } = useData();
+  const { cases, activeCases, savedSearches, loading } = useData();
   const navigate = useNavigate();
   const { locale, t } = useLanguage();
   // L11b: theme-aware chart colours for the inline baseline-change ComposedChart.
@@ -53,18 +53,17 @@ export default function CaseDetailPage() {
   // K3d: the currently-highlighted injection date (temporary emphasis in the plot
   // + the Intravitreale Injektionen list). Independent of the visit highlight.
   const [highlightInjectionDate, setHighlightInjectionDate] = useState<string | null>(null);
-  // FALL-011: cohort reference overlay toggle (off by default to avoid visual clutter). Z0-R1-F4 (UIR-CASE-018): the
-  // choice outlives the case page for the session, so it stays ticked on another case; logout clears it.
-  const [showCohortReference, setShowCohortReferenceState] = useState(
-    () => readPersistedViewState()?.caseCohortReference ?? false,
+  // N11 (v1.19 WS-B) + Z0-R2-F1 (Q61 a, Q62 a): the comparison cohort ticked in "Kohorten vergleichen". null = none
+  // ticked, so no cohort reference (FALL-011: off by default to avoid visual clutter); the reference is shown exactly
+  // while a cohort is ticked. The choice outlives the case page for the session (UIR-CASE-018), so it carries over to
+  // another case; logout clears it with the rest of the session view state.
+  const [overlayCohortId, setOverlayCohortId] = useState<string | null>(
+    () => readPersistedViewState()?.caseOverlayCohortId ?? null,
   );
-  const setShowCohortReference = (on: boolean) => {
-    setShowCohortReferenceState(on);
-    writePersistedViewState(null, { caseCohortReference: on });
-  };
-  // N11 (v1.19 WS-B): the chosen overlay cohort id. ALL_PATIENTS_COHORT_ID is the
-  // default — the v1.18 behaviour where the overlay aggregates over every patient.
-  const [overlayCohortId, setOverlayCohortId] = useState(ALL_PATIENTS_COHORT_ID);
+  useEffect(() => {
+    writePersistedViewState(null, { caseOverlayCohortId: overlayCohortId });
+  }, [overlayCohortId]);
+  const showCohortReference = overlayCohortId !== null;
   const toggleInjectionHighlight = (date: string) =>
     setHighlightInjectionDate((prev) => (prev === date ? null : date));
 
@@ -78,9 +77,18 @@ export default function CaseDetailPage() {
     setPrevCaseId(caseId);
     setHighlightDate(null);
     setHighlightInjectionDate(null);
-    // N11: a saved cohort selected for the previous patient may not contain the
-    // new one — reset to the "all patients" default on navigation.
-    setOverlayCohortId(ALL_PATIENTS_COHORT_ID);
+  }
+  // Q62 a (UIR-CASE-018): once per case, after the data (incl. saved searches) has loaded — also when the page is
+  // mounted anew for another case via its route — the ticked cohort stays ticked if this case belongs to it, otherwise
+  // "Alle Patienten" is ticked; nothing ticked stays nothing ticked.
+  const [cohortCheckedFor, setCohortCheckedFor] = useState<string | undefined>(undefined);
+  if (!loading && cohortCheckedFor !== caseId) {
+    setCohortCheckedFor(caseId);
+    if (overlayCohortId !== null && overlayCohortId !== ALL_PATIENTS_COHORT_ID) {
+      const saved = savedSearches.find((s) => s.id === overlayCohortId);
+      const contains = saved ? applyFilters(activeCases, saved.filters).some((c) => c.id === caseId) : false;
+      if (!contains) setOverlayCohortId(ALL_PATIENTS_COHORT_ID);
+    }
   }
 
   const patientCase = cases.find((c) => c.id === caseId);
@@ -255,10 +263,8 @@ export default function CaseDetailPage() {
         onOctTimelineClick={handleOctTimelineClick}
         highlightInjectionDate={highlightInjectionDate}
         onInjectionClick={toggleInjectionHighlight}
-        showCohortReference={showCohortReference}
-        onToggleCohortReference={setShowCohortReference}
         overlayCohortOptions={overlayCohorts.map((c) => ({ id: c.id, label: c.label, patientCount: c.patientCount }))}
-        overlayCohortId={activeOverlayCohort.id}
+        overlayCohortId={showCohortReference ? activeOverlayCohort.id : null}
         onSelectOverlayCohort={setOverlayCohortId}
         activeOverlayCohortLabel={activeOverlayCohort.label}
         activeOverlayCohortCount={activeOverlayCohort.patientCount}

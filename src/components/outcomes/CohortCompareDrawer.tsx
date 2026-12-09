@@ -26,6 +26,11 @@ export interface CohortCompareDrawerProps {
    * replaces the ticked one and the ticked one cannot be unticked; default 4.
    */
   maxSelections?: number;
+  /**
+   * Z0-R2-F1 (Q61 a): with maxSelections = 1, the ticked cohort can be unticked again (case view: no cohort ticked =
+   * no comparison). Default false (Q55 a: the ticked one stays ticked).
+   */
+  allowUntick?: boolean;
   /** Swatch colour of a selected option by its comparison order; default: the cohort palette of the charts. */
   swatchColor?: (order: number) => string;
 }
@@ -42,6 +47,7 @@ export default function CohortCompareDrawer({
   t,
   title,
   maxSelections = 4,
+  allowUntick = false,
   swatchColor,
 }: CohortCompareDrawerProps) {
   const { effectiveTheme } = useThemeSafe();
@@ -75,9 +81,10 @@ export default function CohortCompareDrawer({
   const toggle = (id: string) => {
     if (id === primaryCohortId) return; // primary is locked
     if (single) {
-      if (selected.includes(id)) return; // exactly one stays ticked (Q55 a)
-      setPending([id]);
-      onChange([id]);
+      if (selected.includes(id) && !allowUntick) return; // exactly one stays ticked (Q55 a)
+      const next = selected.includes(id) ? [] : [id];
+      setPending(next);
+      onChange(next);
       return;
     }
     const next = selected.includes(id)

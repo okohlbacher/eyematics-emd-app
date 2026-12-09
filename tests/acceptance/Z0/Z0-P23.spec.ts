@@ -14,8 +14,12 @@
 // - Series hooks: Recharts className "series-median" (Verläufe median), "series-visus"/"series-crt" (case view).
 // - Tooltips use one shared box data-testid "chart-tooltip": one [data-tooltip-heading] line, rows [data-tooltip-row].
 // - The case-view selection (Q22) is an analogous panel: aside named "Vergleichskohorte wählen", opened by the button
-//   "Kohorten vergleichen", "Alle Patienten" first; since Z0-R1-F1 / Q55 a checkbox options of which exactly one is
-//   ticked (ticking another replaces it, the ticked one cannot be unticked), Q56 b heading kept, Q57 a hint pattern.
+//   "Kohorten vergleichen", "Alle Patienten" first; since Z0-R1-F1 / Q55 a checkbox options of which at most one is
+//   ticked (ticking another replaces it), Q56 b heading kept, Q57 a hint pattern. Since Z0-R2-F1 (Q61 a, Q62 a, C18)
+//   there is no header checkbox "Kohorten-Referenz anzeigen": the cohort reference is shown exactly while a cohort is
+//   ticked, unticking it removes the reference, none is ticked when a case opens, and on a change of case the ticked
+//   cohort stays ticked if the new case belongs to it. "a legend entry starting with 'Kohorte'" = an `li` of a Recharts
+//   legend (`.recharts-legend-wrapper li`) on the case page whose text starts with "Kohorte" (as in Z0-P15).
 // - Performance: time from the click on "Streuband (IQR)" until the IQR bands (`.recharts-area` in the Verläufe panels)
 //   have changed and a frame has been painted, measured in the page with performance.now().
 import type { APIRequestContext, Locator, Page } from '@playwright/test';
@@ -138,6 +142,31 @@ async function openCaseOfTestkohorte(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Detailansicht', exact: true }).click();
   await page.locator('tbody tr').first().click();
   await page.waitForURL(/\/case\//);
+  await expect(page.getByTestId('visus-crt-chart')).toBeVisible();
+}
+
+/** Z0-R2-F1 (Q61 a): the case view's comparison = tick one cohort in "Kohorten vergleichen" (panel closed again). */
+async function tickCaseCohort(page: Page, name: 'Testkohorte' | 'Alle Patienten'): Promise<void> {
+  await compareButton(page).click();
+  const box = optionRow(caseCompareDrawer(page), name).getByRole('checkbox');
+  await box.check();
+  await expect(box).toBeChecked();
+  await page.keyboard.press('Escape');
+}
+
+function cohortLegendEntries(page: Page): Locator {
+  return page.locator('.recharts-legend-wrapper li').filter({ hasText: /^\s*Kohorte/ });
+}
+
+/** From a case of the loaded "Testkohorte": back to its case list and open the next row (another case of it). */
+async function openAnotherCaseOfTestkohorte(page: Page): Promise<void> {
+  const firstCase = new URL(page.url()).pathname;
+  await page.goBack();
+  await page.waitForURL((url) => url.pathname === '/cohort');
+  const rows = page.locator('tbody tr');
+  if ((await rows.count()) === 0) await page.getByRole('button', { name: 'Detailansicht', exact: true }).click();
+  await rows.nth(1).click();
+  await page.waitForURL((url) => url.pathname.startsWith('/case/') && url.pathname !== firstCase);
   await expect(page.getByTestId('visus-crt-chart')).toBeVisible();
 }
 
@@ -372,7 +401,8 @@ test('[Z0-P23] Gleiche Bezeichnung des Kohorten-Medians in Verläufe und Einzelf
   await expect(legendEntry(trajectoriesPanel(page), 'Kohorten-Median CRT').first()).toHaveText('Kohorten-Median CRT');
 
   await openCaseOfTestkohorte(page);
-  await page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true }).check();
+  // Amended (Z0-R2-F1, Q63): "with 'Testkohorte' ticked in 'Kohorten vergleichen'".
+  await tickCaseCohort(page, 'Testkohorte');
   const chart = page.getByTestId('visus-crt-chart');
   await expect(chart.getByText('Kohorten-Median CRT', { exact: true })).toBeVisible();
 });
@@ -439,35 +469,58 @@ test('[Z0-P23] Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleic
   await page.keyboard.press('Escape');
 
   await openCaseOfTestkohorte(page);
+  // Amended (Z0-R2-F1, Q61 a, Q62 a, Q63): no header checkbox, no reference when the case opens.
+  await expect(page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true })).toHaveCount(0);
+  await expect(cohortLegendEntries(page)).toHaveCount(0);
+
   await compareButton(page).click();
   const d = caseCompareDrawer(page);
   await expect(d).toBeVisible();
   await expect(d.getByRole('heading', { name: 'Vergleichskohorte wählen', exact: true })).toBeVisible();
   expect(await d.getAttribute('class'), 'same panel look as on Verläufe').toBe(drawerClass);
-
-  // Q55 a: checkboxes styled like Aggregiert/Verläufe, exactly one ticked at a time.
   await expect(d.getByRole('radio')).toHaveCount(0);
   const boxes = d.getByRole('checkbox');
   expect(await boxes.count()).toBeGreaterThanOrEqual(2);
+  const checked = d.locator('input[type="checkbox"]:checked');
+  await expect(checked).toHaveCount(0);
+
+  // Only cohorts that contain this case, plus "Alle Patienten" (first).
   await expect(optionLabels(d).first()).toHaveText(/^Alle Patienten \(N=\d+ Patient:innen\)$/);
   await expect(optionRow(d, 'Testkohorte')).toHaveCount(1);
   await expect(optionRow(d, 'Vergleichskohorte')).toHaveCount(0);
 
-  const checked = d.locator('input[type="checkbox"]:checked');
-  await expect(checked).toHaveCount(1);
+  // At most one comparison cohort at a time: ticking another replaces the ticked one.
   const testBox = optionRow(d, 'Testkohorte').getByRole('checkbox');
   const all = optionRow(d, 'Alle Patienten').getByRole('checkbox');
+  await all.click();
+  await expect(all).toBeChecked();
+  await expect(checked).toHaveCount(1);
   await testBox.click();
   await expect(testBox).toBeChecked();
+  await expect(all).not.toBeChecked();
   await expect(checked).toHaveCount(1);
-  await all.click();
-  await expect(all).toBeChecked();
-  await expect(checked).toHaveCount(1);
-  await expect(testBox).not.toBeChecked();
-  // The ticked one cannot be unticked: still exactly one comparison cohort.
-  await all.click();
-  await expect(all).toBeChecked();
-  await expect(checked).toHaveCount(1);
+  await page.keyboard.press('Escape');
+
+  const chart = page.getByTestId('visus-crt-chart');
+  await expect(chart.locator('.recharts-legend-wrapper li').filter({ hasText: /^\s*Kohorten-Median Visus\s*$/ })).toHaveCount(1);
+
+  // Another case of "Testkohorte": "Testkohorte" stays ticked and its reference is shown (Q62 a).
+  await openAnotherCaseOfTestkohorte(page);
+  await expect(
+    page.getByTestId('visus-crt-chart').locator('.recharts-legend-wrapper li').filter({ hasText: /^\s*Kohorten-Median Visus\s*$/ }),
+  ).toHaveCount(1);
+  await compareButton(page).click();
+  const d2 = caseCompareDrawer(page);
+  const testBox2 = optionRow(d2, 'Testkohorte').getByRole('checkbox');
+  await expect(testBox2).toBeChecked();
+  await expect(d2.locator('input[type="checkbox"]:checked')).toHaveCount(1);
+
+  // Unticking removes the reference from every chart of the case.
+  await testBox2.click();
+  await expect(testBox2).not.toBeChecked();
+  await expect(d2.locator('input[type="checkbox"]:checked')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(cohortLegendEntries(page)).toHaveCount(0);
 });
 
 test('[Z0-P23] Einheitliches Erscheinungsbild der Kohortenauswahl @visual', async ({ page }) => {
@@ -1135,14 +1188,11 @@ test('[Z0-P23] Z0-R1-F2 Alter-vs-Visus-Punkte in der Farbe der Kohorte wie auf V
 });
 
 test('[Z0-P23] Z0-R1-F4 Kohorten-Referenz anzeigen bleibt beim Wechsel zu einem anderen Fall angehakt', async ({ page }) => {
-  // UIR-CASE-018: highlights and the comparison cohort reset, the "Kohorten-Referenz anzeigen" checkbox stays ticked.
+  // UIR-CASE-018 as amended by Q62 a (C18): highlights reset; the ticked comparison cohort stays ticked when the new
+  // case belongs to it, and the cohort reference stays shown (the header checkbox is removed, Q61 a).
   // "amber highlight" = a Behandlungsverlauf tile or injection row with the amber emphasis (class *amber-300).
   const amber = page.locator('div[class*="amber-300"]');
   await openCaseOfTestkohorte(page);
-  const firstCase = new URL(page.url()).pathname;
-  const toggle = page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true });
-  await toggle.check();
-  await expect(toggle).toBeChecked();
   await page.locator('div[role="button"][class*="min-w-[40px]"]').first().click();
   await expect(amber.first()).toBeVisible();
   await compareButton(page).click();
@@ -1151,18 +1201,14 @@ test('[Z0-P23] Z0-R1-F4 Kohorten-Referenz anzeigen bleibt beim Wechsel zu einem 
   await expect(optionRow(before, 'Testkohorte').getByRole('checkbox')).toBeChecked();
   await expect(optionRow(before, 'Alle Patienten').getByRole('checkbox')).not.toBeChecked();
   await page.keyboard.press('Escape');
+  await expect(cohortLegendEntries(page).first()).toBeVisible();
 
-  await page.goBack();
-  await page.waitForURL((url) => url.pathname === '/cohort');
-  const rows = page.locator('tbody tr');
-  if ((await rows.count()) === 0) await page.getByRole('button', { name: 'Detailansicht', exact: true }).click();
-  await rows.nth(1).click();
-  await page.waitForURL((url) => url.pathname.startsWith('/case/') && url.pathname !== firstCase);
-  await expect(page.getByTestId('visus-crt-chart')).toBeVisible();
-  await expect(page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true })).toBeChecked();
+  await openAnotherCaseOfTestkohorte(page);
   await expect(amber).toHaveCount(0);
+  await expect(cohortLegendEntries(page).first()).toBeVisible();
   await compareButton(page).click();
-  await expect(optionRow(caseCompareDrawer(page), 'Alle Patienten').getByRole('checkbox')).toBeChecked();
+  await expect(optionRow(caseCompareDrawer(page), 'Testkohorte').getByRole('checkbox')).toBeChecked();
+  await expect(optionRow(caseCompareDrawer(page), 'Alle Patienten').getByRole('checkbox')).not.toBeChecked();
 });
 
 test('[Z0-P23] Z0-R1-F5 IOD mit Kohorten-Referenz zeigt ganze Monate auf der x-Achse', async ({ page }) => {
@@ -1173,7 +1219,8 @@ test('[Z0-P23] Z0-R1-F5 IOD mit Kohorten-Referenz zeigt ganze Monate auf der x-A
   expect(iopCount(target)).toBeGreaterThan(2);
   await page.goto(`/case/${encodeURIComponent(target.id)}`);
   await expect(page.getByTestId('visus-crt-chart')).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Kohorten-Referenz anzeigen', exact: true }).check();
+  // Amended (Z0-R2-F1, Q61 a): the reference is switched on by ticking a cohort in "Kohorten vergleichen".
+  await tickCaseCohort(page, 'Alle Patienten');
   const card = page.locator('h3', { hasText: 'Augeninnendruck (IOD)' }).locator('xpath=ancestor::div[contains(@class,"rounded-xl")][1]');
   await expect(card.locator('.recharts-label').filter({ hasText: /^Monate seit Erstvisite$/ })).toHaveCount(1);
   const xs = await tickLabels(card, 'x');
@@ -1229,4 +1276,78 @@ test('[Z0-P23] Z0-R1-F10 Englischer Mouseover im Alter-vs-Visus-Diagramm ohne de
   const ticks = await tickLabels(aggregatePanel(page).getByTestId('age-visus-chart'), 'x');
   for (const l of ticks) expect(l, `English age tick "${l}" has no German unit`).not.toMatch(/J\./);
   await switchLanguage(page, 'Deutsch');
+});
+
+// Z0-R2-F1 (Q62 a, UIR-CASE-018; reviewer finding of this session): a case outside the ticked cohort ticks
+// "Alle Patienten", and that choice carries on to the next case; nothing ticked stays nothing ticked.
+async function openCaseOfVergleichskohorte(page: Page): Promise<void> {
+  await page.goto('/cohort');
+  await page.getByRole('button', { name: 'Zurücksetzen' }).click();
+  await page.getByRole('button', { name: /^Gespeicherte Suchen/ }).click();
+  await savedRow(page, 'Vergleichskohorte')
+    .getByRole('button', { name: 'Kohorte „Vergleichskohorte“ laden', exact: true })
+    .click();
+  await expect(page.getByText('Geladene Kohorte: Vergleichskohorte', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Detailansicht', exact: true }).click();
+  await page.locator('tbody tr').first().click();
+  await page.waitForURL(/\/case\//);
+  await expect(page.getByTestId('visus-crt-chart')).toBeVisible();
+}
+
+async function tickedCaseOptions(page: Page): Promise<string[]> {
+  await compareButton(page).click();
+  const d = caseCompareDrawer(page);
+  await expect(d.getByRole('checkbox').first()).toBeVisible();
+  const ticked = await d
+    .locator('label')
+    .filter({ has: page.locator('input[type="checkbox"]:checked') })
+    .locator('[data-compare-option-label]')
+    .allInnerTexts();
+  await page.keyboard.press('Escape');
+  return ticked.map((l) => l.replace(/ \(N=\d+ Patient:innen\)$/, '').trim());
+}
+
+test('[Z0-P23] Z0-R2-F1 Fall außerhalb der Vergleichskohorte zeigt Alle Patienten, und diese Wahl bleibt', async ({ page }) => {
+  await openCaseOfTestkohorte(page);
+  await tickCaseCohort(page, 'Testkohorte');
+  // "Vergleichskohorte" (age ≤ 60) and "Testkohorte" (age ≥ 70) share no case.
+  await openCaseOfVergleichskohorte(page);
+  expect(await tickedCaseOptions(page)).toEqual(['Alle Patienten']);
+  await expect(cohortLegendEntries(page).first()).toBeVisible();
+  await openCaseOfTestkohorte(page);
+  expect(await tickedCaseOptions(page), 'the choice on the previous case was "Alle Patienten"').toEqual(['Alle Patienten']);
+
+  // Nothing ticked stays nothing ticked.
+  await compareButton(page).click();
+  await optionRow(caseCompareDrawer(page), 'Alle Patienten').getByRole('checkbox').uncheck();
+  await page.keyboard.press('Escape');
+  await openCaseOfVergleichskohorte(page);
+  expect(await tickedCaseOptions(page)).toEqual([]);
+  await expect(cohortLegendEntries(page)).toHaveCount(0);
+});
+
+test('[Z0-P23] Z0-R2-F1 Englische Einzelfallansicht: Vergleich nur über Compare cohorts', async ({ page }) => {
+  // PLAN Q63: EN wording "Compare cohorts", "Show cohort reference", "Cohort median visual acuity".
+  await openCaseOfTestkohorte(page);
+  await page.evaluate(() => localStorage.setItem('emd-locale', 'en'));
+  await page.reload();
+  await expect(page.getByTestId('visus-crt-chart')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: 'Show cohort reference', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Compare cohorts', exact: true }).click();
+  const d = page.getByRole('complementary', { name: 'Select comparison cohort', exact: true });
+  await expect(d.locator('input[type="checkbox"]:checked')).toHaveCount(0);
+  const all = d.locator('label').filter({ hasText: /^All patients \(N=/ }).getByRole('checkbox');
+  await all.check();
+  await expect(all).toBeChecked();
+  await page.keyboard.press('Escape');
+  const median = page
+    .getByTestId('visus-crt-chart')
+    .locator('.recharts-legend-wrapper li')
+    .filter({ hasText: /^\s*Cohort median visual acuity\s*$/ });
+  await expect(median).toHaveCount(1);
+  await page.getByRole('button', { name: 'Compare cohorts', exact: true }).click();
+  await all.uncheck();
+  await page.keyboard.press('Escape');
+  await expect(median).toHaveCount(0);
+  await page.evaluate(() => localStorage.setItem('emd-locale', 'de'));
 });
