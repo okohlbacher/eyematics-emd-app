@@ -1461,7 +1461,7 @@ results:
     result: "not testable"      # pass | fail | not testable
     tester: "T1"
     note: "executed by Claude (manual-run.md), reviewed T1; pre-existing, class D: Observed: case opens with same pseudonym EM-UKA-0001; 'Zurück' returns to /cohort summary, Detailansicht not shown (unchanged from round 1)"
-    disposition: ""  # confirmed | not reproducible | withdrawn (the finding was wrong)
+    disposition: "confirmed"  # confirmed | not reproducible | withdrawn (the finding was wrong)
     reason: ""       # required unless confirmed
   # Z0-R1-F4 — RE-TEST of finding: 'Kohorten-Referenz anzeigen' is not kept ticked when switching to another case
   #   1. Open a case, click a Behandlungsverlauf tile, tick 'Kohorten-Referenz anzeigen' and pick a saved cohort
@@ -1503,7 +1503,7 @@ results:
     result: "not testable"      # pass | fail | not testable
     tester: "T1"
     note: "executed by Claude (manual-run.md), reviewed T1; pre-existing, class D: Observed: before reload 4 Fälle; after reload Visus Max '2' + 'Visus muss im Bereich 0–1 liegen', 33 Fälle; same after Analyse + Back (unchanged from round 1)"
-    disposition: ""  # confirmed | not reproducible | withdrawn (the finding was wrong)
+    disposition: "confirmed"  # confirmed | not reproducible | withdrawn (the finding was wrong)
     reason: ""       # required unless confirmed
   # Z0-R1-F7 — RE-TEST of finding: Empty-state card title in Verläufe invisible in dark mode
   #   1. Open /analysis?tab=trajectories&cohort=does-not-exist (theme 'Dunkel')
