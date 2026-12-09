@@ -1554,8 +1554,8 @@ results:
   #       outside the guard (component test).
   - item: UIR-ADMIN-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-002 — User list columns: username, name, role, centres, dates, sessions — Route `/admin`
   #   1. Log in as admin.
   #   2. Click "Verwaltung" in the sidebar.
@@ -1565,8 +1565,8 @@ results:
   #       never logged in show '—'.
   - item: UIR-ADMIN-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-004 — Full-text search filters users by name, centre, role key — Route `/admin`
   #   1. Log in as admin, open "Verwaltung".
   #   2. Type UKT into the "Nutzer suchen…" field.
@@ -1575,8 +1575,8 @@ results:
   #       forscher1 and forscher2 remain; counter reads e.g. '2 von 7'.
   - item: UIR-ADMIN-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-005 — Role filter dropdown restricts the user list — Route `/admin`
   #   1. Log in as admin, open "Verwaltung".
   #   2. In the role dropdown (default "Alle Rollen") select "Forscher/in".
@@ -1585,8 +1585,8 @@ results:
   #       again with '7 Nutzer'.
   - item: UIR-ADMIN-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-006 — Centre filter restricts the user list — Route `/admin`
   #   1. Log in as admin, open "Verwaltung".
   #   2. Open the centre dropdown (default "Alle Zentren") and read its options.
@@ -1595,8 +1595,8 @@ results:
   #       and klinikleitung remain.
   - item: UIR-ADMIN-006
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-008 — "Nutzer anlegen" opens form with name, role, centre fields — Route `/admin`
   #   1. Log in as admin, open "Verwaltung".
   #   2. Click "Nutzer anlegen".
@@ -1605,8 +1605,8 @@ results:
   #       toggle buttons UKA UKC UKG UKL UKM UKT under 'Zentren zuweisen*', and buttons "Speichern" / "Abbrechen".
   - item: UIR-ADMIN-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-009 — Role select offers exactly six German role names — Route `/admin`
   #   1. Log in as admin, open "Verwaltung", click "Nutzer anlegen".
   #   2. Open the "Rolle" select and read the options.
@@ -1616,8 +1616,8 @@ results:
   #       label with its icon.
   - item: UIR-ADMIN-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-010 — Create form shows "Pflichtfeld" errors for empty fields — Route `/admin`
   #   1. Log in as admin, open "Verwaltung", click "Nutzer anlegen".
   #   2. Leave all fields empty and click "Speichern".
@@ -1626,8 +1626,8 @@ results:
   #       user is created and no green banner appears.
   - item: UIR-ADMIN-010
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-011 — Create without centre shows centre-required error — Route `/admin`
   #   1. Log in as admin, open "Verwaltung", click "Nutzer anlegen".
   #   2. Fill Benutzerkennung, Vorname, Nachname; leave all centre buttons unselected.
@@ -1636,8 +1636,8 @@ results:
   #       stays open and no new row is added.
   - item: UIR-ADMIN-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-013 — Green banner shows one-time generated password — Route `/admin`
   #   1. Log in as admin, open "Verwaltung", create a user as in UIR-ADMIN-012.
   #   2. Read the banner above the "Nutzer anlegen" card.
@@ -1646,8 +1646,8 @@ results:
   #       and "Schließen".
   - item: UIR-ADMIN-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-014 — "Kopieren" copies password and shows "Kopiert!" — Route `/admin`
   #   1. Log in as admin, open "Verwaltung", create a user or click the key icon "Passwort zurücksetzen" on a test
   #       user and confirm.
@@ -1657,8 +1657,8 @@ results:
   #       displayed password.
   - item: UIR-ADMIN-014
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable (tooling): 'Kopieren' click (ref and coordinate) never changed to 'Kopiert!'; paste ≠ password — clipboard write not effective under the extension"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable (tooling): 'Kopieren' click (ref and coordinate) never changed to 'Kopiert!'; paste ≠ password — clipboard write not effective under the extension"
   # UIR-ADMIN-018 — Row edit allows names, role, centres and Aktiv — Route `/admin`
   #   1. Log in as admin, open "Verwaltung".
   #   2. Click the pencil icon ("Bearbeiten") on forscher2's row.
@@ -1667,8 +1667,8 @@ results:
   #       Vorname/Nachname/Aktiv are editable in the same row.
   - item: UIR-ADMIN-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-020 — Deactivated user shows inactive badge, cannot log in — Route `/admin`
   #   1. Log in as admin, open "Verwaltung", edit forscher2, untick "Aktiv", click "Speichern".
   #   2. In a private window open /login and log in as forscher2 with its password.
@@ -1676,8 +1676,8 @@ results:
   #       with the generic invalid-credentials message.
   - item: UIR-ADMIN-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-022 — "Passwort zurücksetzen" confirms, then shows new password — Route `/admin`
   #   1. Log in as admin, open "Verwaltung".
   #   2. Click the key icon (tooltip "Passwort zurücksetzen") on forscher2's row.
@@ -1687,8 +1687,8 @@ results:
   #       the dialog instead leaves the page unchanged.
   - item: UIR-ADMIN-022
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-024 — "TOTP zurücksetzen" works after confirmation — Route `/admin`
   #   1. As forscher2, enrol TOTP in the account page; log out.
   #   2. As admin, open "Verwaltung", click the round-key icon (tooltip "TOTP zurücksetzen") on forscher2 and
@@ -1699,8 +1699,8 @@ results:
   #       banner is shown on the admin page.
   - item: UIR-ADMIN-024
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-025 — "Sitzungen" accordion lists a user's sessions — Route `/admin`
   #   1. Log in as forscher2 in a private window.
   #   2. As admin, open "Verwaltung" and click "Sitzungen" (chevron) on forscher2's row.
@@ -1719,8 +1719,8 @@ results:
   #       redirected to the login page at its next token refresh (≤10 min).
   - item: UIR-ADMIN-026
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-027 — "Überall abmelden" signs a user out everywhere — Route `/admin`
   #   1. Log in as forscher2 in two different browsers/private windows.
   #   2. As admin, expand "Sitzungen" on forscher2 (shows 'Aktive Sitzungen (2)'), click "Überall abmelden".
@@ -1728,8 +1728,8 @@ results:
   #       forscher2 clients land on the login page at their next refresh (≤10 min).
   - item: UIR-ADMIN-027
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Admin side as expected ('Abmeldung läuft…' → 'Keine aktiven Sitzungen.'); client part needs 2 separate browsers"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Admin side as expected ('Abmeldung läuft…' → 'Keine aktiven Sitzungen.'); client part needs 2 separate browsers"
   # UIR-ADMIN-029 — Own row's delete action is disabled — Route `/admin`
   #   1. Log in as admin, open "Verwaltung".
   #   2. Hover the trash icon on the admin row; click it.
@@ -1738,8 +1738,8 @@ results:
   #       werden.', and clicking does nothing; forscher1's icon is red and clickable.
   - item: UIR-ADMIN-029
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-ADMIN-032 — "Abbrechen" closes the create form and clears its values — Route `/admin`
   #   1. Log in as admin, open "Verwaltung", click "Nutzer anlegen".
   #   2. Type abc into Benutzerkennung, click the UKA button, click "Speichern" (Pflichtfeld errors appear).
@@ -1748,8 +1748,8 @@ results:
   #       Rolle shows Forscher/in, no centre button is highlighted and no red hints are shown; no user was created.
   - item: UIR-ADMIN-032
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-001 — Analyse page reachable with Aggregiert/Verläufe tabs — Route `/analysis`
   #   1. Log in as admin and click "Analyse" in the left sidebar.
   #   2. Read the page heading "Kohortenanalyse" and the tab bar beneath the header block.
@@ -1760,8 +1760,8 @@ results:
   #       single-cohort chart cards are shown and the URL carries no ?tab= param.
   - item: UIR-AGG-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-002 — Tab selection is driven by ?tab= URL param — Route `/analysis`
   #   1. Open /analysis (no query params) while logged in.
   #   2. Click the "Verläufe" tab and read the browser address bar.
@@ -1771,8 +1771,8 @@ results:
   #       the URL is /analysis without ?tab= and the aggregate charts return; in step 4 "Aggregiert" is selected.
   - item: UIR-AGG-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-003 — ?filters= applies cohort filters to the Analyse page — Route `/analysis?filters={"gender":["female"]}`
   #   1. Open "Kohortenbildung", under "Geschlecht" select "Weiblich" and note the case count shown in the results
   #       header.
@@ -1785,8 +1785,8 @@ results:
   #       shown.
   - item: UIR-AGG-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-004 — Derived cohort name shown for ?filters= cohorts — Route `/analysis?filters={"gender":["female"],"ageRange":[60,80]}`
   #   1. Open the route above while logged in.
   #   2. Read the blue line directly below the "Kohortenanalyse" heading.
@@ -1797,8 +1797,8 @@ results:
   #       characters ends with "…".
   - item: UIR-AGG-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-005 — ?cohort=<savedId> resolves saved search and shows its name — Route `/analysis?cohort=<savedId>`
   #   1. On "Kohortenbildung" set a filter (e.g. Diagnose AMD), note the case count, and save it under "Gespeicherte
   #       Suchen" as "AMD-Test".
@@ -1809,8 +1809,8 @@ results:
   #       equals the count noted in step 1; the name persists after switching to "Aggregiert".
   - item: UIR-AGG-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-006 — Header shows case count of current cohort — Route `/analysis?cohort=<savedId>`
   #   1. On "Kohortenbildung" apply a filter, note the displayed number of cases, and save the search.
   #   2. Open the saved search via the "Outcomes anzeigen" icon, then click "Aggregiert".
@@ -1819,8 +1819,8 @@ results:
   #       step 1.
   - item: UIR-AGG-006
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-007 — Header critical-value count opens the list of critical cases — Route `/analysis`
   #   1. Log in as admin and open "Analyse" (all centres, no filter).
   #   2. Click the red "<N> Fälle mit kritischen Werten (CRT > 400 µm)" button under the "Kohortenanalyse" heading.
@@ -1832,8 +1832,8 @@ results:
   #       each prefixed with the cohort name and opening that cohort's list.
   - item: UIR-AGG-007
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-008 — Critical count uses the CRT threshold from Einstellungen — Route `/analysis`
   #   1. Log in as admin, open "Analyse" and note the red "N Fälle mit kritischen Werten (CRT > 400 µm)" count.
   #   2. Open "Einstellungen", scroll to the card "Klinische Schwellenwerte", set "CRT kritischer Schwellenwert
@@ -1846,8 +1846,8 @@ results:
   #       red in Verläufe.
   - item: UIR-AGG-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-009 — Centre multi-select chips narrow count and charts — Route `/analysis`
   #   1. Log in as admin (6 centres) and open "Analyse"; note the case count and that "Verteilung über Zentren" has
   #       6 bars.
@@ -1859,8 +1859,8 @@ results:
   #       shown and the original count/charts return.
   - item: UIR-AGG-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-010 — Centre chips never list unassigned centres — Route `/analysis`
   #   1. Log in as "epidemiologe" (assigned Aachen + Chemnitz) and open "Analyse".
   #   2. Read the chips under "ZENTRUM".
@@ -1881,8 +1881,8 @@ results:
   #       Z0-P23 C15); the sum of all N equals the header case count.
   - item: UIR-AGG-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-012 — Diagnosis distribution pie with legend and full-text tooltip — Route `/analysis?tab=aggregate`
   #   1. Open /analysis as admin and locate the card "Diagnoseverteilung" with the hint "Fahren Sie mit der Maus
   #       über die Kuchenstücke …".
@@ -1893,8 +1893,8 @@ results:
   #       the legend lists each diagnosis as "<Kurzname> (<N>)" plus its full text in a 250px-high scrollable box.
   - item: UIR-AGG-012
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-013 — Mean visus per quarter line chart — Route `/analysis?tab=aggregate`
   #   1. Open /analysis as admin and locate the card "Visus im zeitlichen Verlauf (Mittelwert)".
   #   2. Read the x-axis tick labels.
@@ -1905,8 +1905,8 @@ results:
   #       (legend "Mittlerer Visus") is drawn; it differs from the Verläufe median without any error.
   - item: UIR-AGG-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-014 — CRT distribution histogram with visible bars — Route `/analysis?tab=aggregate`
   #   1. Open /analysis as admin and locate the card "Netzhautdicke (CRT) Verteilung".
   #   2. Read the x-axis labels.
@@ -1916,8 +1916,8 @@ results:
   #       heights proportional to counts; the tooltip reads "Messungen: <N>".
   - item: UIR-AGG-014
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-015 — Age vs. visus scatter in the cohort colour with median line and ascending axis — Route `/analysis?tab=aggregate`
   #   1. Open /analysis as admin and locate the full-width card "Alter vs. Visus (letzter Messwert)"; note the
   #       colour of the active cohort on "Verläufe".
@@ -1929,8 +1929,8 @@ results:
   #       line labelled "Median: 0.xx" is drawn; the tooltip shows "Alter: <n> J." and "Visus: <v>".
   - item: UIR-AGG-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-016 — Comparison on Aggregiert: button, drawer and every chart per cohort — Route `/analysis?cohorts=<id1>,<id2>&tab=aggregate`
   #   1. On "Kohortenbildung" save two searches (e.g. "AMD" and "DR") and copy their ids from the "Outcomes
   #       anzeigen" link URLs.
@@ -1941,8 +1941,8 @@ results:
   #       colours (dark palette in dark mode).
   - item: UIR-AGG-016
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-018 — Aggregate charts restyle for dark mode — Route `/analysis?tab=aggregate`
   #   1. Open /analysis as admin in light mode and note grid/tick colours in "Verteilung über Zentren".
   #   2. In the sidebar footer click the theme trigger (title "Design", shows the current mode name) and choose
@@ -1965,8 +1965,8 @@ results:
   #       /analysis?tab=trajectories&cohort=<savedId> with the same cohort name and count shown.
   - item: UIR-AGG-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AGG-020 — Diagnosis labels follow the UI language — Route `/analysis?tab=aggregate`
   #   1. Open /analysis as admin (German UI) and read the legend of "Diagnoseverteilung" (e.g. "Diabetische
   #       Retinopathie", full text "Diabetische Retinopathie (312898008)").
@@ -1977,8 +1977,8 @@ results:
   #       <N>".
   - item: UIR-AGG-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-002 — Audit table has five columns, newest entry first — Route `/audit`
   #   1. Log in as admin.
   #   2. Click "Protokoll" in the sidebar.
@@ -2000,8 +2000,8 @@ results:
   #       shows a single number (e.g. "Einträge: 12"), not "N gefiltert von M".
   - item: UIR-AUDIT-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-006 — Own login appears as a new entry with username as actor — Route `/audit`
   #   1. Log out, then log in as admin.
   #   2. Open "Protokoll" and set "Kategorie" to "Authentifizierung".
@@ -2010,8 +2010,8 @@ results:
   #       = "Anmeldung als admin", Status = green 200.
   - item: UIR-AUDIT-006
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-011 — Admin can filter the Protokoll by user — Route `/audit`
   #   1. Log in as admin and open "Protokoll".
   #   2. In the filter bar, open the "Benutzer" select and choose a username other than admin (e.g. a researcher who
@@ -2023,8 +2023,8 @@ results:
   #       select is reachable.
   - item: UIR-AUDIT-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-012 — User can filter the Protokoll by category — Route `/audit`
   #   1. Log in as admin and open "Protokoll".
   #   2. Set "Kategorie" to "Authentifizierung".
@@ -2046,8 +2046,8 @@ results:
   #       4: the table shows "Keine Audit-Einträge entsprechen Ihren Filtern."
   - item: UIR-AUDIT-013
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Precondition unmet: fresh volume has entries from today only; Von=today keeps all rows, Bis=yesterday → empty message"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Precondition unmet: fresh volume has entries from today only; Von=today keeps all rows, Bis=yesterday → empty message"
   # UIR-AUDIT-014 — Admin can search the Protokoll by cohort hash — Route `/audit`
   #   1. Log in as admin, open Analyse → Verläufe with a saved cohort so an outcomes view-open/aggregate row is
   #       written.
@@ -2060,8 +2060,8 @@ results:
   #       error card "Server returned 400".
   - item: UIR-AUDIT-014
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-015 — 'Nur Fehler' shows only failed entries — Route `/audit`
   #   1. Cause one failed login (wrong password) and then log in as admin.
   #   2. Open "Protokoll" and tick the "Nur Fehler" checkbox.
@@ -2070,8 +2070,8 @@ results:
   #       before ticking. Unticking restores the full list.
   - item: UIR-AUDIT-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-016 — 'CSV exportieren' downloads the displayed entries — Route `/audit`
   #   1. Log in as admin, open "Protokoll" and set "Kategorie" to "Authentifizierung".
   #   2. Click "CSV exportieren" and open the downloaded file.
@@ -2082,8 +2082,8 @@ results:
   #       same Aktion labels). Step 3: "CSV exportieren" is greyed out and not clickable.
   - item: UIR-AUDIT-016
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-017 — Admin-only 'JSON exportieren' downloads the full log — Route `/audit`
   #   1. Log in as admin, open "Protokoll" and set "Kategorie" to "Authentifizierung" (to prove the export ignores
   #       filters).
@@ -2094,8 +2094,8 @@ results:
   #       truncated:false. Step 3: non-admin is redirected to Startseite; no "JSON exportieren" button exists.
   - item: UIR-AUDIT-017
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-018 — No edit or delete control for audit entries — Route `/audit`
   #   1. Log in as admin and open "Protokoll".
   #   2. Inspect the controls row above the table and hover over several rows.
@@ -2106,8 +2106,8 @@ results:
   #       reload.
   - item: UIR-AUDIT-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUDIT-019 — Empty-filter state message when no entries match — Route `/audit`
   #   1. Log in as admin and open "Protokoll".
   #   2. Set "Von" to a date in the future.
@@ -2116,8 +2116,8 @@ results:
   #       "Einträge:" count reads 0 and "CSV exportieren" is disabled.
   - item: UIR-AUDIT-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-001 — Unauthenticated access to protected routes redirects to /login — Route `/cohort`
   #   1. Log out (or open a fresh private window so sessionStorage is empty).
   #   2. Type http://<host>/cohort into the address bar and press Enter.
@@ -2126,8 +2126,8 @@ results:
   #       is shown; no page content from the protected route is rendered.
   - item: UIR-AUTH-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-002 — Login page shows Benutzerkennung, Passwort and Weiter — Route `/login`
   #   1. Open /login while logged out (German locale).
   #   2. Look at the white login card.
@@ -2136,8 +2136,8 @@ results:
   #       shown.
   - item: UIR-AUTH-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-003 — Password field has a show/hide toggle — Route `/login`
   #   1. Open /login logged out and type any text into "Passwort".
   #   2. Click the eye icon at the right end of the "Passwort" field.
@@ -2147,8 +2147,8 @@ results:
   #       "Passwort anzeigen" and aria-pressed="false".
   - item: UIR-AUTH-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-004 — Login page offers a language toggle — Route `/login`
   #   1. Open /login logged out with German active.
   #   2. Note the small globe button below the form labelled "English" and click it.
@@ -2158,8 +2158,8 @@ results:
   #       the toggle reads "English".
   - item: UIR-AUTH-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-006 — Valid credentials log the user in and land on Startseite — Route `/login`
   #   1. Open /login logged out (2FA off in Einstellungen).
   #   2. Enter "Benutzerkennung" forscher1 and the documented default "Passwort" (docs/Konfiguration.md
@@ -2169,8 +2169,8 @@ results:
   #       and the centre cards; the sidebar footer shows forscher1 / researcher.
   - item: UIR-AUTH-006
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-008 — Wrong credentials show one generic, non-revealing error — Route `/login`
   #   1. Open /login logged out; enter "Benutzerkennung" nobody_xyz and any "Passwort"; click "Weiter".
   #   2. Note the red error text. Enter "Benutzerkennung" forscher1 with a wrong "Passwort"; click "Weiter".
@@ -2180,8 +2180,8 @@ results:
   #       on /.
   - item: UIR-AUTH-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-009 — Remaining-attempts hint counts down after failures — Route `/login`
   #   1. Open /login logged out (default maxLoginAttempts 5, user not previously failed).
   #   2. Enter "Benutzerkennung" forscher2 with a wrong "Passwort"; click "Weiter".
@@ -2191,8 +2191,8 @@ results:
   #       the lockout message.)
   - item: UIR-AUTH-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-010 — Lockout after max failed attempts with mm:ss countdown — Route `/login`
   #   1. Open /login logged out; enter "Benutzerkennung" kliniker with a wrong "Passwort" and click "Weiter" five
   #       times in a row.
@@ -2203,8 +2203,8 @@ results:
   #       allowed). At 00:00 the error box disappears and "Weiter" is enabled again; step 3 logs in.
   - item: UIR-AUTH-010
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-012 — OTP step appears after correct password when 2FA is enabled — Route `/login`
   #   1. As admin open /settings and ensure the switch under "Zwei-Faktor-Authentisierung" / "OTP-Prüfung bei
   #       Anmeldung" is OFF; log out; log in as forscher1 with the correct password.
@@ -2216,8 +2216,8 @@ results:
   #       oder Recovery-Code'), a blue "Anmelden" button and a grey "Zurück" link-button. Step 4 lands on /.
   - item: UIR-AUTH-012
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-013 — Zurück aborts the OTP step without logging in — Route `/login`
   #   1. With 2FA enabled (see UIR-AUTH-012) log in as forscher1 with the correct password and click "Weiter" to
   #       reach the OTP step.
@@ -2227,8 +2227,8 @@ results:
   #       values are still in the fields); step 3 redirects to /login — no session was created.
   - item: UIR-AUTH-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-014 — Wrong OTP shows an error and returns to the credentials step — Route `/login`
   #   1. With 2FA enabled log in as forscher2 with the correct password and click "Weiter".
   #   2. Enter 000000 into "OTP-Code" and click "Anmelden".
@@ -2250,8 +2250,8 @@ results:
   #       returns to /login where no sidebar exists.
   - item: UIR-AUTH-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-016 — Abmelden logs out and returns to /login — Route `/cohort`
   #   1. Log in as forscher1 and open /cohort.
   #   2. Click the door/arrow icon at the bottom right of the sidebar (tooltip "Abmelden").
@@ -2260,8 +2260,8 @@ results:
   #   Expected: Step 2 shows /login. Steps 3 and 4 both end on /login without rendering the cohort page.
   - item: UIR-AUTH-016
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-017 — Logout clears session and recent-item storage — Route `/`
   #   1. Log in as forscher1, open a case from Kohortenbildung so it appears under "Weitermachen" on the Startseite,
   #       and set an age filter in Kohortenbildung.
@@ -2273,8 +2273,8 @@ results:
   #       4 the "Weitermachen" panel shows its empty state and the cohort filters are reset.
   - item: UIR-AUTH-017
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-018 — Logout in one tab logs out sibling tabs — Route `/analysis`
   #   1. Log in as forscher1; open a second tab of the same browser profile at /analysis (sessionStorage is per tab,
   #       so log in there too if prompted).
@@ -2283,16 +2283,16 @@ results:
   #   Expected: The second tab navigates to /login on its own within about a second.
   - item: UIR-AUTH-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-019 — New browser session requires a fresh login — Route `/login`
   #   1. Log in as forscher1 and open /cohort.
   #   2. Quit the browser completely (all windows), then start it again and open http://<host>/cohort.
   #   Expected: The login page is shown; no automatic re-login happens.
   - item: UIR-AUTH-019
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Requires quitting the whole browser (all windows); the agent drives the operator's own Chrome session"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Requires quitting the whole browser (all windows); the agent drives the operator's own Chrome session"
   # UIR-AUTH-020 — Inactivity warning banner with mm:ss countdown — Route `/`
   #   1. On the verify container run: docker exec emd-verify sed -i 's/inactivityTimeoutMs:
   #       600000/inactivityTimeoutMs: 120000/; s/warningBeforeMs: 180000/warningBeforeMs: 60000/'
@@ -2305,8 +2305,8 @@ results:
   #       Abmeldung in 01:00' ticking down once per second.
   - item: UIR-AUTH-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-021 — Activity dismisses the inactivity warning — Route `/`
   #   1. With the shortened timeouts from UIR-AUTH-020 log in and wait until the amber banner is visible.
   #   2. Move the mouse a few centimetres (or press Shift).
@@ -2315,8 +2315,8 @@ results:
   #       happens while activity continues.
   - item: UIR-AUTH-021
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-022 — Automatic logout when inactivity timeout elapses — Route `/`
   #   1. With auth.inactivityTimeoutMs: 120000 / warningBeforeMs: 60000 in config/settings.yaml, log in as forscher1
   #       on the Startseite.
@@ -2326,8 +2326,8 @@ results:
   #       Protokoll (as admin) the event appears as a normal 'Abmeldung' entry for forscher1 — not 'Auto-Abmeldung'.
   - item: UIR-AUTH-022
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-023 — Account page lets the user change their password — Route `/account`
   #   1. Log in as forscher2 and click the user block in the sidebar footer to open /account.
   #   2. Under "Passwort ändern" enter the current password, new password 'abcdefg' (7 chars), confirmation
@@ -2340,8 +2340,8 @@ results:
   #       step 5 logs in successfully (and the old password no longer works).
   - item: UIR-AUTH-023
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-024 — Password change shows a success banner that clears after 30 s — Route `/account`
   #   1. Log in as kliniker and open /account.
   #   2. Submit a valid password change under "Passwort ändern" (correct current password, new password >= 8 chars
@@ -2351,8 +2351,8 @@ results:
   #       Sitzungen wurden ungültig.'; after about 30 seconds the box disappears by itself.
   - item: UIR-AUTH-024
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-025 — Account page shows TOTP status and allows enrol/disable — Route `/account`
   #   1. Log in as klinikleitung and open /account; read the section "Zwei-Faktor-Authentifizierung (TOTP)".
   #   2. Click "TOTP aktivieren".
@@ -2368,8 +2368,8 @@ results:
   #       nicht aktiv' state.
   - item: UIR-AUTH-025
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-026 — Empty login fields are rejected client-side with a hint — Route `/login`
   #   1. Open /login logged out; leave both fields empty and click "Weiter".
   #   2. Type forscher1 into "Benutzerkennung", leave "Passwort" empty and click "Weiter" (watch the devtools
@@ -2380,8 +2380,8 @@ results:
   #       /api/auth/login is sent; step 3 shows 'Bitte OTP eingeben.' and stays on the OTP step.
   - item: UIR-AUTH-026
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-AUTH-027 — Rejected token refresh ends the session and redirects to /login — Route `/cohort`
   #   1. Log in as forscher1 in browser A and open /cohort.
   #   2. In browser B log in as admin, open Verwaltung and use "Passwort zurücksetzen" for forscher1 (confirm the
@@ -2392,8 +2392,8 @@ results:
   #       server rejects with 401); typing /cohort afterwards also shows /login.
   - item: UIR-AUTH-027
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Needs two separate browsers (A forscher1, B admin) and >10 min until access-token expiry"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Needs two separate browsers (A forscher1, B admin) and >10 min until access-token expiry"
   # UIR-CASE-001 — Open case from Kohortenbildung Detailansicht row — Route `/cohort`
   #   1. Log in and open Kohortenbildung (/cohort).
   #   2. Switch the result view to "Detailansicht".
@@ -2412,8 +2412,8 @@ results:
   #   Expected: URL becomes /case/<id> and the case page header shows the same pseudonym.
   - item: UIR-CASE-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-003 — Unknown case id shows not-found message — Route `/case/does-not-exist`
   #   1. While logged in, open /case/does-not-exist directly in the address bar.
   #   2. Observe the page.
@@ -2422,8 +2422,8 @@ results:
   #       "Zurück" navigates back in history.
   - item: UIR-CASE-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-004 — Patient header fields and Zurück button — Route `/case/pat-uka-003`
   #   1. Open /cohort, switch to "Detailansicht", click any row (or open /case/pat-uka-003 directly).
   #   2. Inspect the top white card.
@@ -2432,8 +2432,8 @@ results:
   #       name, a badge "Rechtes Auge (OD)" or "Linkes Auge (OS)", and a badge "N Kontakte".
   - item: UIR-CASE-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-005 — No identifying data anywhere on the case page — Route `/case/pat-uka-003`
   #   1. Open any case page.
   #   2. Use the browser find (Ctrl/Cmd+F) for a date in the past that could be a birth date (e.g. '19' followed by
@@ -2443,8 +2443,8 @@ results:
   #       Jahre") appears anywhere.
   - item: UIR-CASE-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-006 — Diagnosis pills with short label and full-term tooltip — Route `/case/pat-uka-003`
   #   1. Open /case/pat-uka-003 (primary diagnosis SNOMED 267718000, AMD).
   #   2. In the header, hover the purple diagnosis pill for about one second.
@@ -2462,16 +2462,16 @@ results:
   #       injection has a reason code; it is absent otherwise.
   - item: UIR-CASE-007
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-008 — Adverse-events badge count matches AE section — Route `/case/:caseId`
   #   1. On /cohort Detailansicht open cases until the header shows an orange badge "N Unerwünschte Ereignisse".
   #   2. Scroll down to the orange section "Unerwünschte Ereignisse (N)" and count its rows.
   #   Expected: The badge number, the section heading number and the number of listed rows are identical.
   - item: UIR-CASE-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-009 — Kritische Überschreitungen badge with per-metric counts — Route `/case/:caseId`
   #   1. Open a case whose Visus/CRT chart has CRT points above the red 400 line.
   #   2. Read the red header badge.
@@ -2480,8 +2480,8 @@ results:
   #       equal to the number of CRT points above the line. Step 3: no red badge.
   - item: UIR-CASE-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-012 — Kohorten-Referenz toggle in header, off by default — Route `/case/:caseId`
   #   1. Open a case that shows an orange or red warning badge in the header.
   #   2. Confirm the checkbox "Kohorten-Referenz anzeigen" is unchecked and is the rightmost element of the header's
@@ -2493,8 +2493,8 @@ results:
   #       grey cloud (scatter) appear. Step 4: all of them vanish and the count histograms return.
   - item: UIR-CASE-012
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-013 — Kohorten vergleichen button with the Vergleichskohorte wählen panel — Route `/case/:caseId`
   #   1. On /cohort create and save a search (e.g. centre = the case's centre) so it contains the target patient.
   #   2. Open that patient's case page; tick "Kohorten-Referenz anzeigen".
@@ -2506,8 +2506,8 @@ results:
   #       Patienten" is listed.
   - item: UIR-CASE-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-014 — Active cohort label with name and N — Route `/case/:caseId`
   #   1. Open a case page and tick "Kohorten-Referenz anzeigen".
   #   2. Read the indigo badge below the control cluster.
@@ -2516,8 +2516,8 @@ results:
   #       saved search name and its N. Unticking hides the badge.
   - item: UIR-CASE-014
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-015 — Behandlungsverlauf timeline strip with per-contact icons — Route `/case/pat-uka-003`
   #   1. Open the case page.
   #   2. Below the diagnosis pills find the uppercase heading "BEHANDLUNGSVERLAUF".
@@ -2527,8 +2527,8 @@ results:
   #       µm'), syringe ('Intravitreale Injektion') and/or camera-eye icon ('OCT: …') depending on the contact.
   - item: UIR-CASE-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-016 — Timeline tile click highlights the visit date — Route `/case/pat-uka-003`
   #   1. Open the case page with the overlay off.
   #   2. Click the body of a Behandlungsverlauf tile that contains an eye or pulse icon.
@@ -2539,8 +2539,8 @@ results:
   #       both charts. Step 4: tile and lines are cleared.
   - item: UIR-CASE-016
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-017 — Injection highlight via strip or list — Route `/case/pat-uka-003`
   #   1. Open a case with injections (pat-uka-003 lists "Intravitreale Injektionen (22)").
   #   2. Click a syringe icon in the Behandlungsverlauf strip.
@@ -2551,8 +2551,8 @@ results:
   #       pressed=true).
   - item: UIR-CASE-017
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-018 — Highlights and cohort selection reset on case change — Route `/case/:caseId`
   #   1. Open a case, click a Behandlungsverlauf tile (amber line visible), tick the cohort reference and pick a
   #       saved cohort if offered.
@@ -2562,8 +2562,8 @@ results:
   #       Patienten"; the "Kohorten-Referenz anzeigen" checkbox is still ticked.
   - item: UIR-CASE-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-019 — Timeline camera icon jumps to OCT image — Route `/case/pat-uka-003`
   #   1. Open /case/pat-uka-003 (one OCT image dated 2023-11-12) or any case of a centre with OCT count > 0 on the
   #       Startseite.
@@ -2572,8 +2572,8 @@ results:
   #       caption (with ≥2 images the thumbnail with blue border is that date).
   - item: UIR-CASE-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-020 — Dual-axis Visus/CRT time-course chart — Route `/case/pat-uka-003`
   #   1. Open the case page; find the card "Visusverlauf und Netzhautdicke (CRT)".
   #   2. Hover a data point.
@@ -2582,8 +2582,8 @@ results:
   #       <Wert>' for Visus (logMAR) and CRT.
   - item: UIR-CASE-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-021 — Clickable injection markers on the time axis — Route `/case/pat-uka-003`
   #   1. Open a case with injections (pat-uka-003 has 22).
   #   2. In "Visusverlauf und Netzhautdicke (CRT)" locate the thin blue dashed vertical lines labelled 'IVI'.
@@ -2592,24 +2592,24 @@ results:
   #       Injektionen" is highlighted; clicking again reverts.
   - item: UIR-CASE-021
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-022 — CRT legend label and upright right-axis title — Route `/case/pat-uka-003`
   #   1. Open the case page; look at the "Visusverlauf und Netzhautdicke (CRT)" legend and the right axis.
   #   Expected: Legend entry 'CRT (µm)'; the right axis title 'Netzhautdicke (µm)' is rotated like the left axis
   #       title (reads bottom-to-top), not mirrored or upside-down.
   - item: UIR-CASE-022
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-023 — Visus axis title and full legend label (logMAR) — Route `/case/pat-uka-003`
   #   1. Open the case page and look at the "Visusverlauf und Netzhautdicke (CRT)" card.
   #   Expected: Left axis title reads 'Visus (logMAR)'; the legend under the chart contains the complete text 'Visus
   #       (logMAR, bestkorrigiert)'.
   - item: UIR-CASE-023
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-024 — Filled markers only, no 'Offene Kreise' — Route `/case/:caseId`
   #   1. Open a case where some dates have only Visus or only CRT (gaps in one series).
   #   2. Inspect the "Visusverlauf und Netzhautdicke (CRT)" chart and the whole page text.
@@ -2617,8 +2617,8 @@ results:
   #       caption or tooltip mentions 'Offene Kreise' / 'interpoliert'.
   - item: UIR-CASE-024
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-025 — Legend never describes an undrawn style — Route `/case/pat-uka-003`
   #   1. With the overlay off, read every legend entry of Visusverlauf und Netzhautdicke (CRT), Veränderung von
   #       Visus und CRT zum Ausgangswert (jeweils erste Messung), the histograms, Visus vs. CRT and IOD.
@@ -2627,8 +2627,8 @@ results:
   #       'Kohorten-…' entries exist.
   - item: UIR-CASE-025
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-027 — Red critical CRT threshold line follows settings — Route `/case/pat-uka-003`
   #   1. Log in as admin. Open the case; in "Visusverlauf und Netzhautdicke (CRT)" locate the red dashed line
   #       labelled 'Kritisch' at 400 on the right axis.
@@ -2637,8 +2637,8 @@ results:
   #   Expected: The red line now sits at 350 on the CRT axis. Restore 400 afterwards.
   - item: UIR-CASE-027
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-028 — Calendar-date x-axis is linear in time — Route `/case/:caseId`
   #   1. Open a case whose Behandlungsverlauf shows uneven gaps (e.g. 1 month then 6 months) with the overlay off.
   #   2. Compare horizontal distances between consecutive points in Visusverlauf und Netzhautdicke (CRT),
@@ -2647,8 +2647,8 @@ results:
   #       dates.
   - item: UIR-CASE-028
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-029 — Overlay switches x-axis to months since first visit — Route `/case/pat-uka-003`
   #   1. Open a case with injections; click a timeline tile so an amber highlight line shows.
   #   2. Note the X tick labels (MM/YY) and the positions of the IVI markers and highlight.
@@ -2657,8 +2657,8 @@ results:
   #       the amber highlight re-position onto the month axis. Unticking restores dates.
   - item: UIR-CASE-029
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-030 — Cohort median line and IQR band on Visus/CRT — Route `/case/pat-uka-003`
   #   1. Open the case page; tick "Kohorten-Referenz anzeigen".
   #   2. Inspect "Visusverlauf und Netzhautdicke (CRT)".
@@ -2668,8 +2668,8 @@ results:
   #       clearly readable. Step 3: they disappear.
   - item: UIR-CASE-030
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-031 — Four cohort legend entries with translucent IQR swatches — Route `/case/pat-uka-003`
   #   1. Open the case page; tick "Kohorten-Referenz anzeigen".
   #   2. Read the legend under "Visusverlauf und Netzhautdicke (CRT)".
@@ -2678,8 +2678,8 @@ results:
   #       patient series.
   - item: UIR-CASE-031
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-032 — Band labelled as IQR, never standard deviation — Route `/case/pat-uka-003`
   #   1. Tick "Kohorten-Referenz anzeigen".
   #   2. Read legends of Visusverlauf und Netzhautdicke (CRT), Veränderung von Visus und CRT zum Ausgangswert
@@ -2688,8 +2688,8 @@ results:
   #       not occur anywhere on the page.
   - item: UIR-CASE-032
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-033 — Cohort aggregated by relative time since first visit — Route `/case/pat-uka-003`
   #   1. Tick "Kohorten-Referenz anzeigen".
   #   2. Hover the ℹ icon inside the toggle label.
@@ -2698,8 +2698,8 @@ results:
   #       'Monate seit Erstvisite'.
   - item: UIR-CASE-033
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-034 — Tooltips show medians, never IQR band values — Route `/case/pat-uka-003`
   #   1. Tick "Kohorten-Referenz anzeigen".
   #   2. Hover a visit point in "Visusverlauf und Netzhautdicke (CRT)"; then hover the same relative month in
@@ -2709,8 +2709,8 @@ results:
   #       '12,14'.
   - item: UIR-CASE-034
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-035 — Info icons explain plots and overlay aggregation — Route `/case/pat-uka-003`
   #   1. Hover the ℹ next to 'Visusverlauf und Netzhautdicke (CRT)', 'Veränderung von Visus und CRT zum Ausgangswert
   #       (jeweils erste Messung)' and 'Augeninnendruck (IOD)' with the overlay off.
@@ -2731,8 +2731,8 @@ results:
   #       injections text.
   - item: UIR-CASE-036
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-037 — Baseline-change chart titled with quantities and reference — Route `/case/pat-uka-003`
   #   1. Open the case; find the card "Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)" under
   #       the Visus/CRT row.
@@ -2742,8 +2742,8 @@ results:
   #       Ausgangswert (jeweils erste Messung)', also with "Kohorten-Referenz anzeigen" ticked.
   - item: UIR-CASE-037
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-038 — Baseline change anchored per metric — Route `/case/:caseId`
   #   1. Open a case whose Behandlungsverlauf shows a first tile with only an eye icon (Visus) and a later tile with
   #       the first pulse icon (CRT).
@@ -2753,8 +2753,8 @@ results:
   #       the Visus series.
   - item: UIR-CASE-038
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Precondition unmet: no case found whose first Visus tile precedes the first CRT tile (17 cases sampled)"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Precondition unmet: no case found whose first Visus tile precedes the first CRT tile (17 cases sampled)"
   # UIR-CASE-039 — Baseline chart overlay with unified legend — Route `/case/pat-uka-003`
   #   1. Click a timeline tile (amber line visible), then tick "Kohorten-Referenz anzeigen".
   #   2. Inspect "Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)".
@@ -2765,8 +2765,8 @@ results:
   #       und Netzhautdicke (CRT).
   - item: UIR-CASE-039
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-040 — Visus and CRT count histograms — Route `/case/pat-uka-003`
   #   1. Open the case with the overlay off; scroll to the row with "Visus-Verteilung" and "CRT-Verteilung (µm)".
   #   2. Hover a bar in each.
@@ -2775,8 +2775,8 @@ results:
   #       tooltip reads 'Messungen: N (P%)'.
   - item: UIR-CASE-040
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-041 — Paired patient/cohort % bars with overlay on — Route `/case/pat-uka-003`
   #   1. Tick "Kohorten-Referenz anzeigen"; look at "Visus-Verteilung" and "CRT-Verteilung (µm)".
   #   2. Hover a bin column.
@@ -2787,8 +2787,8 @@ results:
   #       heights return.
   - item: UIR-CASE-041
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-042 — Visus vs. CRT scatter with labelled axes — Route `/case/pat-uka-003`
   #   1. Open the case; find the card "Visus vs. CRT" right of the histograms.
   #   2. Hover an amber point.
@@ -2796,8 +2796,8 @@ results:
   #       'Visus: 0,xx' (decimal comma in German, '0.xx' in English; Z0-P23, Q42) and 'CRT: NNN µm'.
   - item: UIR-CASE-042
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-043 — Scatter shows cohort cloud with overlay on — Route `/case/pat-uka-003`
   #   1. Tick "Kohorten-Referenz anzeigen".
   #   2. Look at "Visus vs. CRT".
@@ -2805,8 +2805,8 @@ results:
   #       and 'Messungen' is shown; unticking removes both.
   - item: UIR-CASE-043
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-044 — Augeninnendruck (IOD) chart with method and threshold — Route `/case/pat-uka-003`
   #   1. Open the case; find the card "Augeninnendruck (IOD)" (first of the three-card row).
   #   2. Note the red dashed line labelled '21'.
@@ -2818,8 +2818,8 @@ results:
   #       line moves to 18 and its label reads '18'. Step 4: the card shows 'Keine Daten verfügbar'.
   - item: UIR-CASE-044
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-045 — IOD overlay as median line plus IQR band — Route `/case/:caseId`
   #   1. On /cohort Detailansicht open the case with pseudonym EM-UKT-0027.
   #   2. Tick "Kohorten-Referenz anzeigen" and inspect "Augeninnendruck (IOD)".
@@ -2828,8 +2828,8 @@ results:
   #       'Kohorten-Median IOD' and 'Kohorten-IQR IOD (25.–75. Perz.)'; no bars.
   - item: UIR-CASE-045
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-046 — Refraktion card with sphere, cylinder, axis — Route `/case/pat-uka-003`
   #   1. Open the case; find the "Refraktion (OD/OS)" card (middle card of the three-card row; pat-uka-003 has 2
   #       refraction dates).
@@ -2837,8 +2837,8 @@ results:
   #       (x.xx dpt), 'Achse' (n°); 'Keine Daten verfügbar' when the case has no refraction.
   - item: UIR-CASE-046
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-047 — HbA1c card with diabetes onset and red >7.0 — Route `/case/:caseId`
   #   1. On /cohort filter diagnosis = diabetic macular oedema / E11.9, switch to Detailansicht and open a case.
   #   2. Inspect the "HbA1c" card (right card of the three-card row).
@@ -2857,8 +2857,8 @@ results:
   #       rows reading '<condition> seit <date>'. Step 2: 'Keine Anamnese dokumentiert'.
   - item: UIR-CASE-048
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-049 — Befunde split into anterior and posterior segment — Route `/case/pat-uka-003`
   #   1. Open the case; scroll to the "Befunde" card next to Anamnese (pat-uka-003 has 2 anterior + 2 posterior
   #       findings).
@@ -2867,8 +2867,8 @@ results:
   #       finding, date and '(OD)'/'(OS)'. Step 2: 'Keine Befunde'.
   - item: UIR-CASE-049
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-050 — Unerwünschte Ereignisse section with status badges — Route `/case/:caseId`
   #   1. From the /cohort "Detailansicht" table open cases (e.g. of centre UKA) until the case header shows the
   #       orange "N Unerwünschte Ereignisse" badge; record that case id in notes for later rounds.
@@ -2878,8 +2878,8 @@ results:
   #       (green). Step 3: no adverse-events section at all (not a '(0)' heading).
   - item: UIR-CASE-050
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-051 — Medikation card with switch marker — Route `/case/pat-uka-003`
   #   1. Open a case; scroll to the "Medikation (N)" card (pat-uka-003: 'Medikation (1)', Aflibercept, Aktiv).
   #   2. Find a case whose card lists two different agents where the first has an end date.
@@ -2889,8 +2889,8 @@ results:
   #       dokumentiert.'.
   - item: UIR-CASE-051
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-052 — OCT viewer with thumbnails, stepping and dropdown — Route `/case/:caseId`
   #   1. On Startseite pick a centre card with OCT count > 1 per case; open one of its cases from /cohort (pat-
   #       uka-003 has only ONE image, so thumbnails/arrows are absent there).
@@ -2912,8 +2912,8 @@ results:
   #       '300%'. Step 3: a dark full-window overlay with the viewer at '100%' opens; X closes it.
   - item: UIR-CASE-053
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-054 — OCT Vergleich compare mode — Route `/case/:caseId`
   #   1. Open a case with ≥2 OCT images (not pat-uka-003); click "Vergleich" in the OCT card header.
   #   2. Change the right-hand select to another date.
@@ -2922,8 +2922,8 @@ results:
   #       image/caption changes. Step 3: single-image view with thumbnails returns.
   - item: UIR-CASE-054
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-055 — OCT images served only through authenticated API — Route `/case/pat-uka-003`
   #   1. Logged in, open a case with OCT images and confirm the images render; in DevTools → Elements note the <img
   #       src> starts with 'blob:'.
@@ -2933,8 +2933,8 @@ results:
   #       HTTP 401 with a JSON error, not the image.
   - item: UIR-CASE-055
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-056 — Cohort average reference lines always shown on Visus/CRT — Route `/case/pat-uka-003`
   #   1. Open the case with "Kohorten-Referenz anzeigen" unticked; look at the "Visusverlauf und Netzhautdicke
   #       (CRT)" chart.
@@ -2944,8 +2944,8 @@ results:
   #       their values change with the selected cohort.
   - item: UIR-CASE-056
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-CASE-057 — Visus measurement method line under the chart title — Route `/case/pat-uka-003`
   #   1. Open the case; read the small grey line directly under the "Visusverlauf und Netzhautdicke (CRT)" title.
   #   Expected: A line reading 'Best corrected visual acuity' (no German mapping exists in CLINICAL_TERMS_DE, so the
@@ -2953,8 +2953,8 @@ results:
   #       observations carry no method.
   - item: UIR-CASE-057
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-001 — Non-admin users see only their assigned centres — Route `/cohort`
   #   1. Log in as forscher1 (single-centre user) and open /cohort.
   #   2. Under "Filterkriterien" > "Zentren" read the listed centre checkboxes.
@@ -2965,8 +2965,8 @@ results:
   #       Aachen (UKA) case count on the Startseite; admin sees six centre checkboxes.
   - item: UIR-COH-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-002 — Filter panel offers six filter groups — Route `/cohort`
   #   1. Log in as admin and open /cohort.
   #   2. In the left panel titled "Filterkriterien" scroll through all groups.
@@ -2974,8 +2974,8 @@ results:
   #       "Netzhautdicke (µm)" are rendered in that order below the "Schnellauswahl" presets.
   - item: UIR-COH-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-003 — Diagnosis checkboxes AMD / DR filter the case list — Route `/cohort`
   #   1. Open /cohort, click "Detailansicht" and note the count in "Kohorte: N Fälle".
   #   2. Under "Diagnose" tick only "AMD (Altersbedingte Makuladegeneration)" (first checkbox).
@@ -2985,8 +2985,8 @@ results:
   #       again (OR within diagnosis) and rows show AMD or DR.
   - item: UIR-COH-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-004 — Gender checkboxes filter the case list — Route `/cohort`
   #   1. Open /cohort and click "Detailansicht".
   #   2. Under "Geschlecht" tick only "Weiblich".
@@ -2995,8 +2995,8 @@ results:
   #       unfiltered count.
   - item: UIR-COH-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-005 — Centre checkboxes filter the case list — Route `/cohort`
   #   1. Log in as admin, open /cohort and click "Detailansicht".
   #   2. Under "Zentren" tick two centres.
@@ -3005,8 +3005,8 @@ results:
   #       after each tick.
   - item: UIR-COH-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-006 — Age range filter (min–max years) — Route `/cohort`
   #   1. Open /cohort and click "Detailansicht".
   #   2. Under "Alter (Jahre)" type 60 into "Min" and 70 into "Max".
@@ -3014,8 +3014,8 @@ results:
   #   Expected: "Kohorte: N Fälle" drops and every row shows an age between 60 and 70 inclusive.
   - item: UIR-COH-006
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-007 — Visus range filter accepts comma or dot decimals — Route `/cohort`
   #   1. Open /cohort and click "Detailansicht"; note the count.
   #   2. Under "Visus (0.0 – 1.0)" type 0,5 into the field with placeholder "0,0".
@@ -3025,8 +3025,8 @@ results:
   #       range ignored).
   - item: UIR-COH-007
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-008 — CRT (retinal thickness) range filter — Route `/cohort`
   #   1. Open /cohort and click "Detailansicht"; note the count.
   #   2. Under "Netzhautdicke (µm)" type 400 into "Min".
@@ -3035,8 +3035,8 @@ results:
   #       excluded).
   - item: UIR-COH-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-009 — All active filters combine; no filter shows all cases — Route `/cohort`
   #   1. Open /cohort, click "Zurücksetzen" and read "Kohorte: N Fälle".
   #   2. Open the Startseite and read "Pseudonymisierte Fälle".
@@ -3047,8 +3047,8 @@ results:
   #       in step 4 is ≤ min(N1, N2, N3).
   - item: UIR-COH-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-010 — Live case count "Kohorte: N Fälle von M" — Route `/cohort`
   #   1. Open /cohort and click "Detailansicht".
   #   2. Tick one centre checkbox under "Zentren" and do not click anything else.
@@ -3056,8 +3056,8 @@ results:
   #       table rows change immediately on the tick; there is no apply button anywhere in the filter panel.
   - item: UIR-COH-010
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-011 — Inline validation for invalid numeric ranges — Route `/cohort`
   #   1. Open /cohort and note the unfiltered count.
   #   2. Under "Alter (Jahre)" type 80 into "Min" and 20 into "Max".
@@ -3068,8 +3068,8 @@ results:
   #       "Visus muss im Bereich 0–1 liegen"; "Kohorte speichern" is disabled while any alert is shown.
   - item: UIR-COH-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-013 — "Zurücksetzen" clears all filters — Route `/cohort`
   #   1. Open /cohort; click "Therapie-Abbrecher", tick "AMD (Altersbedingte Makuladegeneration)", type 60 into age
   #       "Min", open "Erweiterte Filter", choose "OD (rechtes Auge)" and click "Filter anwenden".
@@ -3080,8 +3080,8 @@ results:
   #       is still empty.
   - item: UIR-COH-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-014 — Filter state survives reload and navigation — Route `/cohort`
   #   1. Open /cohort; tick "AMD (Altersbedingte Makuladegeneration)", type 60/70 into age, type 0,5 into the visus
   #       "0,0" field.
@@ -3102,8 +3102,8 @@ results:
   #       cases seen in step 3; step 4: aria-pressed="false" and the count returns to the unfiltered total.
   - item: UIR-COH-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-016 — Editing a manual filter clears the active preset — Route `/cohort`
   #   1. Open /cohort and click "Unplausible CRT-Werte".
   #   2. Tick "AMD (Altersbedingte Makuladegeneration)" under "Diagnose".
@@ -3111,8 +3111,8 @@ results:
   #       only the AMD filter is applied.
   - item: UIR-COH-016
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-017 — "Markierte Qualitätsfälle" preset = open quality flags — Route `/cohort`
   #   1. On /quality flag one case (note its pseudonym) and leave the flag open.
   #   2. Open /cohort, click "Markierte Qualitätsfälle", then "Detailansicht".
@@ -3120,8 +3120,8 @@ results:
   #       of cases with open flags.
   - item: UIR-COH-017
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-018 — Excluded cases are absent from the cohort list — Route `/cohort`
   #   1. Open /cohort, click "Detailansicht" and note the total in "von M Gesamtfällen" and the first pseudonym.
   #   2. Open /quality, select that pseudonym and exclude it.
@@ -3129,8 +3129,8 @@ results:
   #   Expected: The total M is lower by one and the excluded pseudonym is no longer in the table.
   - item: UIR-COH-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-019 — "Erweiterte Filter" opens an accessible modal dialog — Route `/cohort`
   #   1. Open /cohort and click "Erweiterte Filter".
   #   2. Press Escape.
@@ -3140,8 +3140,8 @@ results:
   #       modal's controls and never reaches the page behind.
   - item: UIR-COH-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-020 — Advanced filter dialog sections — Route `/cohort`
   #   1. Open /cohort and click "Erweiterte Filter".
   #   2. Read the section headings and controls top to bottom.
@@ -3150,8 +3150,8 @@ results:
   #       cases) and "Lateralität" (radios "OD (rechtes Auge)", "OS (linkes Auge)", "OU (beide Augen)").
   - item: UIR-COH-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-021 — "Filter anwenden" applies and badges active groups — Route `/cohort`
   #   1. Open /cohort, note the count, click "Erweiterte Filter".
   #   2. Tick "AMD trocken / Dry AMD" and choose "OD (rechtes Auge)".
@@ -3160,8 +3160,8 @@ results:
   #       accent (teal) style with a badge reading "2".
   - item: UIR-COH-021
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-023 — Toggle between "Zusammenfassung" and "Detailansicht" — Route `/cohort`
   #   1. Open /cohort.
   #   2. Click "Detailansicht".
@@ -3171,8 +3171,8 @@ results:
   #       button reads "Detailansicht".
   - item: UIR-COH-023
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-024 — Detail table columns per case — Route `/cohort`
   #   1. Open /cohort and click "Detailansicht".
   #   2. Read the column headers and count the rows.
@@ -3180,8 +3180,8 @@ results:
   #       and the row count equals N in "Kohorte: N Fälle".
   - item: UIR-COH-024
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-025 — Table row opens the Fallansicht; diagnosis chip tooltip — Route `/cohort`
   #   1. Open /cohort and click "Detailansicht".
   #   2. Hover the diagnosis text of the first row for about one second.
@@ -3200,8 +3200,8 @@ results:
   #       step 3: both "CSV" and "JSON" buttons are disabled (greyed).
   - item: UIR-COH-026
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-028 — Save current filters as a named search — Route `/cohort`
   #   1. Open /cohort, tick "AMD (Altersbedingte Makuladegeneration)", type "AMD Test" into the field with
   #       placeholder "z.B. AMD Kohorte 2026" and click "Kohorte speichern".
@@ -3211,8 +3211,8 @@ results:
   #       the name input is empty after saving.
   - item: UIR-COH-028
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-029 — Cohort name validation: duplicates and colon forms — Route `/cohort`
   #   1. With a saved search "AMD Test" present, type "amd test" into the cohort name field.
   #   2. Clear it and type "A:B:C".
@@ -3222,8 +3222,8 @@ results:
   #       – Speichern trotzdem möglich" and the button enabled.
   - item: UIR-COH-029
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-030 — Cohort name input is legible in both themes — Route `/cohort`
   #   1. In light theme type "Test Kohorte" into the cohort name field.
   #   2. Open the sidebar "Design" menu, choose "Dunkel" and type further characters.
@@ -3242,8 +3242,8 @@ results:
   #       ticked for the new cohort.
   - item: UIR-COH-032
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-033 — "Gespeicherte Suchen (n)" panel lists saved searches — Route `/cohort`
   #   1. With at least one saved search, open /cohort and click "Gespeicherte Suchen (n)" at the top right.
   #   2. Click it again.
@@ -3251,8 +3251,8 @@ results:
   #       date; the button count equals the row count; step 2: the panel closes.
   - item: UIR-COH-033
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-034 — Sort saved searches "Nach Datum" / "Nach Name" — Route `/cohort`
   #   1. Have at least three saved searches with different names and creation dates; open "Gespeicherte Suchen (n)".
   #   2. Read the order (button reads "Nach Datum" = newest first).
@@ -3261,8 +3261,8 @@ results:
   #       restores newest-first with the label "Nach Datum".
   - item: UIR-COH-034
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-036 — "Löschen" removes a saved search everywhere — Route `/cohort`
   #   1. Open "Gespeicherte Suchen (n)" and click the red "Löschen" (trash) icon on "AMD Test".
   #   2. Reload /cohort and reopen the panel.
@@ -3271,8 +3271,8 @@ results:
   #       Datenqualität "Kohorte" dropdown.
   - item: UIR-COH-036
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-037 — "Outcomes anzeigen" opens Verläufe for the cohort — Route `/cohort`
   #   1. Open "Gespeicherte Suchen (n)" and click the violet line-chart icon (tooltip "Outcomes anzeigen") on a
   #       saved search.
@@ -3280,8 +3280,8 @@ results:
   #       header shows the saved search's name.
   - item: UIR-COH-037
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-038 — "Als Unterkohorte aufteilen" creates one Parent:Sub — Route `/cohort`
   #   1. Open "Gespeicherte Suchen (n)" and click the teal branch icon (tooltip "Als Unterkohorte aufteilen") on
   #       "AMD Test".
@@ -3291,8 +3291,8 @@ results:
   #       appears in the list; step 3: "AMD Test:Jung" is indented beneath "AMD Test" in the compare drawer.
   - item: UIR-COH-038
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-039 — "Kohorte aufteilen" dialog with attribute and preview — Route `/cohort`
   #   1. Open "Gespeicherte Suchen (n)"; note that rows named "Parent:Sub" have no green split icon.
   #   2. Click the green split icon (tooltip "Kohorte aufteilen") on a plain cohort.
@@ -3303,8 +3303,8 @@ results:
   #       "Vorschau" listing three "Parent:<range>" rows with roughly equal counts.
   - item: UIR-COH-039
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-040 — Categorical split yields one sub-cohort per value — Route `/cohort`
   #   1. Click the green split icon on a plain cohort.
   #   2. Keep "Aufteilen nach" = "Geschlecht" and read the "Vorschau".
@@ -3312,8 +3312,8 @@ results:
   #       any confirm.
   - item: UIR-COH-040
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-041 — Split confirm creates Parent:Group sub-cohorts — Route `/cohort`
   #   1. Click the split icon on a plain cohort "P", choose "Geschlecht" and click "Unterkohorten erstellen".
   #   2. Return to /cohort, open "Gespeicherte Suchen (n)" and switch to "Nach Name".
@@ -3323,8 +3323,8 @@ results:
   #       non-empty groups, "Unterkohorten erstellen" is disabled.
   - item: UIR-COH-041
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-042 — After split, Verläufe compare opens with children preselected — Route `/analysis?tab=trajectories`
   #   1. On /cohort split cohort "P" by "Geschlecht" and click "Unterkohorten erstellen".
   #   2. Observe the resulting URL and the open compare drawer.
@@ -3335,8 +3335,8 @@ results:
   #       effect (no disabled checkbox); step 4: only the first four sub-cohorts are pre-selected.
   - item: UIR-COH-042
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-COH-043 — Logout clears the persisted cohort filter state — Route `/cohort`
   #   1. Log in as forscher1, open /cohort, tick "Weiblich" and type 60 into age "Min"; note the reduced count.
   #   2. Log out via the sidebar logout icon (title "Abmelden").
@@ -3345,8 +3345,8 @@ results:
   #       unfiltered total; the filters from step 1 are not restored.
   - item: UIR-COH-043
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-002 — Container runs with no environment variables — Route `/`
   #   1. On the host, confirm: grep -i environment ~/.config/containers/systemd/EMD.container prints no
   #       EnvironmentFile=/Environment= line.
@@ -3357,8 +3357,8 @@ results:
   #       shows the login page.
   - item: UIR-DEPLOY-002
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Deployment host: needs the EMD.container quadlet and ~/EMD/settings.yaml + systemctl restart (EMD-accept)"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Deployment host: needs the EMD.container quadlet and ~/EMD/settings.yaml + systemctl restart (EMD-accept)"
   # UIR-DEPLOY-003 — First start seeds users, centres and settings — Route `/admin`
   #   1. Stop the container and empty the volume: rm -rf ~/EMD/* ; systemctl --user start EMD.
   #   2. Open http://<host>:3000/login, sign in as admin / changeme2025! ("Anmelden").
@@ -3370,8 +3370,8 @@ results:
   #       jwt-secret.txt, audit.db and feedback/.
   - item: UIR-DEPLOY-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-005 — SPA and API served from one origin on port 3000 — Route `/login`
   #   1. From another machine open http://<host>:3000 and open the browser DevTools console.
   #   2. Enter "Benutzername" admin and "Passwort", click "Anmelden".
@@ -3380,8 +3380,8 @@ results:
   #       http://<host>:3000/...; the console shows no CORS error.
   - item: UIR-DEPLOY-005
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Needs a second machine (cross-host origin); locally all requests go to 127.0.0.1:3313, no CORS error seen"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Needs a second machine (cross-host origin); locally all requests go to 127.0.0.1:3313, no CORS error seen"
   # UIR-DEPLOY-008 — index.html has no inline script; theme via /theme-init.js — Route `/`
   #   1. Open view-source:http://<host>:3000/ and search for <script.
   #   2. Open DevTools → Network, reload, filter for theme-init.js.
@@ -3391,8 +3391,8 @@ results:
   #       status 200; the theme menu shows "System" as the checked option; the console shows 0 CSP violations.
   - item: UIR-DEPLOY-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-009 — Dark theme shows no light flash on load — Route `/`
   #   1. Open http://<host>:3000, log in, click the "Design" button in the sidebar footer and select "Dunkel".
   #   2. Hard-reload (Ctrl/Cmd+Shift+R) five times, watching the first painted frame (optionally with DevTools →
@@ -3413,8 +3413,8 @@ results:
   #       and no redirect to /login happens.
   - item: UIR-DEPLOY-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-012 — Session survives >10 min active use over plain HTTP — Route `/`
   #   1. Confirm ~/EMD/settings.yaml has auth.refreshCookieSecure: false; open http://<host>:3000 (plain http, non-
   #       localhost) and log in.
@@ -3425,8 +3425,8 @@ results:
   #       With true over http: the session ends at about 10 min with a redirect to /login (documented failure mode).
   - item: UIR-DEPLOY-012
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Needs plain HTTP on a non-localhost host for 12 min and a container restart with changed settings (EMD-accept)"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Needs plain HTTP on a non-localhost host for 12 min and a container restart with changed settings (EMD-accept)"
   # UIR-DEPLOY-013 — Deep links survive a reload (SPA fallback) — Route `/analysis?tab=trajectories`
   #   1. Log in at http://<host>:3000, click "Analyse" and the "Verläufe" tab so the URL is
   #       /analysis?tab=trajectories.
@@ -3436,8 +3436,8 @@ results:
   #       built frontend found' text.
   - item: UIR-DEPLOY-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-014 — Verläufe renders under the production CSP without Plotly — Route `/analysis?tab=trajectories`
   #   1. On the container (not Vite dev) log in, open "Analyse" → "Verläufe" with a cohort loaded.
   #   2. Open the panel "Einstellungen" (gear) and enable "Individuelle Kurven" and "Streupunkte".
@@ -3446,8 +3446,8 @@ results:
   #       violation; scripts/container-smoke.sh check "no Plotly chunk in the bundle" passes.
   - item: UIR-DEPLOY-014
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-018 — Settings changes persist on the volume across restart — Route `/settings`
   #   1. Log in as admin, click "Einstellungen" in the sidebar.
   #   2. In the thresholds section change the CRT critical value from 400 to 410 and click "Speichern".
@@ -3457,8 +3457,8 @@ results:
   #       page still shows 410.
   - item: UIR-DEPLOY-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-019 — Feedback reports persist on the volume across restart — Route `/settings`
   #   1. Log in, click the amber "Problem melden" tab at the right edge of the page, wait until role=dialog "Problem
   #       melden" exists (≥ 2 s), enter a description and submit.
@@ -3470,8 +3470,8 @@ results:
   #       downloads a file containing the submitted report.
   - item: UIR-DEPLOY-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-020 — Session stays valid across a container restart — Route `/`
   #   1. Log in at http://<host>:3000 and stay on Startseite.
   #   2. On the host run: docker restart emd-verify (verify container) / systemctl --user restart EMD (deployment)
@@ -3481,8 +3481,8 @@ results:
   #       appears.
   - item: UIR-DEPLOY-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DEPLOY-021 — UI version matches the image version label — Route `/`
   #   1. Log in, click the amber "Problem melden" tab at the right edge of the page, wait until role=dialog "Problem
   #       melden" exists (≥ 2 s) and read the "Version" line in the dialog.
@@ -3493,8 +3493,8 @@ results:
   #       new release.
   - item: UIR-DEPLOY-021
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-001 — Header: Zeitraum toggle reveals time-range bar — Route `/doc-quality`
   #   1. Log in as admin (or diz_manager / klinikleitung) and open /doc-quality.
   #   2. Observe the header: no preset buttons are visible below it.
@@ -3505,8 +3505,8 @@ results:
   #       after step 4 the bar disappears again.
   - item: UIR-DOCQ-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-002 — Time-range presets incl. Benutzerdefiniert with date picker — Route `/doc-quality`
   #   1. Log in as admin, open /doc-quality, click "Zeitraum".
   #   2. Click each of "Letzte 3 Monate", "Letzte 6 Monate", "Letztes Jahr", "Gesamter Zeitraum" and note the
@@ -3519,8 +3519,8 @@ results:
   #       observations after the "Bis" date are not counted (Beobachtungen shrink when "Bis" is moved earlier).
   - item: UIR-DOCQ-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-004 — Subtitle badge shows active non-default time range — Route `/doc-quality`
   #   1. Log in as admin, open /doc-quality, click "Zeitraum".
   #   2. Click "Letzte 6 Monate" and look at the subtitle line under the page title "Dokumentationsqualität".
@@ -3530,8 +3530,8 @@ results:
   #       the badge shows "<yyyy-mm-dd> – <yyyy-mm-dd>"; after step 4 no badge is shown.
   - item: UIR-DOCQ-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-007 — Grundgesamtheit label in overview only — Route `/doc-quality`
   #   1. Log in as admin and open /doc-quality.
   #   2. Look directly above the four KPI cards.
@@ -3541,8 +3541,8 @@ results:
   #       "Grundgesamtheit" line; after step 4 the line is back.
   - item: UIR-DOCQ-007
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-008 — Four KPI cards with info tooltips — Route `/doc-quality`
   #   1. Log in as admin and open /doc-quality with "Alle Zentren" selected.
   #   2. Read the four card titles in the KPI row.
@@ -3551,8 +3551,8 @@ results:
   #       shows a native tooltip starting with that metric name followed by its definition (four different texts).
   - item: UIR-DOCQ-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-009 — Gesamtbewertung tooltip states 40/30/30 weighting — Route `/doc-quality`
   #   1. Log in as admin, open /doc-quality and hover the ℹ next to "Gesamtbewertung".
   #   2. Select one centre in the header dropdown to open its detail panel.
@@ -3563,8 +3563,8 @@ results:
   #       value within ±1 % (rounding).
   - item: UIR-DOCQ-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-010 — Cards show patient count, progress bar and 80 % target — Route `/doc-quality`
   #   1. Log in as admin and open /doc-quality with "Alle Zentren".
   #   2. Inspect each of the four KPI cards top to bottom.
@@ -3573,8 +3573,8 @@ results:
   #       coloured progress bar, and the small line "Zielwert: 80%". No card reads "Schwellenwert".
   - item: UIR-DOCQ-010
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-011 — Vollzähligkeit matches Startseite definition — Route `/doc-quality`
   #   1. Log in as admin, open / (Startseite) and note the DATENVOLLZÄHLIGKEIT percentage and its "n / m Patienten"
   #       sub-label.
@@ -3599,8 +3599,8 @@ results:
   #       now count as implausible) and the per-centre Plausibilität badges drop accordingly.
   - item: UIR-DOCQ-012
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-015 — Clicking a centre row opens the detail panel — Route `/doc-quality`
   #   1. Log in as admin and open /doc-quality with "Alle Zentren".
   #   2. Click anywhere on the first table row (its last cell reads "Details →").
@@ -3611,8 +3611,8 @@ results:
   #       shows that centre; step 4 opens the same kind of panel for the other centre.
   - item: UIR-DOCQ-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-DOCQ-019 — Bericht exportieren downloads per-centre CSV — Route `/doc-quality`
   #   1. Log in as admin and open /doc-quality with "Alle Zentren" and "Gesamter Zeitraum".
   #   2. Click "Bericht exportieren" in the header.
@@ -3623,8 +3623,8 @@ results:
   #       percentages matching the table badges.
   - item: UIR-DOCQ-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-FEEDBACK-001 — "Problem melden" tab visible on every authenticated page — Route `/`
   #   1. Log in as forscher1 (non-admin).
   #   2. Visit / (Startseite), /cohort (Kohortenbildung), /analysis (Analyse), /case/<any case id> (Fallansicht),
@@ -3637,8 +3637,8 @@ results:
   #       melden" is attached to the right edge at mid-height; it is absent on /login.
   - item: UIR-FEEDBACK-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-FEEDBACK-002 — Screenshot captured automatically before the dialog opens — Route `/analysis`
   #   1. Log in and open /analysis (Analyse).
   #   2. Click the amber "Problem melden" tab at the right edge.
@@ -3649,8 +3649,8 @@ results:
   #       the sidebar (only <main> is captured).
   - item: UIR-FEEDBACK-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-FEEDBACK-003 — Dialog shows page label and build version — Route `/analysis`
   #   1. Log in and open /analysis.
   #   2. Click "Problem melden"; wait until role=dialog "Problem melden" exists (≥ 2 s).
@@ -3659,8 +3659,8 @@ results:
   #       package.json of the deployed build). A ?tab= query on /analysis does not change the label.
   - item: UIR-FEEDBACK-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-FEEDBACK-004 — Case pages labelled with case id in the dialog — Route `/case/:caseId`
   #   1. Log in, open /cohort and click any case row in the result table to reach /case/<caseId>.
   #   2. Click "Problem melden", wait until role=dialog "Problem melden" exists (≥ 2 s) and read the "Seite:" value;
@@ -3673,8 +3673,8 @@ results:
   #       nav label).
   - item: UIR-FEEDBACK-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-FEEDBACK-005 — Description field autofocused; "Absenden" disabled while empty — Route `/`
   #   1. Log in and open / (Startseite).
   #   2. Click "Problem melden"; wait until role=dialog "Problem melden" exists (≥ 2 s).
@@ -3685,8 +3685,8 @@ results:
   #       disabled again.
   - item: UIR-FEEDBACK-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-FEEDBACK-008 — Submit shows success check and auto-closes after 2 s — Route `/cohort`
   #   1. Log in, open /cohort and click "Problem melden"; wait until role=dialog "Problem melden" exists (≥ 2 s).
   #   2. Type 'Testmeldung' in the textarea.
@@ -3695,8 +3695,8 @@ results:
   #       wurde gemeldet. Vielen Dank!"; about 2 s later the dialog and overlay disappear by themselves.
   - item: UIR-FEEDBACK-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-FEEDBACK-010 — Admin can export collected issues as JSON — Route `/settings`
   #   1. Log in as forscher1, open any /case/<caseId> page, click "Problem melden", wait until role=dialog "Problem
   #       melden" exists (≥ 2 s), type 'Exporttest', click "Absenden".
@@ -3721,8 +3721,8 @@ results:
   #       all labels are German again ("Problem melden", "Seite: Kohortenbildung", "Absenden").
   - item: UIR-FEEDBACK-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-002 — Loading text while FHIR bundles load — Route `/`
   #   1. Log in as admin, open DevTools → Network and set throttling to 'Slow 3G'.
   #   2. Reload /.
@@ -3732,8 +3732,8 @@ results:
   #       replaces it.
   - item: UIR-LAND-002
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable (tooling): Network throttling (Slow 3G) is not available to the browser tool; loading state too short to observe"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable (tooling): Network throttling (Slow 3G) is not available to the browser tool; loading state too short to observe"
   # UIR-LAND-003 — Greeting by display name from the server — Route `/`
   #   1. Log in as forscher1 (seeded with Vorname 'Anna', Nachname 'Müller').
   #   2. Read the h1 heading on the Startseite and the line directly below it.
@@ -3741,8 +3741,8 @@ results:
   #       Demonstrator — Datenübersicht".
   - item: UIR-LAND-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-004 — Today's date in the active locale — Route `/`
   #   1. Log in as admin with language DE.
   #   2. Read the small uppercase caption line above the "Willkommen" heading.
@@ -3751,8 +3751,8 @@ results:
   #       DEMONSTRATOR · Thursday, October 8, 2026' for the same day.
   - item: UIR-LAND-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-005 — Four KPI tiles for the user's visible data — Route `/`
   #   1. Log in as admin (DE).
   #   2. Count the tiles in the row directly below the header and read their labels, values and small right-hand
@@ -3763,8 +3763,8 @@ results:
   #       'modalitätenübergreifend') > 0. Thousands separator is '.' in DE (12.345) and ',' in EN (12,345).
   - item: UIR-LAND-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-007 — Datenvollzähligkeit card with % and n / m — Route `/`
   #   1. Log in as admin.
   #   2. Locate the full-width card between the KPI row and the centre list, headed "DATENVOLLZÄHLIGKEIT".
@@ -3774,8 +3774,8 @@ results:
   #       bar and percentage are green (sage) at >= 50 %, amber at 25-49 %, coral below 25 %.
   - item: UIR-LAND-007
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-008 — Completeness info tooltip — Route `/`
   #   1. Log in as admin (DE).
   #   2. Hover the small (i) icon right of the "DATENVOLLZÄHLIGKEIT" caption for about one second.
@@ -3783,16 +3783,16 @@ results:
   #       an allen registrierten Patient:innen (inkl. noch ohne Messwerte).'
   - item: UIR-LAND-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-009 — Kohortenbildung button navigates to /cohort — Route `/`
   #   1. Log in as admin.
   #   2. Click the "Kohortenbildung" button at the top right of the Startseite header.
   #   Expected: The URL becomes /cohort and the Kohortenbildung page with its filter panel renders.
   - item: UIR-LAND-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-010 — Export button disabled with not-available hint — Route `/`
   #   1. Log in as admin and open DevTools → Console.
   #   2. Hover the "Export" button in the Startseite header for about one second.
@@ -3801,8 +3801,8 @@ results:
   #       the URL stays / and the console shows no new error.
   - item: UIR-LAND-010
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-016 — Weitermachen tile lists recent entries — Route `/`
   #   1. Log in as admin, open "Datenqualität" and click a case row to open its detail; then open "Analyse" in the
   #       sidebar.
@@ -3813,16 +3813,16 @@ results:
   #       not pre-selected).
   - item: UIR-LAND-016
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-017 — Weitermachen empty state — Route `/`
   #   1. Log in as forscher1 (fresh session; logout purges recent entries).
   #   2. Read the "Weitermachen" tile in the right rail.
   #   Expected: The tile shows the centred grey text 'Noch keine kürzlichen Aktivitäten' and no clickable rows.
   - item: UIR-LAND-017
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-019 — Prüfen buttons open pre-filtered Datenqualität — Route `/`
   #   1. Log in as admin and click "Prüfen" on the 'Therapie-Abbrecher' row.
   #   2. Read the URL and the open filter panel on Datenqualität.
@@ -3832,8 +3832,8 @@ results:
   #       the "CRT-Wert" select showing 'Unplausibel (> 400 µm)' and only cases above the CRT threshold listed.
   - item: UIR-LAND-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-020 — Return to Startseite via sidebar — Route `/cohort`
   #   1. Log in as admin and open /cohort.
   #   2. Observe the sidebar: "Kohortenbildung" is highlighted, "Startseite" is not.
@@ -3842,8 +3842,8 @@ results:
   #       left bar and bold text while 'Kohortenbildung' is no longer highlighted.
   - item: UIR-LAND-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-LAND-021 — Centres tile heading, subtitle and Alle aktiv badge — Route `/`
   #   1. Log in as admin (DE).
   #   2. Read the header of the large tile below the Datenvollzähligkeit card.
@@ -3853,8 +3853,8 @@ results:
   #       available data basis per center', badge 'All live'.
   - item: UIR-LAND-021
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-001 — Fixed sidebar with logo and independent content scroll — Route `/analysis`
   #   1. Log in as forscher1 (seed password in README.md).
   #   2. Click "Analyse" in the sidebar, then open the "Verläufe" tab so the page is taller than the viewport.
@@ -3865,8 +3865,8 @@ results:
   #       is 232px wide.
   - item: UIR-NAV-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-002 — Research sidebar entries visible for every role — Route `/`
   #   1. Log in as forscher1 (researcher).
   #   2. Read the sidebar group headed "FORSCHUNG".
@@ -3877,8 +3877,8 @@ results:
   #       as a fifth entry).
   - item: UIR-NAV-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-003 — Active sidebar item marked with teal accent — Route `/analysis`
   #   1. Log in as any user.
   #   2. Click "Analyse" in the sidebar.
@@ -3889,8 +3889,8 @@ results:
   #       plain grey style.
   - item: UIR-NAV-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-004 — Dokumentationsqualität entry gated to quality roles — Route `/`
   #   1. Log in as forscher1; inspect the "Forschung" sidebar group.
   #   2. Log out; log in as kliniker; inspect again.
@@ -3901,8 +3901,8 @@ results:
   #       (completeness/plausibility cards).
   - item: UIR-NAV-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-005 — Direct /doc-quality redirects non-quality roles — Route `/doc-quality`
   #   1. Log in as forscher1.
   #   2. Type <origin>/doc-quality into the address bar and press Enter.
@@ -3912,8 +3912,8 @@ results:
   #       renders; for diz_manager the URL stays /doc-quality and the documentation-quality page renders.
   - item: UIR-NAV-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-006 — Admin sidebar group only for admin role — Route `/`
   #   1. Log in as admin and read the sidebar below the "Forschung" group.
   #   2. Log out; log in as forscher1 and read the sidebar.
@@ -3923,8 +3923,8 @@ results:
   #       entries.
   - item: UIR-NAV-006
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-009 — Unknown case id shows not-found with back button — Route `/case/unknown-id`
   #   1. Log in as forscher1 and open the Startseite.
   #   2. Type <origin>/case/unknown-id into the address bar and press Enter.
@@ -3934,8 +3934,8 @@ results:
   #       no error screen); clicking "Zurück" returns to the previously visited page (the Startseite).
   - item: UIR-NAV-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-010 — Sidebar language button toggles DE/EN immediately — Route `/`
   #   1. Log in as any user with the UI in German.
   #   2. In the sidebar footer, locate the globe button; read its label.
@@ -3946,8 +3946,8 @@ results:
   #       reload occurs. Step 4: everything reverts to German and the button reads "English".
   - item: UIR-NAV-010
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-NAV-014 — Sidebar user row opens the account page — Route `/account`
   #   1. Log in as forscher1.
   #   2. Read the bottom row of the sidebar (circle with initials, username, role).
@@ -3970,8 +3970,8 @@ results:
   #       case_search rows without the typed text.
   - item: UIR-NAV-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-001 — Kohorte scope dropdown restricts the review set — Route `/quality`
   #   1. Log in (e.g. as admin) and make sure at least one saved search exists in Kohortenbildung (/cohort) that
   #       matches fewer cases than the total.
@@ -3987,8 +3987,8 @@ results:
   #       numbers.
   - item: UIR-QUAL-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-002 — Per-cohort quality-check checklist persists — Route `/quality`
   #   1. Open /quality; with "Kohorte" = "Alle Fälle" the card "Qualitätsprüfungen für diese Kohorte" shows only the
   #       hint "Wählen Sie oben eine Kohorte …" and no checkboxes.
@@ -4002,8 +4002,8 @@ results:
   #       no amber "auffällig: CRT > 400 µm" rows; re-ticking brings them back immediately.
   - item: UIR-QUAL-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-003 — Cohort checks use live global thresholds — Route `/settings`
   #   1. As admin open /settings, set "Visus kritischer Schwellenwert" to 0.5 and "Therapieabbrecher-Schwellenwert
   #       (Tage)" to 60, click "Speichern".
@@ -4025,8 +4025,8 @@ results:
   #       again; "Gesamter Zeitraum" restores the original N.
   - item: UIR-QUAL-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-006 — Centre chip multi-select narrows the view — Route `/quality`
   #   1. Open /quality as a non-admin user assigned to two or more centres; click the funnel icon (title
   #       "Filterkriterien") next to the search box in the region "Filterkriterien".
@@ -4037,8 +4037,8 @@ results:
   #       authorised centres (never others) are listed.
   - item: UIR-QUAL-006
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-008 — Pseudonym search narrows the case list — Route `/quality`
   #   1. Open /quality; note the "M Fälle" line above the list.
   #   2. Type the first three characters of a visible pseudonym into the "Pseudonym suchen..." box.
@@ -4047,8 +4047,8 @@ results:
   #       clearing restores "M Fälle".
   - item: UIR-QUAL-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-009 — Prüfstatus filter on the case list — Route `/quality`
   #   1. Open /quality and click the funnel icon to open the filter panel.
   #   2. In "Prüfstatus" choose "Geprüft".
@@ -4057,8 +4057,8 @@ results:
   #       equals the "Geprüft" tile count.
   - item: UIR-QUAL-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-011 — Case list therapy badges in their own colour family — Route `/quality`
   #   1. Open /quality (defaults: interrupter > 120 d, breaker > 365 d) and locate a case with a sky-blue "UB" badge
   #       and one with a grey "AB" badge; hover each.
@@ -4069,8 +4069,8 @@ results:
   #       lowering the threshold additional cases show the UB badge.
   - item: UIR-QUAL-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-012 — URL params seed filters and open the panel — Route `/quality?crt=implausible`
   #   1. Open /quality?crt=implausible directly.
   #   2. Observe the filter panel under the search box without clicking the funnel icon.
@@ -4079,8 +4079,8 @@ results:
   #       "Prüfstatus" shows "In Bearbeitung"; with ?therapy=breaker "Therapiestatus" shows "Therapieabbrecher".
   - item: UIR-QUAL-012
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-013 — Ausgeschlossene anzeigen reveals excluded cases — Route `/quality`
   #   1. Exclude one case via "Von Analysen ausschließen" in its detail panel.
   #   2. Open the filter panel (funnel icon) and untick "Ausgeschlossene anzeigen".
@@ -4089,8 +4089,8 @@ results:
   #       reappears greyed out with a red ban icon, and its detail header shows the "Ausgeschlossen" badge.
   - item: UIR-QUAL-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-014 — CSV export of the filtered list — Route `/quality`
   #   1. Open /quality, open the filter panel and choose "Prüfstatus" = "Geprüft" so that N cases remain.
   #   2. Click "CSV exportieren" and open the downloaded file.
@@ -4100,8 +4100,8 @@ results:
   #       the "CSV exportieren" button is greyed out and does nothing.
   - item: UIR-QUAL-014
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-015 — Clicking a case opens its review detail panel — Route `/quality`
   #   1. Open /quality; the right column shows "Fall auswählen, um Datenqualität zu prüfen".
   #   2. Click any row in the case list.
@@ -4109,8 +4109,8 @@ results:
   #       prüfende Messwerte" containing the table with columns Parameter, Datum, Wert, Status, Annotation, Aktion.
   - item: UIR-QUAL-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-016 — Selecting a case records a Weitermachen entry — Route `/quality`
   #   1. Open /quality and click a case row (note its pseudonym).
   #   2. Navigate to the Startseite (/).
@@ -4119,8 +4119,8 @@ results:
   #       /quality (without query parameters).
   - item: UIR-QUAL-016
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-017 — Case detail header content and links — Route `/quality`
   #   1. Open /quality and click a case.
   #   2. Read the top card of the detail panel.
@@ -4133,8 +4133,8 @@ results:
   #       button navigates to /case/<id> showing the same pseudonym.
   - item: UIR-QUAL-017
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-018 — Therapy classification with gap days in header — Route `/quality?therapy=breaker`
   #   1. Open /quality?therapy=breaker and click the first listed case.
   #   2. Read the header line "Therapieabbruch/-unterbrechung:".
@@ -4143,8 +4143,8 @@ results:
   #       days; the unbadged case shows a green "Aktiv".
   - item: UIR-QUAL-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-019 — Exclude / include a case from analyses — Route `/quality`
   #   1. Open /cohort (Kohortenbildung) and note the "von N Gesamtfällen" total; open /quality, click a case, click
   #       "Von Analysen ausschließen".
@@ -4155,8 +4155,8 @@ results:
   #       including again restores the total and the tile.
   - item: UIR-QUAL-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-020 — Measurement and OCT tabs in the case detail — Route `/quality`
   #   1. Open /quality and click a case that has OCT imaging (the tab shows a number pill).
   #   2. Click the tab "OCT-Aufnahmen".
@@ -4165,8 +4165,8 @@ results:
   #       shows the measurement table.
   - item: UIR-QUAL-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-021 — Filter chips Alle / Nur auffällige / Offen — Route `/quality?crt=implausible`
   #   1. Open /quality?crt=implausible and click the first case.
   #   2. Read the three chips above the table ("Alle N", "Nur auffällige n", "Offen m").
@@ -4175,8 +4175,8 @@ results:
   #       judged rows (m rows, a superset of the anomalous ones); "Alle" shows all N rows; the active chip is dark.
   - item: UIR-QUAL-021
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-022 — Measurement table with six fixed columns — Route `/quality`
   #   1. Open /quality, click a case; read the table header.
   #   2. Note the horizontal position of the "Bestätigen" button of a clean row.
@@ -4186,8 +4186,8 @@ results:
   #       Aktion column and its buttons keep the same x-position and column widths do not change.
   - item: UIR-QUAL-022
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-023 — Anomalous and missing values highlighted inline — Route `/quality?crt=implausible`
   #   1. Open /quality?crt=implausible and click the first case.
   #   2. Look at rows whose Wert exceeds the critical CRT.
@@ -4198,8 +4198,8 @@ results:
   #       Keine Injektionen dokumentiert".
   - item: UIR-QUAL-023
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-024 — Status pill vocabulary with legend tooltips — Route `/quality`
   #   1. Open /quality, click a case.
   #   2. Scroll below the table to the legend line with three pills.
@@ -4208,8 +4208,8 @@ results:
   #       auffällig erkannt …"; rows show pills Offen / bestätigt / auffällig / fehlt.
   - item: UIR-QUAL-024
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-025 — Fortschritt line counts judged values — Route `/quality`
   #   1. Open /quality, click a case and read "Fortschritt: n / N beurteilt".
   #   2. Click "Bestätigen" on two clean rows.
@@ -4232,8 +4232,8 @@ results:
   #       with Bestätigen + flag buttons.
   - item: UIR-QUAL-026
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-027 — Only Bestätigen and Fehler melden row actions — Route `/quality?status=flagged`
   #   1. Open /quality?status=flagged and click a case.
   #   2. Count the cards in the detail column and the buttons in each table row's Aktion cell.
@@ -4243,8 +4243,8 @@ results:
   #       "Behoben" button and no status dropdown anywhere.
   - item: UIR-QUAL-027
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-028 — Bulk confirm skips anomalous and judged rows — Route `/quality?crt=implausible`
   #   1. Open /quality?crt=implausible, click a case with both clean and amber rows; flag one clean row via the flag
   #       button (type "Duplikat") first.
@@ -4268,8 +4268,8 @@ results:
   #       <date>".
   - item: UIR-QUAL-029
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-030 — Annotation column shows flag content, wraps inside — Route `/quality`
   #   1. Open /quality, click a case; on a clean row click the red flag icon "Fehler melden" (Aktion column), in the
   #       dialog "Fehler kennzeichnen" choose "Sonstiger Fehler" under "Fehlertyp" and click "Fehler melden".
@@ -4278,8 +4278,8 @@ results:
   #       border when space is tight; the unflagged row shows "—"; nothing overlaps the Aktion column.
   - item: UIR-QUAL-030
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-031 — Annotation survives confirm; no placeholders — Route `/quality`
   #   1. Open /quality, click a case; on a clean row click the flag button, choose "Duplikat", submit.
   #   2. Click "Bestätigen" on the same row.
@@ -4288,8 +4288,8 @@ results:
   #       "—" (no 'confirmed' text); the log entry for the first row reads "… als korrekt bestätigt · Duplikat".
   - item: UIR-QUAL-031
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-032 — Multiple flags on one parameter are independent — Route `/quality`
   #   1. Open /quality, click a case; on one row click the flag button → "Duplikat" → submit, then again the flag
   #       button → "Formatfehler" → submit.
@@ -4310,8 +4310,8 @@ results:
   #       shows the italic note "im Quellsystem korrigiert — Wert im Quell-EHR berichtigt".
   - item: UIR-QUAL-033
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-034 — Read-only Fallstatus & Prüfprotokoll log — Route `/quality`
   #   1. Open /quality, click a case, flag one row via the flag button (type "Fehlender Wert") and confirm another
   #       via "Bestätigen".
@@ -4322,8 +4322,8 @@ results:
   #       entries.
   - item: UIR-QUAL-034
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-035 — Als geprüft markieren / Prüfung aufheben — Route `/quality`
   #   1. Open /quality, note the "Ungeprüft" and "Geprüft" tile counts, click an unreviewed case (grey circle icon).
   #   2. Expand "Fallstatus & Prüfprotokoll" and click "Als geprüft markieren".
@@ -4334,8 +4334,8 @@ results:
   #       aufheben" reverts all of it.
   - item: UIR-QUAL-035
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-QUAL-037 — Case list rows show status icon, pseudonym and centre — Route `/quality`
   #   1. Open /quality and look at the list rows: icon, pseudonym (monospace) and centre name below it.
   #   2. Click a row; flag one of its values via the flag button (type "Duplikat").
@@ -4344,8 +4344,8 @@ results:
   #       flag and to a green check after marking as reviewed.
   - item: UIR-QUAL-037
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-001 — Einstellungen reachable only by administrators — Route `/settings`
   #   1. Log in as forscher1 (non-admin).
   #   2. Inspect the sidebar: there is no "Einstellungen" entry (and no "Protokoll"/"Verwaltung").
@@ -4355,8 +4355,8 @@ results:
   #       the sidebar shows "Einstellungen" and /settings renders the page with the heading "Einstellungen".
   - item: UIR-SET-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-002 — "YAML exportieren" downloads current settings.yaml — Route `/settings`
   #   1. Log in as an administrator and open /settings.
   #   2. Click "YAML exportieren" in the page header (top right).
@@ -4367,8 +4367,8 @@ results:
   #       the page footer reads "Einstellungen werden in settings.yaml geladen und gespeichert."
   - item: UIR-SET-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-003 — Successful save shows "Einstellungen gespeichert" for 3 s — Route `/settings`
   #   1. Log in as an administrator and open /settings.
   #   2. Under "Therapieunterbrechung" change "Therapieunterbrecher-Schwellenwert (Tage)" from 120 to 121.
@@ -4377,8 +4377,8 @@ results:
   #       after roughly 3 seconds without any user action.
   - item: UIR-SET-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-004 — Failed save shows red error banner — Route `/settings`
   #   1. Log in as an administrator and open /settings.
   #   2. Open the browser DevTools Network tab and enable request blocking for the URL pattern */api/settings (or
@@ -4391,8 +4391,8 @@ results:
   #       "Einstellungen gespeichert" banner and the red one disappears.
   - item: UIR-SET-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-007 — 2FA switch saves immediately, amber warning while off — Route `/settings`
   #   1. Log in as an administrator and open /settings.
   #   2. In "Zwei-Faktor-Authentisierung" click the switch next to "OTP-Prüfung bei Anmeldung" so it is off (grey).
@@ -4404,8 +4404,8 @@ results:
   #       amber text and shows aria-checked="true".
   - item: UIR-SET-007
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-008 — 2FA setting change is recorded in the Protokoll — Route `/audit`
   #   1. Log in as an administrator and open /settings.
   #   2. Click the "OTP-Prüfung bei Anmeldung" switch once; wait for "Einstellungen gespeichert".
@@ -4431,8 +4431,8 @@ results:
   #       non-6-digit entry shows "Ungültiger Code."
   - item: UIR-SET-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-010 — Per-user TOTP can be disabled with a code — Route `/settings`
   #   1. Log in as an administrator with TOTP enrolled and open /settings.
   #   2. In "Meine Authenticator-App (TOTP)" confirm the status reads "TOTP ist aktiv…".
@@ -4456,8 +4456,8 @@ results:
   #       login-attempts field and no inactivity-timeout or warning-lead-time field.
   - item: UIR-SET-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-012 — Session lifetime inputs validate live, Save disabled — Route `/settings`
   #   1. Log in as an administrator and open /settings; scroll to "Sitzungstoken-Gültigkeiten".
   #   2. Set "Maximale Sitzungsdauer (Stunden)" to 4 while "Refresh-Token-Gültigkeit (Stunden)" is 8 (do not click
@@ -4469,8 +4469,8 @@ results:
   #       message disappears and Save is enabled.
   - item: UIR-SET-012
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-013 — Therapy thresholds editable with defaults 120/365 — Route `/settings`
   #   1. Log in as an administrator and open /settings; scroll to "Therapieunterbrechung".
   #   2. Read the two fields "Therapieunterbrecher-Schwellenwert (Tage)" (t) and "Therapieabbrecher-Schwellenwert
@@ -4481,8 +4481,8 @@ results:
   #       gespeichert" banner appears and after the reload the fields show 90 and 300.
   - item: UIR-SET-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-014 — Therapy thresholds require 0 < t < t' — Route `/settings`
   #   1. Log in as an administrator and open /settings; scroll to "Therapieunterbrechung".
   #   2. Set "Therapieunterbrecher-Schwellenwert (Tage)" to 400 and "Therapieabbrecher-Schwellenwert (Tage)" to 365.
@@ -4493,8 +4493,8 @@ results:
   #       Clearing a field (value 0) and saving produces the same error.
   - item: UIR-SET-014
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-015 — "Auf Standardwerte zurücksetzen" restores defaults — Route `/settings`
   #   1. Log in as an administrator and open /settings.
   #   2. Change "Therapieunterbrecher-Schwellenwert (Tage)" to 90, save; change "CRT kritischer Schwellenwert (µm)"
@@ -4509,8 +4509,8 @@ results:
   #       the sections the UI does not manage survive the reset.
   - item: UIR-SET-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-016 — Clinical thresholds editable with defaults — Route `/settings`
   #   1. Log in as an administrator and open /settings; scroll to "Klinische Schwellenwerte".
   #   2. Read the four fields "CRT kritischer Schwellenwert (µm)", "Visus kritischer Schwellenwert", "IOD kritischer
@@ -4521,8 +4521,8 @@ results:
   #       appears; after reload CRT shows 410 and settings.yaml contains thresholds.criticalCrtUm: 410.
   - item: UIR-SET-016
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-017 — Clinical thresholds show inline validation error — Route `/settings`
   #   1. Log in as an administrator and open /settings; scroll to "Klinische Schwellenwerte".
   #   2. Clear "CRT kritischer Schwellenwert (µm)" (or type -5) and click "Speichern" in this section.
@@ -4532,8 +4532,8 @@ results:
   #       disappears and "Einstellungen gespeichert" is shown.
   - item: UIR-SET-017
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-018 — Plausibility ranges editable with defaults — Route `/settings`
   #   1. Log in as an administrator and open /settings; scroll to "Plausibilitätsbereiche".
   #   2. Read the six fields "Visus Minimum"/"Visus Maximum", "CRT Minimum (µm)"/"CRT Maximum (µm)", "IOD Minimum
@@ -4544,8 +4544,8 @@ results:
   #       banner appears and after reload CRT Maximum shows 900.
   - item: UIR-SET-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-019 — Plausibility ranges require min < max — Route `/settings`
   #   1. Log in as an administrator and open /settings; scroll to "Plausibilitätsbereiche".
   #   2. Set "Visus Minimum" to 2.5 (above "Visus Maximum" 2) and click "Speichern" in this section.
@@ -4555,8 +4555,8 @@ results:
   #       "Einstellungen gespeichert" is shown.
   - item: UIR-SET-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-020 — Plausibility ranges feed Dokumentationsqualität — Route `/doc-quality`
   #   1. Log in as an administrator and open /settings; under "Plausibilitätsbereiche" set "CRT Maximum (µm)" to 600
   #       and click "Speichern".
@@ -4568,8 +4568,8 @@ results:
   #       µm".
   - item: UIR-SET-020
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-021 — Data source choice, Blaze URL and "Verbindung testen" — Route `/settings`
   #   1. Log in as an administrator and open /settings; scroll to "Datenquelle".
   #   2. Select the radio "FHIR-Server (Blaze)".
@@ -4583,8 +4583,8 @@ results:
   #       "Verbindung erfolgreich — Blaze <version> (FHIR 4.0.1)"; step 6 hides the URL field.
   - item: UIR-SET-021
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-SET-023 — Issues section shows count, export disabled at zero — Route `/settings`
   #   1. On a deployment with an empty feedback/ directory log in as an administrator and open /settings; scroll to
   #       "Issues exportieren".
@@ -4595,8 +4595,8 @@ results:
   #       text reads "1 gemeldete(s) Problem(e)" and the button is enabled.
   - item: UIR-SET-023
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-THEME-001 — Theme menu offers Hell, Dunkel, System with active marked — Route `/`
   #   1. Log in and stay on the Startseite.
   #   2. In the sidebar footer (below the "English" language button) click the "Design" button; it shows a chevron
@@ -4610,8 +4610,8 @@ results:
   #       button.
   - item: UIR-THEME-001
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-THEME-007 — Dark mode restyles all Analyse charts and raw-data preview — Route `/analysis?tab=trajectories`
   #   1. Open the sidebar "Design" menu and click "Dunkel".
   #   2. Go to Analyse → tab "Aggregiert": inspect the distribution charts and the IOD chart (grid lines, axis
@@ -4624,8 +4624,8 @@ results:
   #       Rohdaten table has a dark header and rows. No chart, tooltip or table keeps a white/light background.
   - item: UIR-THEME-007
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-THEME-008 — Dark mode restyles case view header, charts and cards — Route `/case/:caseId`
   #   1. Open the sidebar "Design" menu and click "Dunkel".
   #   2. From Kohortenbildung or Datenqualität open any case (route /case/<caseId>).
@@ -4677,8 +4677,8 @@ results:
   #       Range' / 'Center'), and only the labels change language in both directions.
   - item: UIR-THEME-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-THEME-013 — Text in Inter Variable, data numbers in JetBrains Mono — Route `/`
   #   1. Log in; in DevTools select the <body> element → Computed → font-family.
   #   2. On the Startseite select a KPI number (class font-data) and read its computed font-family.
@@ -4690,8 +4690,8 @@ results:
   #       Menlo/SF Mono).
   - item: UIR-THEME-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-001 — Metric tablist Visus/CRT/Behandlungsintervall/Responder via ?metric= — Route `/analysis?tab=trajectories`
   #   1. Log in and open Analyse → tab "Verläufe" (URL /analysis?tab=trajectories).
   #   2. Observe the tab strip under the header: "Visus" (underlined/active), "CRT", "Behandlungsintervall",
@@ -4718,8 +4718,8 @@ results:
   #       vergleichen" slides in.
   - item: UIR-TRAJ-002
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-003 — Visus shows four summary cards above three panels OD/OS/combined — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" with the "Visus" tab active.
   #   2. Wait until 'Verläufe werden berechnet…' disappears.
@@ -4729,8 +4729,8 @@ results:
   #       "OD + OS kombiniert", each with a grey subtitle of the form '<patients> · <measurements>' (numbers only).
   - item: UIR-TRAJ-003
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-004 — Computing status shown; no blank cards; controls stay responsive — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" with no ?cohort= (all 245 cases).
   #   2. Immediately watch the area below the tab strip.
@@ -4740,8 +4740,8 @@ results:
   #       unticks immediately (no multi-second freeze).
   - item: UIR-TRAJ-004
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-005 — Heavy cohorts mount panels one at a time with placeholders — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on all 245 cases.
   #   2. Open "Diagramm-Anzeige", tick "Streupunkte" and "Individuelle Kurven" (heavy render).
@@ -4751,8 +4751,8 @@ results:
   #       another.
   - item: UIR-TRAJ-005
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-006 — First visit defaults to X-axis days and Y-metric Δ from baseline — Route `/analysis?tab=trajectories`
   #   1. In DevTools → Application → Session Storage, delete all keys starting with 'emd.outcomesView.v1' (or open a
   #       fresh private window and log in).
@@ -4763,8 +4763,8 @@ results:
   #       Stützstellen'.
   - item: UIR-TRAJ-006
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-007 — Every panel shows Y- and X-axis titles matching metric and mode — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" (Visus); open "Diagramm-Anzeige".
   #   2. Select Y radio "Δ % (prozentuale Änderung)"; then X radio "Anzahl Behandlungen".
@@ -4777,8 +4777,8 @@ results:
   #       visible y-axis title.
   - item: UIR-TRAJ-007
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-008 — Drag-to-zoom and Brush with "Zoom zurücksetzen" (Plotly modebar removed) — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" (Visus) and wait for the panels.
   #   2. Hover the top-right corner of the "Rechtes Auge (OD)" panel to reveal the modebar.
@@ -4790,8 +4790,8 @@ results:
   #       line and IQR band; changing x-axis, y-mode or cohort also resets the zoom. No Plotly modebar or logo.
   - item: UIR-TRAJ-008
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-009 — Panel has role=img aria-label with count and drill-down hint — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" (single cohort); in DevTools inspect [data-testid=outcomes-panel-od].
   #   2. Click "Kohorten vergleichen", tick a second saved cohort, wait for the charts; inspect the same element
@@ -4801,8 +4801,8 @@ results:
   #       ends after the patient count; the hint text is absent.
   - item: UIR-TRAJ-009
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-010 — Settings drawer offers axis, Y-mode, layer and grid controls — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" (Visus); click "Diagramm-Anzeige".
   #   2. Read the drawer sections top to bottom.
@@ -4815,8 +4815,8 @@ results:
   #       Stützstellen' then '300 Stützstellen'.
   - item: UIR-TRAJ-010
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-011 — Settings drawer focuses first radio on open and closes on Escape — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" (Visus); click "Diagramm-Anzeige".
   #   2. Without clicking anything, press Space.
@@ -4825,8 +4825,8 @@ results:
   #       selected). Step 3: the drawer slides out and the "Diagramm-Anzeige" button shows aria-expanded="false".
   - item: UIR-TRAJ-011
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-012 — Settings drawer shows no-controls note for Behandlungsintervall — Route `/analysis?tab=trajectories&metric=interval`
   #   1. Open /analysis?tab=trajectories&metric=interval.
   #   2. Click "Diagramm-Anzeige".
@@ -4834,8 +4834,8 @@ results:
   #       (no radios, checkboxes or slider); the footer link "Auf Standard zurücksetzen" is still present.
   - item: UIR-TRAJ-012
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-013 — Settings drawer shows responder-threshold input for Responder — Route `/analysis?tab=trajectories&metric=responder`
   #   1. Open /analysis?tab=trajectories&metric=responder.
   #   2. Hover the bars of the "Responder-Klassifikation" chart and note the Responder/Partial/Non-Responder counts
@@ -4847,8 +4847,8 @@ results:
   #       Responder, more Partial/Non-Responder).
   - item: UIR-TRAJ-013
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-014 — Auf Standard zurücksetzen restores axis, Y, grid and layer defaults — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on all 245 cases; click "Diagramm-Anzeige".
   #   2. Select "Δ % (prozentuale Änderung)", select "Anzahl Behandlungen", tick "Streupunkte", move the slider to
@@ -4873,8 +4873,8 @@ results:
   #       Panels never go blank or show a white card between states.
   - item: UIR-TRAJ-015
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-017 — Empty states for no cohort, no visus data and no CRT data — Route `/analysis?tab=trajectories&cohort=does-not-exist`
   #   1. Open /analysis?tab=trajectories&cohort=does-not-exist.
   #   2. Click the link in the card.
@@ -4885,8 +4885,8 @@ results:
   #       without any visus observation shows 'Keine Visus-Messungen in dieser Kohorte'.)
   - item: UIR-TRAJ-017
     result: "not testable"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed; not testable: Step 1/2 pass: 'Keine Patient:innen in dieser Kohorte' + 'Zur Kohortenbildung' → /cohort; step 3 not testable: every one of the 245 patients has CRT observations, no cohort without CRT can be built"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1; not testable: Step 1/2 pass: 'Keine Patient:innen in dieser Kohorte' + 'Zur Kohortenbildung' → /cohort; step 3 not testable: every one of the 245 patients has CRT observations, no cohort without CRT can be built"
   # UIR-TRAJ-018 — Large cohorts default scatter and per-patient curves off with note — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on all 245 cases (no ?cohort=); clear session storage first.
   #   2. Click "Diagramm-Anzeige".
@@ -4897,8 +4897,8 @@ results:
   #       in all panels; the 'Einzelverläufe…' note disappears (the scatter advisory stays).
   - item: UIR-TRAJ-018
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-019 — Layer toggles survive metric-tab and compare-selection changes — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on all 245 cases; click "Diagramm-Anzeige"; tick "Streupunkte".
   #   2. Click metric tab "CRT", then "Visus".
@@ -4910,8 +4910,8 @@ results:
   #       checkbox is still ticked (the size-derived OFF default is not re-applied).
   - item: UIR-TRAJ-019
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-021 — Scatter and individual curves render the full cloud (SVG, no cap) — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on all 245 cases; open DevTools console.
   #   2. Click "Diagramm-Anzeige" and tick "Streupunkte".
@@ -4921,8 +4921,8 @@ results:
   #       WebGL canvas; each toggle redraws within 1 s without freezing.
   - item: UIR-TRAJ-021
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-022 — Repeated toggles and tab switches keep all panels rendering — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on all 245 cases with DevTools console open; tick "Individuelle Kurven" and
   #       "Streupunkte" in "Diagramm-Anzeige".
@@ -4933,8 +4933,8 @@ results:
   #       and no WebGL warning.
   - item: UIR-TRAJ-022
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-023 — Patient tooltip shows the hovered point and names the click action — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe"; click "Diagramm-Anzeige"; tick "Streupunkte".
   #   2. Hover two vertically stacked dots at the same x position one after the other.
@@ -4946,8 +4946,8 @@ results:
   #       Kohortenvergleich'. Step 3: the tooltip disappears.
   - item: UIR-TRAJ-023
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-024 — Exactly one tooltip; heading names the x-axis, rows name the series — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe"; tick "Streupunkte" and "Individuelle Kurven" in "Diagramm-Anzeige".
   #   2. Hover slowly across dense regions of the OD panel, including over the median line and in empty space
@@ -4959,8 +4959,8 @@ results:
   #       label is attached to the x-axis.
   - item: UIR-TRAJ-024
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-025 — Hovered scatter point gets an enlarged ringed highlight marker — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe"; tick "Streupunkte" in "Diagramm-Anzeige".
   #   2. Hover a dot inside a cluster of dots at the same x; move to the neighbouring dot above/below it.
@@ -4970,8 +4970,8 @@ results:
   #       dot. Step 3: the ring vanishes.
   - item: UIR-TRAJ-025
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-026 — Hovering a per-patient line thickens it and shows patient tooltip — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on a cohort ≤100 patients; in "Diagramm-Anzeige" untick "Streupunkte", tick
   #       "Individuelle Kurven".
@@ -4982,8 +4982,8 @@ results:
   #       is thickened.
   - item: UIR-TRAJ-026
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-027 — Line hover and emphasis along the whole curve, tooltip names the nearest measurement — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on a cohort ≤100 patients; untick "Streupunkte", tick "Individuelle Kurven".
   #   2. Hover the middle of a long straight segment between two visits of a line.
@@ -4992,8 +4992,8 @@ results:
   #       Step 3: the line stays thick and the tooltip shows that visit's values.
   - item: UIR-TRAJ-027
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-028 — Click a scatter point opens that patient's Fallansicht — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe"; tick "Streupunkte" in "Diagramm-Anzeige".
   #   2. Hover a dot inside a cluster until the ring highlights it and note the tooltip pseudonym.
@@ -5003,8 +5003,8 @@ results:
   #       are reachable.
   - item: UIR-TRAJ-028
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-029 — Click an individual curve opens that patient's case — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" on a cohort ≤100 patients; untick "Streupunkte", tick "Individuelle Kurven".
   #   2. Hover a grey line between two vertices until it thickens and the tooltip shows a pseudonym.
@@ -5012,8 +5012,8 @@ results:
   #   Expected: The browser navigates to /case/<id> whose Fallansicht shows that pseudonym.
   - item: UIR-TRAJ-029
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-030 — Drill-down is disabled in cross-cohort compare mode — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" with a saved cohort; click "Kohorten vergleichen" and tick a second cohort.
   #   2. Tick "Streupunkte" in "Diagramm-Anzeige".
@@ -5022,8 +5022,8 @@ results:
   #       'Datenpunkt anklicken…' hint.
   - item: UIR-TRAJ-030
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-031 — Compare drawer lists saved cohorts, locks primary, max 4, subgroups — Route `/analysis?tab=trajectories&cohort=<savedId>`
   #   1. In Kohortenbildung have ≥5 saved searches including a split parent with sub-cohorts (names 'Parent:Sub');
   #       open one as ?cohort=<id>&tab=trajectories.
@@ -5037,8 +5037,8 @@ results:
   #       closes the drawer and the URL loses ?cohorts=.
   - item: UIR-TRAJ-031
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-032 — Compare drawer keeps any non-empty selection and stays interactive — Route `/analysis?tab=trajectories&cohorts=<id1>,<id2>`
   #   1. Open /analysis?tab=trajectories&cohorts=<id1>,<id2> (two saved cohort ids, no ?cohort=).
   #   2. Click "Kohorten vergleichen"; untick <id2>.
@@ -5061,8 +5061,8 @@ results:
   #       '<name2> (N=<n> patients)'.
   - item: UIR-TRAJ-033
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-034 — Compare mode renders scatter and curves per cohort colour, opt-in — Route `/analysis?tab=trajectories&cohorts=<id1>,<id2>`
   #   1. On /cohort save two searches (e.g. "AMD/F" and "AMD/M"). In the saved-searches list click the violet icon
   #       "Outcomes anzeigen" of the first one — the URL becomes /analysis?tab=trajectories&cohort=<id1>.
@@ -5075,8 +5075,8 @@ results:
   #       unticking removes them.
   - item: UIR-TRAJ-034
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-035 — ?compare=open auto-opens the compare drawer — Route `/analysis?tab=trajectories&compare=open`
   #   1. Open /analysis?tab=trajectories&compare=open directly in the address bar.
   #   2. Observe the right edge of the page on load.
@@ -5084,8 +5084,8 @@ results:
   #       Kohorten auswählen') without clicking the header button.
   - item: UIR-TRAJ-035
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-036 — Behandlungsintervall histogram with eye toggle and median text — Route `/analysis?tab=trajectories&metric=interval`
   #   1. Open /analysis?tab=trajectories&metric=interval.
   #   2. Note the 'Median <n>d' line above the chart and the bar heights.
@@ -5104,8 +5104,8 @@ results:
   #       both cohort names.
   - item: UIR-TRAJ-037
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-038 — Responder view: grouped bars, overlay, per-cohort small multiples — Route `/analysis?tab=trajectories&metric=responder`
   #   1. Open /analysis?tab=trajectories&metric=responder.
   #   2. Scroll through the card 'Responder-Klassifikation'.
@@ -5116,8 +5116,8 @@ results:
   #       cohort colour.
   - item: UIR-TRAJ-038
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-039 — Responder ℹ tooltip states the responder definition — Route `/analysis?tab=trajectories&metric=responder`
   #   1. Open /analysis?tab=trajectories&metric=responder.
   #   2. Hover the ℹ glyph inside the "Responder" tab label for ~1 s.
@@ -5126,8 +5126,8 @@ results:
   #       ≥ 10 % gegenüber Baseline'.
   - item: UIR-TRAJ-039
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-040 — Rohdaten anzeigen table with CSV export per metric — Route `/analysis?tab=trajectories&metric=crt`
   #   1. Open /analysis?tab=trajectories&metric=crt; scroll below the panels.
   #   2. Click "Rohdaten anzeigen".
@@ -5142,8 +5142,8 @@ results:
   #       "Zurück" returns to Verläufe. The CSV contains plain pseudonyms, no links.
   - item: UIR-TRAJ-040
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-041 — Dark mode uses light axis/legend text; the median keeps one colour across panels — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" (Visus) in light mode and note the median colour and the axis text (dark grey).
   #   2. Switch the theme to "Dunkel" via the account/theme control.
@@ -5153,8 +5153,8 @@ results:
   #       (a lighter shade of that colour in dark mode is allowed) and is clearly visible.
   - item: UIR-TRAJ-041
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-042 — Header names the active cohort with patient and case count — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" with no ?cohort= and read the header.
   #   2. In Kohortenbildung open a saved search via "Outcomes anzeigen" (or set ?cohort=<savedId>&tab=trajectories)
@@ -5164,8 +5164,8 @@ results:
   #       patients, c = cases of the cohort).
   - item: UIR-TRAJ-042
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-043 — Visible single-case hint above the Verläufe charts follows the layer state — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" with the Testkohorte (146 patients) and read the line above the charts.
   #   2. Under "Diagramm-Anzeige" tick "Individuelle Kurven".
@@ -5177,8 +5177,8 @@ results:
   #       case view.' The line sits directly above the charts in both metric views.
   - item: UIR-TRAJ-043
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-044 — Help dialog "Hilfe zu Verläufen" explains the Verläufe tab — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe" and click "Hilfe" next to "Diagramm-Anzeige".
   #   2. Read the four sections and compare them with the tab's behaviour (single case only with curves or points
@@ -5191,8 +5191,8 @@ results:
   #       trajectories'.
   - item: UIR-TRAJ-044
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # UIR-TRAJ-045 — Rounded axis ticks, curves clipped to the plot area, locale number format in all analysis charts — Route `/analysis?tab=trajectories`
   #   1. Verläufe, metric CRT, Y 'Δ (µm zur Baseline)': read the x and y tick labels; switch to Visus and read them
   #       again.
@@ -5204,8 +5204,8 @@ results:
   #       ('0.5'), no thousands separators.
   - item: UIR-TRAJ-045
     result: "pass"      # pass | fail | not testable
-    tester: ""
-    note: "executed by Claude (registry-run.md), not yet reviewed"
+    tester: "T1"
+    note: "executed by Claude (registry-run.md), reviewed T1"
   # ===== Regression: acceptance-test cases traced to changed files
   # AT-ANL-002-01 — EMDREQ-ANL-002 Zeitliche Verlaufsdarstellung (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
