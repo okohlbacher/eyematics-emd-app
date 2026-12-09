@@ -27,7 +27,7 @@
     "acceptance/Z0/Z0-P24.feature": "0259ce3cf4204efc536a4961a44e019dcacb85703aa4bfa829e8453783be6803",
     "acceptance/Z0/Z0-P25.feature": "54187f8dd82dacd237cd14b49ac3db68ce269cbff3fc297b66d39219ae44dbf5",
     "acceptance/Z0/Z0-P26.feature": "7fe5e90aeb4b87c333b1220634ee60f09162fbad68433e10200faed065f7ba05",
-    ".planning/useavibe/Z0/PLAN.md": "4607529fa9acad969f494f71cbb4fd1977df85cee134122d31b92a26172f1353"
+    ".planning/useavibe/Z0/PLAN.md": "4925366b51a0954bfedcbb1a423e63e46dad1538a996ab7fefc9924ebcb59349"
   },
   "events": [
     {
@@ -639,6 +639,14 @@
         "acceptance/Z0/Z0-P25.feature",
         "acceptance/Z0/Z0-P26.feature",
         ".planning/useavibe/Z0/PROBLEMS.md"
+      ],
+      "operator": null
+    },
+    {
+      "ts": "2026-12-09T20:13:41Z",
+      "kind": "plan-approve by NF",
+      "files": [
+        ".planning/useavibe/Z0/PLAN.md"
       ],
       "operator": null
     }
