@@ -4,7 +4,7 @@ round: 2
 cycle: Z0
 version: "1.21.1"
 digest: "sha256:c62c07ab36cf93d0901241c6ea410b1cd25ec70696bcabe28121abd3db768f4a"
-date: ""            # JJJJ-MM-TT
+date: "2026-12-09"            # JJJJ-MM-TT
 # Pre-filled from the previous round — check and correct.
 environment:
   host: "study host (amd64)"  # study host (amd64); acceptance container on port 3001
