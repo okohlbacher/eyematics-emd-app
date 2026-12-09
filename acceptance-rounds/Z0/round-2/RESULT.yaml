@@ -5689,6 +5689,123 @@ findings:
     screenshot: "acceptance-rounds/Z0/round-2/manual-run/Z0-P14-S3.jpg"
     check: ""
     attribution: "uncertain"
+  - id: Z0-R2-F2
+    class: B
+    problems: []
+    item: UIR-QUAL-025
+    summary: "Confirming one row in the Datenqualität also confirms the other row with the same parameter and date"
+    steps:
+      - "Log in as admin; open Datenqualität and select case EM-UKC-0004 ('Fortschritt: 0 / 24 beurteilt')"
+      - "Click 'Bestätigen' in row 1 (Visual acuity 2024-03-20, 0.28)"
+    expected: "Only row 1 becomes 'bestätigt'; Fortschritt 1 / 24"
+    observed: "Row 12 (Visual acuity 2024-03-20, 0.38, presumably the other eye) becomes 'bestätigt' as well; Fortschritt 2 / 24. Flags are mirrored the same way. Round 1 (1.21.0) passed: 2 confirmations → 2/19."
+    screenshot: "acceptance-rounds/Z0/round-2/registry-run/UIR-QUAL-025.jpg"
+    check: ""
+    attribution: "uncertain"
+  - id: Z0-R2-F3
+    class: B
+    problems: []
+    item: UIR-QUAL-028
+    summary: "'Alle sichtbaren … als bestätigt' leaves value-less finding rows 'Offen'"
+    steps:
+      - "Log in as admin; open /quality?crt=implausible and select case EM-UKA-0001"
+      - "Click 'Alle sichtbaren (unbeurteilten, unauffälligen) als bestätigt'"
+    expected: "All previously 'Offen' clean rows become 'bestätigt'; the 5 'auffällig' rows stay unchanged"
+    observed: "Value-less rows (e.g. 'Anterior/Posterior segment examination 2026-02-22 —') stay 'Offen' (63/70 after the bulk action; run: 62/70 with 3 Offen). Round 1 (1.21.0) passed with all 65 clean rows confirmed. Side note: a first scripted click right after opening the case confirmed only 14 rows; possibly script timing, not reproduced by hand."
+    screenshot: "acceptance-rounds/Z0/round-2/registry-run/UIR-QUAL-028.jpg"
+    check: ""
+    attribution: "uncertain"
+  - id: Z0-R2-F4
+    class: B
+    problems: []
+    item: UIR-DOCQ-011
+    summary: "Dokumentationsqualität: overview Vollzähligkeit disagrees with the per-site values under a time filter"
+    steps:
+      - "Log in as admin; open Dokumentationsqualität"
+      - "Zeitraum → 'Letztes Jahr'; compare the Vollzähligkeit card with the Vollzähligkeit column of the site table"
+    expected: "Overview and per-site Vollzähligkeit follow the same definition (without filter: 14 % overview, 11–25 % per site — consistent)"
+    observed: "With 'Letztes Jahr' the card shows 100 % / 53 Patienten while the sites show 2 %, 1 %, 0 %, 10 %, 8 %. Round 1 (1.21.0) passed the item (card checked only)."
+    screenshot: "acceptance-rounds/Z0/round-2/registry-run/UIR-DOCQ-011.jpg"
+    check: ""
+    attribution: "uncertain"
+  - id: Z0-R2-D1
+    class: D
+    problems: []
+    item: UIR-AUTH-014
+    summary: "No lockout after five combined password + OTP failures"
+    steps:
+      - "As admin switch on 'OTP-Prüfung bei Anmeldung'"
+      - "Log in as forscher2 with the correct password, 'Weiter', OTP 000000, 'Anmelden'; repeat 6 times"
+    expected: "After the 5th combined failure 'Zu viele Fehlversuche. Bitte warten Sie.' and no further OTP step"
+    observed: "Every cycle shows 'Ungültiger OTP-Code. Bitte versuchen Sie es erneut.'; the 7th password step is accepted again and shows the OTP field; no lockout. Already seen in the round-1 registry run of 1.21.0 (item not testable there)."
+    screenshot: "acceptance-rounds/Z0/round-2/registry-run/UIR-AUTH-014.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R2-D2
+    class: D
+    problems: []
+    item: UIR-SET-010
+    summary: "Wrong code when disabling TOTP logs the user out instead of showing 'Ungültiger Code.'"
+    steps:
+      - "Log in as admin with TOTP enrolled; Einstellungen → TOTP 'Deaktivieren'"
+      - "Enter 000000 and confirm"
+    expected: "Message 'Ungültiger Code.'; the user stays logged in"
+    observed: "POST /api/auth/totp/disable 401, refresh, second 401, then redirect to /login (session ended); the message is not shown (reproduced twice). The round-1 tester note on 1.21.0 reports the same logout."
+    screenshot: ""
+    check: ""
+    attribution: ""
+  - id: Z0-R2-D3
+    class: D
+    problems: []
+    item: UIR-AUDIT-012
+    summary: "Protokoll lists user-management and session actions as unlabelled 'Sonstige Aktion'"
+    steps:
+      - "Log in as admin; edit user forscher1 and reset forscher1's TOTP in Verwaltung"
+      - "Open Protokoll, Kategorie 'Administration' (and 'Authentifizierung')"
+    expected: "Administration lists only Nutzer entfernt / Einstellungen / Einstellungen geändert; Authentifizierung only Anmeldung / Abmeldung / Token erneuert (+ Nutzer angelegt)"
+    observed: "The edit and the TOTP reset appear as 'Sonstige Aktion' without detail; in the run also session revocations and TOTP enrolment. Round 1 passed only because no such action had occurred; judged pre-existing by T1."
+    screenshot: "acceptance-rounds/Z0/round-2/registry-run/UIR-AUDIT-012.jpg"
+    check: ""
+    attribution: "uncertain"
+  - id: Z0-R2-D4
+    class: D
+    problems: []
+    item: UIR-ADMIN-025
+    summary: "Sidebar 'Abmelden' does not end the server-side session; the session stays listed as active"
+    steps:
+      - "Log in as forscher2, then log out with the sidebar 'Abmelden'"
+      - "As admin open Verwaltung → forscher2 → 'Sitzungen'"
+    expected: "No active session for forscher2 after the logout"
+    observed: "'Aktive Sitzungen (1)' with the session issued at login (20:17:14) although forscher2 logged out 4 s later; in the run a logged-out session made the count 2 instead of 1."
+    screenshot: "acceptance-rounds/Z0/round-2/registry-run/UIR-ADMIN-025.jpg"
+    check: ""
+    attribution: "uncertain"
+  - id: Z0-R2-D5
+    class: D
+    problems: []
+    item: UIR-QUAL-003
+    summary: "Visus annotation keeps the old threshold text after the critical threshold is changed"
+    steps:
+      - "As admin set Einstellungen → 'Visus kritischer Schwellenwert' 0.1 → 0.5 and save"
+      - "Open Datenqualität, case EM-UKA-0001"
+    expected: "The visus 0.38 row is 'auffällig' with the annotation 'Visus < 0.5'"
+    observed: "The row is 'auffällig' (threshold applied) but the annotation reads 'auffällig: Visus < 0.1'; the case-view badge shows the same stale label (UIR-CASE-027). Additionally the procedure's breaker value 60 is rejected by the app's validation (interrupter 120) — registry step needs amending."
+    screenshot: ""
+    check: ""
+    attribution: "uncertain"
+  - id: Z0-R2-D6
+    class: D
+    problems: []
+    item: UIR-TRAJ-032
+    summary: "Verläufe shows 'Alle Patienten' after unticking down to one compared cohort"
+    steps:
+      - "Open /analysis?tab=trajectories&cohorts=<DR>,<AMD-Test> (no cohort=)"
+      - "'Kohorten vergleichen' → untick AMD-Test"
+    expected: "Single-cohort layout of the remaining cohort DR (19 Patient:innen)"
+    observed: "URL keeps cohorts=<DR> and only DR is ticked, but the view shows 'Alle Patienten · 245 Patient:innen · 245 Fälle'. Already seen in the round-1 registry run of 1.21.0 (tester could not reproduce then)."
+    screenshot: ""
+    check: ""
+    attribution: ""
 # - id: Z0-R2-F1
 #   class: A        # A fix does not work · B regression · C criterion wrong/ambiguous
 #                   # D pre-existing defect (already in the previous release): id Z<k>-R<r>-D<n>, problems []
