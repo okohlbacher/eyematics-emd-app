@@ -26,7 +26,7 @@
     "acceptance/Z0/Z0-P23.feature": "1723ea92e14d9e525fcc484f292e1ff2f867ea79d112ea9e7a6c5dbac0fbddfc",
     "acceptance/Z0/Z0-P24.feature": "0259ce3cf4204efc536a4961a44e019dcacb85703aa4bfa829e8453783be6803",
     "acceptance/Z0/Z0-P25.feature": "54187f8dd82dacd237cd14b49ac3db68ce269cbff3fc297b66d39219ae44dbf5",
-    "acceptance/Z0/Z0-P26.feature": "959eb1392d2fb4a04043b1bb8b7273ea84fd2b947a66ba345e2c246e0faaafc6",
+    "acceptance/Z0/Z0-P26.feature": "54f9a3e86ffd218b2ef8832bb1ae1f954519b15604a86c5729bee0fe49b65c1e",
     ".planning/useavibe/Z0/PLAN.md": "a599cf8697ae4dc25945a186bf50286673e6fa67a237342bae4cb8ed79b62314"
   },
   "events": [
@@ -563,6 +563,40 @@
       "kind": "plan-approve by NF",
       "files": [
         ".planning/useavibe/Z0/PLAN.md"
+      ],
+      "operator": null
+    },
+    {
+      "ts": "2026-12-09T11:54:05Z",
+      "kind": "criteria-freeze",
+      "files": [
+        "acceptance/Z0/Z0-P01.feature",
+        "acceptance/Z0/Z0-P02.feature",
+        "acceptance/Z0/Z0-P03.feature",
+        "acceptance/Z0/Z0-P04.feature",
+        "acceptance/Z0/Z0-P05.feature",
+        "acceptance/Z0/Z0-P06.feature",
+        "acceptance/Z0/Z0-P07.feature",
+        "acceptance/Z0/Z0-P08.feature",
+        "acceptance/Z0/Z0-P09.feature",
+        "acceptance/Z0/Z0-P10.feature",
+        "acceptance/Z0/Z0-P11.feature",
+        "acceptance/Z0/Z0-P12.feature",
+        "acceptance/Z0/Z0-P13.feature",
+        "acceptance/Z0/Z0-P14.feature",
+        "acceptance/Z0/Z0-P15.feature",
+        "acceptance/Z0/Z0-P16.feature",
+        "acceptance/Z0/Z0-P17.feature",
+        "acceptance/Z0/Z0-P18.feature",
+        "acceptance/Z0/Z0-P19.feature",
+        "acceptance/Z0/Z0-P20.feature",
+        "acceptance/Z0/Z0-P21.feature",
+        "acceptance/Z0/Z0-P22.feature",
+        "acceptance/Z0/Z0-P23.feature",
+        "acceptance/Z0/Z0-P24.feature",
+        "acceptance/Z0/Z0-P25.feature",
+        "acceptance/Z0/Z0-P26.feature",
+        ".planning/useavibe/Z0/PROBLEMS.md"
       ],
       "operator": null
     }

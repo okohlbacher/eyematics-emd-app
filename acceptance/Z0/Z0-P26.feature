@@ -35,8 +35,10 @@ Feature: Z0-P26 Grundgesamtheit als Standardvergleich in den aggregierten Daten
 
   # Added by NF on 2026-12-09 (drafted_by: ai-assisted) from the fifth /useavibe-release 0 browser pass on emd-verify
   # built from adc8178 (PLAN Q59 a): after switching the comparison to "Alle Patienten" the active cohort lay under it.
+  # Amended by NF on 2026-12-09 (PLAN Q60 b): order of the two checkbox changes stated; the other order rebuilds the chart.
   Scenario: Basis-Kohorte bleibt nach Wechsel der Vergleichskohorte sichtbar
     Given a saved cohort "Vergleichskohorte" exists
     When I compare "Testkohorte" with "Vergleichskohorte"
-    And I switch the comparison from "Vergleichskohorte" to "Alle Patienten"
+    And I tick "Alle Patienten" in the comparison panel
+    And I untick "Vergleichskohorte" in the comparison panel
     Then in the chart "Alter vs. Visus nach Kohorte" the series "Testkohorte" is drawn on top of the series "Alle Patienten"
