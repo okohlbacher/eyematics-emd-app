@@ -173,7 +173,7 @@ requirements:
         - "Open the metrics tabs \"Behandlungsintervall\" and \"Responder\"."
         - "Expand \"Rohdaten anzeigen\" at the bottom of the Verläufe tab."
       expect: "Every figure has a dark background with light grey grid/ticks/legend and dark tooltip boxes; the Rohdaten table has a dark header and rows. No chart, tooltip or table keeps a white/light background."
-    notes: "Corrected: the Analyse trajectory band is the \"Streuband (IQR)\" display layer; \"Kohorten-Referenz anzeigen\" is a Fallansicht control (see UIR-THEME-008). Tests are smoke renders plus the token map; axis colours in rendered SVG are not asserted (jsdom limitation noted in the test file)."
+    notes: "Corrected: the Analyse trajectory band is the \"Streuband (IQR)\" display layer; the Fallansicht cohort overlay is switched via \"Kohorten vergleichen\" (see UIR-THEME-008). Tests are smoke renders plus the token map; axis colours in rendered SVG are not asserted (jsdom limitation noted in the test file)."
 
   - id: UIR-THEME-008
     title: "Dark mode restyles case view header, charts and cards"
@@ -194,7 +194,7 @@ requirements:
         - "Open the sidebar \"Design\" menu and click \"Dunkel\"."
         - "From Kohortenbildung or Datenqualität open any case (route /case/<caseId>)."
         - "Inspect the patient header and the visit timeline at the top."
-        - "Hover a point in the Visus/CRT chart and in the distribution charts; check grid lines, tick labels and the tooltip box. Optionally toggle \"Kohorten-Referenz anzeigen\" and inspect the overlay band."
+        - "Hover a point in the Visus/CRT chart and in the distribution charts; check grid lines, tick labels and the tooltip box. Optionally tick \"Alle Patienten\" in \"Kohorten vergleichen\" and inspect the overlay band."
         - "Scroll to the \"Anamnese\", \"Befunde\", \"Unerwünschte Ereignisse\", \"Medikation\" and \"OCT-Aufnahmen\" cards."
       expect: "Header, timeline, chart grids/ticks (grey on dark), tooltip boxes (dark background, light text) and all listed cards are dark; no white card or white tooltip remains."
     notes: "No test asserts dark styling of case-detail components; CaseDetailRound5/7 tests render the components in light mode only. Since Z0-P23 the case-view tooltips use the shared ChartTooltipBox with theme colours (caseChartColors); the comparison panel is the drawer of UIR-THEME-016 (no dark classes yet)."

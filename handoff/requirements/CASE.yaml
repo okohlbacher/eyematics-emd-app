@@ -211,8 +211,8 @@ requirements:
       expect: "Step 2: none of these controls exists on /case/<id>. Step 3: the button and the \"Ausgeschlossen\" badge are present on the Datenqualität panel only."
     notes: "The behaviour exists, but on /quality (QualityCaseDetail), not on the Fallansicht. Either move/duplicate the control to the case page or reassign this requirement to area QUAL. The previously cited test 'exclusion is togglable' manipulates a local array and touches no UI — mapping removed."
   - id: UIR-CASE-012
-    title: "Kohorten-Referenz toggle in header, off by default"
-    statement: "The header shows a \"Kohorten-Referenz anzeigen\" checkbox (aria-label, off by default) as the rightmost element, right of the AE/critical badges, and it governs the cohort overlay on all case plots."
+    title: "No cohort-reference checkbox; the ticked comparison cohort switches the overlay"
+    statement: "The header has no \"Kohorten-Referenz anzeigen\" checkbox. The cohort overlay on all case plots is shown exactly while a cohort is ticked in \"Kohorten vergleichen\" (UIR-CASE-013); when a case opens without an earlier choice none is ticked, so the overlay is off by default. The button \"Kohorten vergleichen\" is the rightmost element of the header's top-right cluster, right of the AE/critical badges (Z0 PLAN Q61 a/Q62 a, 2026-12-09)."
     status: implemented
     sources: ["spec: EMDREQ-FALL-006 / N05.23", "uat: v1.18 M4; v1.19 N3", "code: src/components/case-detail/PatientHeader.tsx:191-254; src/pages/CaseDetailPage.tsx:55,247-248", "manual: Benutzerhandbuch §6.3"]
     evidence:
@@ -221,23 +221,23 @@ requirements:
       - "src/i18n/translations.ts:1184 (cohortReferenceToggle: 'Kohorten-Referenz anzeigen')"
     tests:
       - file: tests/CaseDetailRound5.test.tsx
-        name: "M4: renders the cohort-reference toggle when onToggleCohortReference is provided"
+        name: "M4: renders no cohort-reference checkbox; the comparison is chosen via \"Kohorten vergleichen\" (Z0 PLAN Q61 a)"
       - file: tests/CaseDetailRound5.test.tsx
-        name: "M4: fires onToggleCohortReference with the new value when toggled"
+        name: "M4: ticking a cohort selects it and unticking it clears the comparison (Z0 PLAN Q61 a)"
       - file: tests/CaseDetailRound7.test.tsx
-        name: "orders the cluster [adverse events] → [critical warnings] → [cohort toggle]"
+        name: "orders the cluster [adverse events] → [critical warnings] → [Kohorten vergleichen]"
     browser:
       route: "/case/:caseId"
       steps:
         - "Open a case that shows an orange or red warning badge in the header."
-        - "Confirm the checkbox \"Kohorten-Referenz anzeigen\" is unchecked and is the rightmost element of the header's top-right cluster, badges to its left."
-        - "Tick the checkbox; inspect Visus/CRT, Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung), Visus-/CRT-Verteilung, Visus vs. CRT and IOD."
-        - "Untick it."
+        - "Confirm there is no checkbox \"Kohorten-Referenz anzeigen\", that the button \"Kohorten vergleichen\" is the rightmost element of the header's top-right cluster with the badges to its left, and that no cohort reference is drawn."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\"; inspect Visus/CRT, Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung), Visus-/CRT-Verteilung, Visus vs. CRT and IOD."
+        - "Untick \"Alle Patienten\" in the panel."
       expect: "Step 3: dashed median lines/bands (Visus/CRT, baseline, IOD), grouped % bars (distributions) and grey cloud (scatter) appear. Step 4: all of them vanish and the count histograms return."
-    notes: "Statement corrected: PatientHeader renders no 'implausible-data' warning — only the adverse-event and critical-value badges sit left of the toggle. The toggle does NOT govern the always-visible grey 'Visus Ø' / 'CRT Ø' average lines (see UIR-CASE-056)."
+    notes: "Amended (Z0 PLAN Q61 a/Q62 a, 2026-12-09): the checkbox is removed (acceptance round 2, Z0-R2-F1); the evidence lines predate the Z0-P23 fix and are to be re-pointed after it. Statement corrected: PatientHeader renders no 'implausible-data' warning — only the adverse-event and critical-value badges sit left of the toggle. The toggle does NOT govern the always-visible grey 'Visus Ø' / 'CRT Ø' average lines (see UIR-CASE-056)."
   - id: UIR-CASE-013
     title: "Kohorten vergleichen button with the Vergleichskohorte wählen panel"
-    statement: "The user chooses the overlay cohort via the always-visible button \"Kohorten vergleichen\", which opens the panel \"Vergleichskohorte wählen\" with checkboxes like the comparison panels on \"Aggregiert\" and \"Verläufe\", of which exactly one is ticked at a time: \"Alle Patienten\" first, then the saved searches containing the patient by name (Z0-P23, C11, Q22, Q32; checkboxes per Z0 round 1 Z0-R1-F1 and PLAN Q55 a, 2026-12-08; supersedes the select)."
+    statement: "The user chooses the overlay cohort via the always-visible button \"Kohorten vergleichen\", which opens the panel \"Vergleichskohorte wählen\" with checkboxes like the comparison panels on \"Aggregiert\" and \"Verläufe\", of which at most one is ticked at a time (none when a case opens; unticking it removes the overlay, Z0 PLAN Q61 a/Q62 a): \"Alle Patienten\" first, then the saved searches containing the patient by name (Z0-P23, C11, Q22, Q32; checkboxes per Z0 round 1 Z0-R1-F1 and PLAN Q55 a, 2026-12-08; supersedes the select)."
     status: implemented
     sources: ["spec: EMDREQ-FALL-006 / N05.23", "uat: v1.19 N11", "code: src/components/case-detail/PatientHeader.tsx:217-233"]
     evidence:
@@ -253,10 +253,10 @@ requirements:
       route: "/case/:caseId"
       steps:
         - "On /cohort create and save a search (e.g. centre = the case's centre) so it contains the target patient."
-        - "Open that patient's case page; tick \"Kohorten-Referenz anzeigen\"."
-        - "Open the select left of the checkbox (aria-label \"Vergleichskohorte wählen\")."
-        - "Choose the saved search."
-      expect: "The button is present for every case; the panel lists \"Alle Patienten (N=<n> Patient:innen)\" first and the saved search \"<name> (N=<n> Patient:innen)\" as checkboxes, exactly one ticked; after choosing it the band/median shape in the Visus/CRT chart changes. For a patient in no saved search only \"Alle Patienten\" is listed."
+        - "Open that patient's case page; click \"Kohorten vergleichen\"."
+        - "The panel \"Vergleichskohorte wählen\" opens."
+        - "Tick the saved search."
+      expect: "The button is present for every case; the panel lists \"Alle Patienten (N=<n> Patient:innen)\" first and the saved search \"<name> (N=<n> Patient:innen)\" as checkboxes, none ticked; after ticking the saved search its median/band appears in the Visus/CRT chart, and unticking it removes them. For a patient in no saved search only \"Alle Patienten\" is listed."
     notes: "Rewritten for Z0-P23. The panel closes on a new case view. Saved searches are materialised against activeCases (excluded cases are never members). N10 label still shows (N=n) without the unit (observed in P23, not changed)."
   - id: UIR-CASE-014
     title: "Active cohort label with name and N"
@@ -273,9 +273,9 @@ requirements:
     browser:
       route: "/case/:caseId"
       steps:
-        - "Open a case page and tick \"Kohorten-Referenz anzeigen\"."
+        - "Open a case page, click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
         - "Read the indigo badge below the control cluster."
-        - "If a selector is present, choose a saved cohort."
+        - "If a saved cohort is listed, tick it instead."
       expect: "Step 2: \"Vergleichskohorte: Alle Patienten (N=<total cases>)\". Step 3: the badge changes to the saved search name and its N. Unticking hides the badge."
     notes: "The badge renders on its own right-aligned line directly beneath the toggle, not inline next to it. N for 'Alle Patienten' is cases.length (includes excluded cases)."
   - id: UIR-CASE-015
@@ -343,8 +343,8 @@ requirements:
       expect: "Step 2: the matching list row gets an amber background/ring and the dashed blue IVI marker in the chart becomes a solid amber line. Step 3: both are cleared. Step 4: the row highlights the same way (aria-pressed=true)."
     notes: "The K3d chart test only asserts the marker exists at the date's x; it does not click it. No test covers the list row keyboard handling."
   - id: UIR-CASE-018
-    title: "Highlights and cohort selection reset on case change"
-    statement: "Visit and injection highlights and the overlay cohort selection reset when the user navigates to a different case."
+    title: "Highlights reset on case change; the comparison cohort carries over"
+    statement: "Visit and injection highlights reset when the user navigates to a different case. The ticked comparison cohort stays ticked if the new case belongs to it, otherwise \"Alle Patienten\" is ticked; with no cohort ticked none stays ticked (Z0 PLAN Q61 a/Q62 a, 2026-12-09)."
     status: implemented
     sources: ["uat: v1.16 K3d; v1.17 L6", "code: src/pages/CaseDetailPage.tsx:62-75"]
     evidence:
@@ -353,11 +353,11 @@ requirements:
     browser:
       route: "/case/:caseId"
       steps:
-        - "Open a case, click a Behandlungsverlauf tile (amber line visible), tick the cohort reference and pick a saved cohort if offered."
+        - "Open a case, click a Behandlungsverlauf tile (amber line visible), click \"Kohorten vergleichen\" and tick a saved cohort that contains the case (else \"Alle Patienten\")."
         - "Use the browser back button to /cohort and click a different row."
         - "Inspect the new case page."
-      expect: "No amber highlight line or amber tile; the comparison-cohort select (if shown) is back on \"Alle Patienten\"; the \"Kohorten-Referenz anzeigen\" checkbox is still ticked."
-    notes: "showCohortReference itself is not reset on case change (only the cohort choice and highlights). The OCT selected index (octSelectedIdx) is also NOT reset, so a high index from the previous case can briefly point past the new case's image list."
+      expect: "No amber highlight line or amber tile; in \"Kohorten vergleichen\" the same saved cohort is still ticked if the new case belongs to it, otherwise \"Alle Patienten\"; the cohort reference is still shown."
+    notes: "Q62 a replaces the reset of the cohort choice and the separate checkbox kept by Z0-R1-F4. The OCT selected index (octSelectedIdx) is also NOT reset, so a high index from the previous case can briefly point past the new case's image list."
   - id: UIR-CASE-019
     title: "Timeline camera icon jumps to OCT image"
     statement: "The user can click a camera icon in the timeline to scroll to the \"OCT-Aufnahmen\" viewer and select the OCT image of that date."
@@ -492,7 +492,7 @@ requirements:
       route: "/case/pat-uka-003"
       steps:
         - "With the overlay off, read every legend entry of Visusverlauf und Netzhautdicke (CRT), Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung), the histograms, Visus vs. CRT and IOD."
-        - "Tick \"Kohorten-Referenz anzeigen\" and repeat."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\" and repeat."
       expect: "Every legend entry corresponds to a visible line/band/bar in that chart; with the overlay off no 'Kohorten-…' entries exist."
     notes: "The reverse direction is not fully symmetric: the always-drawn grey 'Visus Ø' / 'CRT Ø' average lines in Visusverlauf und Netzhautdicke (CRT) have no legend entry (in-chart labels only, see UIR-CASE-056)."
   - id: UIR-CASE-026
@@ -578,12 +578,12 @@ requirements:
       steps:
         - "Open a case with injections; click a timeline tile so an amber highlight line shows."
         - "Note the X tick labels (MM/YY) and the positions of the IVI markers and highlight."
-        - "Tick \"Kohorten-Referenz anzeigen\"."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
       expect: "X ticks become numbers (0, 7, 14 …) with the axis title 'Monate seit Erstvisite'; IVI markers and the amber highlight re-position onto the month axis. Unticking restores dates."
     notes: "The relative axis is only used when the selected cohort actually yields reference rows (hasReference guard); for a lone patient with no peers the axis stays on dates even with the toggle on."
   - id: UIR-CASE-030
     title: "Cohort median line and IQR band on Visus/CRT"
-    statement: "With \"Kohorten-Referenz anzeigen\" on, the Visus/CRT chart overlays a dashed cohort median line and a shaded IQR band for both metrics, excluding the index patient from its own reference."
+    statement: "With a cohort ticked in \"Kohorten vergleichen\", the Visus/CRT chart overlays a dashed cohort median line and a shaded IQR band for both metrics, excluding the index patient from its own reference."
     status: implemented
     sources: ["spec: EMDREQ-FALL-006 / N05.23", "uat: v1.12 FALL-011; v1.13 A3", "code: src/components/case-detail/VisusCrtChart.tsx:341-388", "manual: Benutzerhandbuch §6.3"]
     evidence:
@@ -601,7 +601,7 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Open the case page; tick \"Kohorten-Referenz anzeigen\"."
+        - "Open the case page; click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
         - "Inspect \"Visusverlauf und Netzhautdicke (CRT)\"."
         - "Untick."
       expect: "Step 2: a light-green dashed median line with translucent green band and a light-violet dashed median line with translucent violet band appear behind the patient's lines; the patient's own lines remain clearly readable. Step 3: they disappear."
@@ -624,7 +624,7 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Open the case page; tick \"Kohorten-Referenz anzeigen\"."
+        - "Open the case page; click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
         - "Read the legend under \"Visusverlauf und Netzhautdicke (CRT)\"."
       expect: "Six entries: 'Kohorten-IQR Visus (25.–75. Perz.)' and 'Kohorten-IQR CRT (25.–75. Perz.)' with translucent filled boxes, 'Kohorten-Median Visus', 'Kohorten-Median CRT' with line glyphs, plus the two patient series."
     notes: ""
@@ -643,7 +643,7 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Tick \"Kohorten-Referenz anzeigen\"."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
         - "Read legends of Visusverlauf und Netzhautdicke (CRT), Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung) and IOD, and hover the ℹ icons."
       expect: "Band entries read 'Kohorten-IQR … (25.–75. Perz.)'; the words 'SD', 'Standardabweichung' or 'σ' do not occur anywhere on the page."
     notes: ""
@@ -666,7 +666,7 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Tick \"Kohorten-Referenz anzeigen\"."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
         - "Hover the ℹ icon inside the toggle label."
       expect: "Tooltip text states that the reference is aggregated by relative time since each patient's own first visit (not by calendar date), median + IQR per relative month, index patient excluded; the X axis reads 'Monate seit Erstvisite'."
     notes: ""
@@ -684,7 +684,7 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Tick \"Kohorten-Referenz anzeigen\"."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
         - "Hover a visit point in \"Visusverlauf und Netzhautdicke (CRT)\"; then hover the same relative month in \"Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)\" and in IOD."
       expect: "Tooltips show a header like '7 Monate seit Erstvisite', the patient values and rows 'Kohorten-Median Visus/CRT' (or 'Kohorten-Median Änderung', 'Kohorten-Median IOD'); no comma-separated pairs such as '12,14'."
     notes: "Since Z0-P23 all case-view tooltips use the shared box (heading + '<Bezeichnung>: <Wert>'). In the baseline tooltip both median rows still carry the same name 'Kohorten-Median Änderung' (CaseDetailPage.tsx:399-400) and are distinguished by colour only (observed, not changed)."
@@ -707,7 +707,7 @@ requirements:
       route: "/case/pat-uka-003"
       steps:
         - "Hover the ℹ next to 'Visusverlauf und Netzhautdicke (CRT)', 'Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)' and 'Augeninnendruck (IOD)' with the overlay off."
-        - "Tick \"Kohorten-Referenz anzeigen\" and hover the same three icons; also press Tab until an icon is focused."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\" and hover the same three icons; also press Tab until an icon is focused."
       expect: "Step 1: a short explanation of each plot. Step 2: the texts additionally mention the IQR band (25.–75. Perzentil) and 'Monate seit Erstvisite'; icons are keyboard-focusable with a visible ring."
     notes: "The cited test exercises the shared InfoTooltip primitive through MetricCard, not the case page. The overlay addendum is appended only when reference rows exist (hasReference), not merely when the box is ticked."
   - id: UIR-CASE-036
@@ -744,7 +744,7 @@ requirements:
       steps:
         - "Open the case; find the card \"Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)\" under the Visus/CRT row."
         - "Hover the ℹ icon and the first point of each series."
-      expect: "A chart with Y axis '%', a dashed grey zero line, a green 'Visus %' and a violet 'CRT %' series each starting at 0 %; the ℹ explains the plot. The card title reads 'Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)', also with \"Kohorten-Referenz anzeigen\" ticked."
+      expect: "A chart with Y axis '%', a dashed grey zero line, a green 'Visus %' and a violet 'CRT %' series each starting at 0 %; the ℹ explains the plot. The card title reads 'Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)', also with \"Alle Patienten\" ticked in \"Kohorten vergleichen\"."
     notes: "Title changed by Z0-P15 (afab82e); the container e2e spec tests/acceptance/Z0/Z0-P15.spec.ts asserts it (DE with and without reference, EN). Browser check of legend/axes unchanged (@visual) pending. Open for the acceptance round: the legend mixes 'Visus %' with 'Kohorten-Median Visus-Änderung', and EN keeps 'Visus'. The card title icon is a green up-trend or red down-trend arrow depending on the sign of the last visus change. Only the hook data is unit-tested; the inline chart has no component test."
   - id: UIR-CASE-038
     title: "Baseline change anchored per metric"
@@ -780,7 +780,7 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Click a timeline tile (amber line visible), then tick \"Kohorten-Referenz anzeigen\"."
+        - "Click a timeline tile (amber line visible), then click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
         - "Inspect \"Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)\"."
       expect: "X axis becomes 'Monate seit Erstvisite'; translucent green/violet bands and dashed median lines appear; legend lists 'Kohorten-IQR Visus-Änderung (25.–75. Perz.)', 'Kohorten-IQR CRT-Änderung …', 'Kohorten-Median Visus-Änderung', 'Kohorten-Median CRT-Änderung' with the same swatch style as Visusverlauf und Netzhautdicke (CRT); the amber line sits at the same relative month as in Visusverlauf und Netzhautdicke (CRT)."
     notes: "Only the hook-level data is unit-tested; the inline chart/legend in CaseDetailPage has no component test."
@@ -825,7 +825,7 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Tick \"Kohorten-Referenz anzeigen\"; look at \"Visus-Verteilung\" and \"CRT-Verteilung (µm)\"."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\"; look at \"Visus-Verteilung\" and \"CRT-Verteilung (µm)\"."
         - "Hover a bin column."
         - "Untick the toggle."
       expect: "Step 1: two bars per bin (coloured patient bar + grey cohort bar) on a 0–N% axis, legend 'Patient (% der eigenen Messungen)' / 'Kohorten-Median (% pro Bin)', ℹ next to the title. Step 2: tooltip with both percentages and absolute counts in parentheses ('… Messungen'). Step 3: single count bars with visible heights return."
@@ -867,7 +867,7 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Tick \"Kohorten-Referenz anzeigen\"."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\"."
         - "Look at \"Visus vs. CRT\"."
       expect: "A translucent grey point cloud appears behind the amber patient points and a legend with 'Kohorte' and 'Messungen' is shown; unticking removes both."
     notes: ""
@@ -914,7 +914,7 @@ requirements:
       route: "/case/:caseId"
       steps:
         - "On /cohort Detailansicht open the case with pseudonym EM-UKT-0027."
-        - "Tick \"Kohorten-Referenz anzeigen\" and inspect \"Augeninnendruck (IOD)\"."
+        - "Click \"Kohorten vergleichen\" and tick \"Alle Patienten\" and inspect \"Augeninnendruck (IOD)\"."
       expect: "X axis shows only integer month ticks with title 'Monate seit Erstvisite' (no dd.mm. / MM/YY labels); a dashed light-indigo median line and a translucent indigo band appear with legend entries 'Kohorten-Median IOD' and 'Kohorten-IQR IOD (25.–75. Perz.)'; no bars."
     notes: "Rows sharing a relative-month bucket are collapsed (last write wins), so a patient with two IOP readings in the same month shows only the later one on the relative axis."
   - id: UIR-CASE-046
@@ -1103,8 +1103,8 @@ requirements:
     browser:
       route: "/case/pat-uka-003"
       steps:
-        - "Open the case with \"Kohorten-Referenz anzeigen\" unticked; look at the \"Visusverlauf und Netzhautdicke (CRT)\" chart."
-        - "Tick the toggle, choose a saved cohort in \"Vergleichskohorte wählen\" (if offered) and look again."
+        - "Open the case with no cohort ticked in \"Kohorten vergleichen\"; look at the \"Visusverlauf und Netzhautdicke (CRT)\" chart."
+        - "Click \"Kohorten vergleichen\", tick a saved cohort (if offered, else \"Alle Patienten\") and look again."
       expect: "Step 1: a grey dashed line labelled 'Visus Ø 0.xx' (logMAR, top-left, visus axis) and a lilac dashed line 'CRT Ø NNN' (top-right, CRT axis) are present even with the overlay off. Step 2: the lines stay and their values change with the selected cohort."
     notes: "Added by the refute pass. Unlike the median/IQR overlay these averages are plain means that INCLUDE the index patient, have no legend entry and ignore the toggle — a likely source of tester confusion ('Kohorten-Referenz aus, aber Kohortenlinie sichtbar')."
   - id: UIR-CASE-057

@@ -47,7 +47,7 @@ vi.mock('recharts', async (importOriginal) => {
   };
 });
 
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { cleanup, fireEvent, render, within } from '@testing-library/react';
 
 import ClinicalParametersRow from '../src/components/case-detail/ClinicalParametersRow';
 import PatientHeader from '../src/components/case-detail/PatientHeader';
@@ -280,31 +280,40 @@ describe('PatientHeader — M4 cohort-reference toggle in the header', () => {
     onOctTimelineClick: () => {},
   };
 
-  it('M4: renders the cohort-reference toggle when onToggleCohortReference is provided', () => {
-    const { getByLabelText } = render(
+  // Z0 PLAN Q61 a/Q62 a (acceptance round 2, Z0-R2-F1): the checkbox is removed; the overlay is on while a cohort is
+  // ticked in "Kohorten vergleichen" (overlayCohortId !== null), and unticking it clears the comparison.
+  const r5Options = [
+    { id: '__all_patients__', label: 'overlayCohortAllPatients', patientCount: 120 },
+    { id: 'coh-1', label: 'AMD Tübingen', patientCount: 42 },
+  ];
+
+  it('M4: renders no cohort-reference checkbox; the comparison is chosen via "Kohorten vergleichen" (Z0 PLAN Q61 a)', () => {
+    const { getByRole, queryByLabelText } = render(
       <PatientHeader
         {...baseProps}
-        showCohortReference={false}
-        onToggleCohortReference={() => {}}
+        overlayCohortOptions={r5Options}
+        overlayCohortId={null}
+        onSelectOverlayCohort={() => {}}
       />,
     );
-    // The toggle (aria-labelled via t('cohortReferenceToggle')) lives in the header.
-    const checkbox = getByLabelText('cohortReferenceToggle') as HTMLInputElement;
-    expect(checkbox).not.toBeNull();
-    expect(checkbox.checked).toBe(false);
+    expect(queryByLabelText('cohortReferenceToggle')).toBeNull();
+    expect(getByRole('button', { name: 'outcomesCompareOpenDrawer' })).not.toBeNull();
   });
 
-  it('M4: fires onToggleCohortReference with the new value when toggled', () => {
-    const onToggle = vi.fn();
-    const { getByLabelText } = render(
-      <PatientHeader
-        {...baseProps}
-        showCohortReference={false}
-        onToggleCohortReference={onToggle}
-      />,
-    );
-    fireEvent.click(getByLabelText('cohortReferenceToggle'));
-    expect(onToggle).toHaveBeenCalledWith(true);
+  it('M4: ticking a cohort selects it and unticking it clears the comparison (Z0 PLAN Q61 a)', () => {
+    const onSelect = vi.fn();
+    const props = { ...baseProps, overlayCohortOptions: r5Options, onSelectOverlayCohort: onSelect };
+    const { getByRole, rerender } = render(<PatientHeader {...props} overlayCohortId={null} />);
+    fireEvent.click(getByRole('button', { name: 'outcomesCompareOpenDrawer' }));
+    const panel = () => within(getByRole('complementary', { name: 'overlayCohortSelectorLabel' }));
+    const box = () => panel().getByRole('checkbox', { name: 'AMD Tübingen (N=42 outcomesComparePatientsUnit)' }) as HTMLInputElement;
+    expect((panel().getAllByRole('checkbox') as HTMLInputElement[]).filter((b) => b.checked).length).toBe(0);
+    fireEvent.click(box());
+    expect(onSelect).toHaveBeenLastCalledWith('coh-1');
+    rerender(<PatientHeader {...props} overlayCohortId="coh-1" />);
+    expect(box().checked).toBe(true);
+    fireEvent.click(box());
+    expect(onSelect).toHaveBeenLastCalledWith(null);
   });
 
   it('M4: omits the toggle entirely when no handler is provided', () => {

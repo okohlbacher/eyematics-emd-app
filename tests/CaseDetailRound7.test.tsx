@@ -198,26 +198,28 @@ const headerBase = {
 };
 
 describe('PatientHeader — N3 toggle is the rightmost control', () => {
-  it('orders the cluster [adverse events] → [critical warnings] → [cohort toggle]', () => {
+  // Z0 PLAN Q61 a/Q62 a: the checkbox is removed; the button "Kohorten vergleichen" is the rightmost control.
+  it('orders the cluster [adverse events] → [critical warnings] → [Kohorten vergleichen]', () => {
     const adverseEvents = [{ id: 'ae-1', code: { coding: [{ code: 'x' }] } }] as any;
-    const { container } = render(
+    const { container, getByRole } = render(
       <PatientHeader
         {...headerBase}
         adverseEvents={adverseEvents}
         hasCriticalValues
         criticalVisusCount={1}
-        showCohortReference={false}
-        onToggleCohortReference={() => {}}
+        overlayCohortOptions={[{ id: '__all_patients__', label: 'overlayCohortAllPatients', patientCount: 120 }]}
+        overlayCohortId={null}
+        onSelectOverlayCohort={() => {}}
       />,
     );
     // The control cluster is the second flex child of the top row.
     const cluster = container.querySelector('.justify-end');
     expect(cluster).not.toBeNull();
-    const toggleInput = cluster!.querySelector('input[type="checkbox"]');
-    expect(toggleInput).not.toBeNull();
-    // The toggle's enclosing wrapper is the LAST element child of the cluster.
+    const button = getByRole('button', { name: 'outcomesCompareOpenDrawer' });
+    expect(cluster!.contains(button)).toBe(true);
+    // The button's enclosing wrapper is the LAST element child of the cluster.
     const last = cluster!.children[cluster!.children.length - 1];
-    expect(last.contains(toggleInput)).toBe(true);
+    expect(last.contains(button)).toBe(true);
   });
 });
 
@@ -231,16 +233,14 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
   };
 
   // Z0-P23 (C11, Q22, Q32): the <select> is replaced by the always-visible button "Kohorten vergleichen" that opens a
-  // checkbox panel "Vergleichskohorte wählen", exactly one ticked (Z0 PLAN Q55 a; more cases: tests/CaseCompareSelection.test.tsx).
-  // Checkboxes are counted inside the panel only: the "Kohorten-Referenz anzeigen" toggle is a checkbox too.
+  // checkbox panel "Vergleichskohorte wählen", at most one ticked (Z0 PLAN Q55 a, Q61 a; more cases: tests/CaseCompareSelection.test.tsx).
+  // Z0 PLAN Q61 a/Q62 a: no "Kohorten-Referenz anzeigen" checkbox; the overlay is on while a cohort is ticked.
   it('N11: the button opens a panel listing the patient-containing cohorts (Z0-P23)', () => {
     const { getByRole } = render(
       <PatientHeader
         {...headerBase}
         {...overlayProps}
         overlayCohortId="coh-1"
-        showCohortReference
-        onToggleCohortReference={() => {}}
       />,
     );
     fireEvent.click(getByRole('button', { name: 'outcomesCompareOpenDrawer' }));
@@ -256,8 +256,6 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
         overlayCohortOptions={[{ id: '__all_patients__', label: 'overlayCohortAllPatients', patientCount: 120 }]}
         onSelectOverlayCohort={() => {}}
         overlayCohortId="__all_patients__"
-        showCohortReference
-        onToggleCohortReference={() => {}}
       />,
     );
     fireEvent.click(getByRole('button', { name: 'outcomesCompareOpenDrawer' }));
@@ -275,14 +273,12 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
       <PatientHeader
         {...headerBase}
         {...overlayProps}
-        overlayCohortId="coh-1"
+        overlayCohortId={null}
         activeOverlayCohortLabel="AMD Tübingen"
         activeOverlayCohortCount={42}
-        showCohortReference={false}
-        onToggleCohortReference={() => {}}
       />,
     );
-    // Overlay off → no active-cohort badge.
+    // No cohort ticked → no active-cohort badge (Z0 PLAN Q61 a).
     expect(queryByText(badgeMatcher)).toBeNull();
     rerender(
       <PatientHeader
@@ -291,8 +287,6 @@ describe('PatientHeader — N10/N11 overlay-cohort label + selector', () => {
         overlayCohortId="coh-1"
         activeOverlayCohortLabel="AMD Tübingen"
         activeOverlayCohortCount={42}
-        showCohortReference
-        onToggleCohortReference={() => {}}
       />,
     );
     expect(queryByText(badgeMatcher)).not.toBeNull();

@@ -1041,6 +1041,6 @@ requirements:
       steps:
         - "Verläufe, metric CRT, Y 'Δ (µm zur Baseline)': read the x and y tick labels; switch to Visus and read them again."
         - "Tick \"Individuelle Kurven\" in \"Diagramm-Anzeige\" and look below the x-axis and at the zoom bar."
-        - "Hover a median point in Verläufe, a point of 'Alter vs. Visus' on Aggregiert and a visus point in a case view (also with \"Kohorten-Referenz anzeigen\"); repeat in English."
+        - "Hover a median point in Verläufe, a point of 'Alter vs. Visus' on Aggregiert and a visus point in a case view (also with \"Alle Patienten\" ticked in \"Kohorten vergleichen\"); repeat in English."
       expect: "Step 1: x ticks whole numbers, y ticks round steps with at most 2 decimals. Step 2: no curve, point or band outside the plot area. Step 3: German shows decimal commas (e.g. '0,5'), English decimal points ('0.5'), no thousands separators."
     notes: "Added after the Z0-P23 follow-up (dae3de0). The container e2e spec tests/acceptance/Z0/Z0-P23.spec.ts covers the three added scenarios (curves-in-plot-area is @visual with a DOM proxy). Unchanged per Q42: 'Visus Ø'/'CRT Ø' and the Aggregiert median line label (outside chart tooltips/ticks). UIR-AGG-013 and UIR-CASE-042 expects amended to the decimal comma. Browser check pending (release pre-check)."
