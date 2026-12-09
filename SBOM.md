@@ -1,10 +1,10 @@
 # Software Bill of Materials (SBOM)
 
 **Project:** EyeMatics Clinical Demonstrator (EMD) — `emd-app`
-**Application version:** 1.21.0
+**Application version:** 1.21.1
 **Project license:** MIT
-**Generated:** 2026-11-24 (v1.21.0, UseAVibe cycle Z0: `plotly.js-strict-dist-min` removed — all analysis charts are Recharts/SVG since Z0-P23; −1 package, no additions; development dependencies unchanged)
-**Previous:** 2026-10-09 (branch `useavibe/harness`: `@playwright/test` 1.63.0 added as exact-pinned devDependency for the UseAVibe acceptance tests — +3 packages: `@playwright/test`, `playwright`, `playwright-core`, all Apache-2.0; production dependencies unchanged since v1.20.1)
+**Generated:** 2026-12-09 (v1.21.1, UseAVibe cycle Z0 acceptance round 2 candidate: no dependency changes since v1.21.0 — `package.json` / `package-lock.json` differ in the version fields only; tables unchanged)
+**Previous:** 2026-11-24 (v1.21.0, UseAVibe cycle Z0: `plotly.js-strict-dist-min` removed — all analysis charts are Recharts/SVG since Z0-P23; −1 package, no additions; development dependencies unchanged)
 **Format:** Human-readable Markdown SBOM derived from `package.json` + `package-lock.json` (lockfileVersion 3) and per-package `license` fields.
 **Replaces:** the earlier point-in-time `BOM.md` (v1.9.3, removed). `SBOM.md` is the canonical, maintained software bill of materials going forward.
 **Runtime:** Node.js ≥ 22 · npm ≥ 10 · ECMAScript modules (`"type": "module"`)
