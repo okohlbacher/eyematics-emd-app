@@ -12,5 +12,12 @@
     "commit": "a4366ce741098d0e1c2c481f2748cf322ca1d313",
     "at": "2026-12-09T13:43:53Z",
     "operator": null
+  },
+  {
+    "version": "1.21.2",
+    "digest": "sha256:d63535a327fe00b5bcecb7a56cdddbbed8d9323f12a251bf2a9948a5f1ada81c",
+    "commit": "06989ab0e5d47a8af5875f75cf1a85e5b28915f1",
+    "at": "2026-12-09T22:09:23Z",
+    "operator": "NF"
   }
 ]
