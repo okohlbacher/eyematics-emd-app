@@ -46,9 +46,11 @@ Feature: Z0-P23 Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen
     Then both views label the visus axis "Visus (logMAR)"
     And both views label the CRT axis "Netzhautdicke (µm)"
 
+  # Amended by NF on 2026-12-09 (drafted_by: ai-assisted) after acceptance round 2, finding Z0-R2-F1, PLAN Q61 a,
+  # Q62 a, Q63: the checkbox "Kohorten-Referenz anzeigen" is removed; the comparison is chosen and shown via "Kohorten vergleichen".
   Scenario: Gleiche Bezeichnung des Kohorten-Medians in Verläufe und Einzelfallansicht
     Given I open the tab "Verläufe" with the metric tab "CRT"
-    And I open the "Einzelfallansicht" of a case of "Testkohorte" with "Kohorten-Referenz anzeigen" ticked
+    And I open the "Einzelfallansicht" of a case of "Testkohorte" with "Testkohorte" ticked in "Kohorten vergleichen"
     Then the median line is named "Kohorten-Median CRT" in both views
 
   Scenario: Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfallansicht
@@ -63,12 +65,23 @@ Feature: Z0-P23 Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen
     And each option reads "<Kohortenname> (N=<Anzahl> Patient:innen)"
     And the options are sorted the same way in all "3" views
 
+  # Amended by NF on 2026-12-09 (drafted_by: ai-assisted) after acceptance round 2, finding Z0-R2-F1, PLAN Q61 a,
+  # Q62 a, Q63: the checkbox "Kohorten-Referenz anzeigen" is removed; the comparison is chosen and shown via "Kohorten vergleichen".
   Scenario: Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte
     Given I open the "Einzelfallansicht" of a case of "Testkohorte"
+    Then the header shows no checkbox "Kohorten-Referenz anzeigen"
+    And no chart of the case shows a legend entry starting with "Kohorte"
     When I click "Kohorten vergleichen"
     Then the same selection panel as on "Verläufe" opens
-    And it allows exactly "1" comparison cohort at a time
+    And "0" cohorts are ticked
+    And it allows at most "1" comparison cohort at a time
     And it lists only cohorts that contain this case, plus "Alle Patienten"
+    When I tick "Testkohorte"
+    Then the chart "Visusverlauf und Netzhautdicke (CRT)" shows the legend entry "Kohorten-Median Visus"
+    When I open the "Einzelfallansicht" of another case of "Testkohorte"
+    Then "Testkohorte" is still ticked and its reference is shown
+    When I untick "Testkohorte"
+    Then no chart of the case shows a legend entry starting with "Kohorte"
 
   # Amended by NF on 2026-12-08 (drafted_by: ai-assisted) after acceptance round 1, finding Z0-R1-F1, PLAN Q55 a,
   # Q56 b, Q57 a: checkboxes in all three views (exactly one ticked in the case view); headings and hints per Q56/Q57.

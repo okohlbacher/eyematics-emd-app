@@ -10,15 +10,19 @@ Feature: Z0-P15 Vollständiger Titel der Abbildung „Veränderung zum Ausgangsw
   Scenario: Vollständiger Titel ohne Kohortenvergleich
     Then the second chart is titled "Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)"
 
+  # Amended by NF on 2026-12-09 (drafted_by: ai-assisted) after acceptance round 2, finding Z0-R2-F1, PLAN Q61 a,
+  # Q62 a, Q63: the checkbox "Kohorten-Referenz anzeigen" is removed; the comparison is chosen and shown via "Kohorten vergleichen".
   Scenario: Vollständiger Titel mit Kohortenvergleich
-    When I tick "Kohorten-Referenz anzeigen"
+    When I click "Kohorten vergleichen" and tick "Alle Patienten"
     Then the second chart is titled "Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)"
 
   Scenario: Englische Oberfläche
     Given the UI language is "English"
     Then the second chart is titled "Change in visual acuity and CRT from baseline (first measurement of each)"
 
+  # Amended by NF on 2026-12-09 (drafted_by: ai-assisted) after acceptance round 2, finding Z0-R2-F1, PLAN Q61 a,
+  # Q62 a, Q63: the checkbox "Kohorten-Referenz anzeigen" is removed; the comparison is chosen and shown via "Kohorten vergleichen".
   @visual
   Scenario: Legende und Achsenbeschriftung bleiben unverändert
-    When I tick "Kohorten-Referenz anzeigen"
+    When I click "Kohorten vergleichen" and tick "Alle Patienten"
     Then legend entries and axis labels of the second chart are the same as before the change

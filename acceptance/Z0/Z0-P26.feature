@@ -42,3 +42,10 @@ Feature: Z0-P26 Grundgesamtheit als Standardvergleich in den aggregierten Daten
     And I tick "Alle Patienten" in the comparison panel
     And I untick "Vergleichskohorte" in the comparison panel
     Then in the chart "Alter vs. Visus nach Kohorte" the series "Testkohorte" is drawn on top of the series "Alle Patienten"
+
+  # Added by NF on 2026-12-09 (drafted_by: ai-assisted) after acceptance round 2, finding Z0-R2-F5, PLAN Q64 a,
+  # Q65 a, Q66: every cohort a point belongs to stays visible (larger cohorts drawn with larger symbols).
+  Scenario: Punkte mehrerer Kohorten bleiben im Vergleich sichtbar
+    When I compare "Testkohorte" with "Alle Patienten"
+    Then in the chart "Alter vs. Visus nach Kohorte" each point of "Testkohorte" lies inside a larger point of "Alle Patienten" at the same position
+    And the visible ring of that larger point has the colour of "Alle Patienten" in the legend
