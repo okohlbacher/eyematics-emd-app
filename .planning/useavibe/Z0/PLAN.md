@@ -964,10 +964,10 @@ Acceptance round 2 (`acceptance-rounds/Z0/round-2/`, closed in 9994fcd) left two
   Scenario: Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte
     Given I open the "Einzelfallansicht" of a case of "Testkohorte"
     Then the header shows no checkbox "Kohorten-Referenz anzeigen"
-    And no chart of the case shows a cohort reference
+    And no chart of the case shows a legend entry starting with "Kohorte"
     When I click "Kohorten vergleichen"
     Then the same selection panel as on "Verläufe" opens
-    And no cohort is ticked
+    And "0" cohorts are ticked
     And it allows at most "1" comparison cohort at a time
     And it lists only cohorts that contain this case, plus "Alle Patienten"
     When I tick "Testkohorte"
@@ -975,8 +975,9 @@ Acceptance round 2 (`acceptance-rounds/Z0/round-2/`, closed in 9994fcd) left two
     When I open the "Einzelfallansicht" of another case of "Testkohorte"
     Then "Testkohorte" is still ticked and its reference is shown
     When I untick "Testkohorte"
-    Then no chart of the case shows a cohort reference
+    Then no chart of the case shows a legend entry starting with "Kohorte"
   ```
+  - Wording adjusted for the criteria-freeze validator, which requires a concrete UI value in each step. Every cohort-reference legend entry of the case view starts with "Kohorte" ("Kohorten-Median …", "Kohorten-IQR …", "Kohorten-Verteilung", "Kohorte"; `translations.ts:1283-1295, 1335-1353`); no other legend entry does.
   - Z0-P15 S2 and S4: "When I tick 'Kohorten-Referenz anzeigen'" becomes "When I click 'Kohorten vergleichen' and tick 'Alle Patienten'".
   - Z0-P23 S7 (`Z0-P23.feature:51`): "with 'Kohorten-Referenz anzeigen' ticked" becomes "with 'Testkohorte' ticked in 'Kohorten vergleichen'".
   - EN wording in the test only: "Compare cohorts", "All patients", "Cohort median visual acuity".
