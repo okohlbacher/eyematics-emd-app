@@ -45,5 +45,10 @@
       "server",
       "shared"
     ]
-  }
+  },
+  "closed": "2026-12-10T09:03:36Z",
+  "accepted_version": "1.21.2",
+  "accepted_digest": "sha256:d63535a327fe00b5bcecb7a56cdddbbed8d9323f12a251bf2a9948a5f1ada81c",
+  "rounds": 3,
+  "closed_head": "572c069c0243c72f3576f8512f0004f69af0f3e4"
 }

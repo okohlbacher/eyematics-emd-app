@@ -1,6 +1,6 @@
 # Changelog Z0 (generated from commit trailers — do not edit)
 
-Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-09T22:00:21Z
+Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-10T09:03:36Z
 
 ## Z0-P01
 
