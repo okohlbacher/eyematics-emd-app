@@ -1622,9 +1622,9 @@ results:
   #       last-used and expiry timestamps, a "Sitzung beenden" button and an "Überall abmelden" button; the chevron
   #       turns blue and aria-expanded is true. Users without sessions show 'Keine aktiven Sitzungen.'
   - item: UIR-ADMIN-025
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D4 (not addressed in Z0)"
   # UIR-ADMIN-026 — "Sitzung beenden" revokes a single session — Route `/admin`
   #   1. Log in as forscher2 in a private window.
   #   2. As admin, expand "Sitzungen" on forscher2, click "Sitzung beenden".
@@ -1948,9 +1948,9 @@ results:
   #       remain; the count changes from the unfiltered value. Step 4: only "Nutzer entfernt", "Einstellungen" and
   #       "Einstellungen geändert" rows remain.
   - item: UIR-AUDIT-012
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D3 (not addressed in Z0)"
   # UIR-AUDIT-013 — User can filter the Protokoll by date range — Route `/audit`
   #   1. Log in as admin on a deployment that has entries from previous days and open "Protokoll".
   #   2. Note the "Einträge:" count.
@@ -2152,9 +2152,9 @@ results:
   #       a lockout ('Zu viele Fehlversuche. Bitte warten Sie.'); if it occurs on the OTP step no mm:ss countdown is
   #       shown and the OTP form stays visible.
   - item: UIR-AUTH-014
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D1 (not addressed in Z0)"
   # UIR-AUTH-015 — Sidebar footer shows logged-in user and opens /account — Route `/`
   #   1. Log in as diz_manager and look at the bottom of the left sidebar.
   #   2. Hover the block with the round avatar, then click it.
@@ -3007,9 +3007,9 @@ results:
   #   Expected: After step 2 and after step 3 the same checkbox, age and visus values (0.5 shown in the visus field)
   #       are still set and the count is unchanged.
   - item: UIR-COH-014
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D7 (not addressed in Z0)"
   # UIR-COH-015 — "Schnellauswahl" presets filter with one click — Route `/cohort`
   #   1. Open /cohort and note the unfiltered count.
   #   2. Click "Therapie-Abbrecher" under "Schnellauswahl".
@@ -3106,9 +3106,9 @@ results:
   #   Expected: Step 2: a native tooltip with the full diagnosis term appears; step 3: the URL becomes /case/<id>
   #       and the Fallansicht header shows the same pseudonym as the clicked row.
   - item: UIR-COH-025
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D8 (not addressed in Z0)"
   # UIR-COH-026 — CSV / JSON export of the filtered cohort — Route `/cohort`
   #   1. Open /cohort, set a filter and note N in "Kohorte: N Fälle".
   #   2. Click the "CSV" button (tooltip "Als CSV") and open the downloaded file.
@@ -3625,9 +3625,9 @@ results:
   #       a screenshot starting with "data:image/png;base64," and appVersion "1.20.2". The button is disabled when
   #       the count is 0.
   - item: UIR-FEEDBACK-010
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D9 (not addressed in Z0)"
   # UIR-FEEDBACK-011 — Feedback tab and dialog follow the language switch — Route `/cohort`
   #   1. Log in, open /cohort and click the sidebar button "English".
   #   2. Look at the right-edge tab, then click it; wait until a role=dialog exists (≥ 2 s).
@@ -4134,9 +4134,9 @@ results:
   #   Expected: The Fortschritt counter rises by exactly 2 after the two confirmations (n+2 / N) and does not change
   #       after flagging the third row.
   - item: UIR-QUAL-025
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D17 (not addressed in Z0)"
   # UIR-QUAL-026 — Per-row Bestätigen with tooltip and reset — Route `/quality`
   #   1. Open /quality, click a case, hover "Bestätigen" on a clean row.
   #   2. Click "Bestätigen".
@@ -4360,9 +4360,9 @@ results:
   #       "Einstellungen gespeichert", the status text returns to "TOTP ist nicht eingerichtet…" and the "TOTP
   #       einrichten" button is back.
   - item: UIR-SET-010
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D2 (not addressed in Z0)"
   # UIR-SET-011 — Session section shows token lifetime fields only — Route `/settings`
   #   1. Log in as an administrator and open /settings.
   #   2. Scroll to the sub-section "Sitzungstoken-Gültigkeiten" at the bottom of the "Meine Authenticator-App
@@ -4553,9 +4553,9 @@ results:
   #   Expected: Header, timeline, chart grids/ticks (grey on dark), tooltip boxes (dark background, light text) and
   #       all listed cards are dark; no white card or white tooltip remains.
   - item: UIR-THEME-008
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D10 (not addressed in Z0)"
   # UIR-THEME-009 — Dark mode restyles quality and doc-quality pages — Route `/quality`
   #   1. Open the sidebar "Design" menu and click "Dunkel".
   #   2. Go to Datenqualität (/quality): inspect the case table and open a flagged case; scroll to its "OCT-
@@ -4566,9 +4566,9 @@ results:
   #   Expected: Tables, cards, the filter bar, chart grid/ticks/tooltip and the per-centre detail chart are all dark
   #       with light text; no light-background table, chart or filter bar remains.
   - item: UIR-THEME-009
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D11 (not addressed in Z0)"
   # UIR-THEME-010 — Every page fully German by default, fully English after switch — Route `/`
   #   1. Clear localStorage key 'emd-locale', reload and log in — the UI must be German.
   #   2. Click the sidebar button "English" (globe icon above "Design").
@@ -4581,9 +4581,9 @@ results:
   #       read 'Vollzähligkeit', 'Vollständigkeit', 'Plausibilität', 'Gesamtbewertung' and no English label remains.
   #       The switch happens instantly without reload.
   - item: UIR-THEME-010
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D12 (not addressed in Z0)"
   # UIR-THEME-011 — Language switch keeps current page and state — Route `/doc-quality`
   #   1. Open Dokumentationsqualität, click the "Zeitraum" button to reveal the filter bar, choose a time range
   #       other than "Gesamter Zeitraum" and a specific centre in the "Zentrum" select.
@@ -4621,9 +4621,9 @@ results:
   #       (metric=interval) and is document.activeElement with tabIndex 0; after the single ArrowLeft the "CRT" tab
   #       is active again (metric=crt) and is document.activeElement with tabIndex 0.
   - item: UIR-TRAJ-001
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R2-D13 (not addressed in Z0)"
   # UIR-TRAJ-002 — Header buttons Kohorten vergleichen and Diagramm-Anzeige — Route `/analysis?tab=trajectories`
   #   1. Open Analyse → "Verläufe".
   #   2. Hover the "Diagramm-Anzeige" button (gear icon) in the header for ~1 s.
@@ -5591,7 +5591,168 @@ results:
     tester: ""
     note: ""
 residual_risk_signoff: ""  # tester code accepting the 4 uncovered Must requirements listed in PFLICHTENHEFT-REPORT.md
-findings: []
+findings:
+  - id: Z0-R3-D1
+    class: D
+    problems: []
+    item: UIR-AUTH-014
+    summary: "Repeat of Z0-R2-D1 (not addressed in Z0): No lockout after five combined password + OTP failures"
+    steps:
+      - "As admin switch on 'OTP-Prüfung bei Anmeldung'"
+      - "Log in as forscher2 with the correct password, 'Weiter', OTP 000000, 'Anmelden'; repeat 6 times"
+    expected: "After the 5th combined failure 'Zu viele Fehlversuche. Bitte warten Sie.' and no further OTP step"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Wrong OTP → 'Ungültiger OTP-Code…' above credentials form (OK) — but no lockout after 2 password + 7 OTP failures. Expected a lockout after the 5th combined password+OTP failure; none occurred. Same as rounds 1 and 2 (round 2: T1 confirmed fail)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-AUTH-014.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D2
+    class: D
+    problems: []
+    item: UIR-SET-010
+    summary: "Repeat of Z0-R2-D2 (not addressed in Z0): Wrong code when disabling TOTP logs the user out instead of showing 'Ungültiger Code.'"
+    steps:
+      - "Log in as admin with TOTP enrolled; Einstellungen → TOTP 'Deaktivieren'"
+      - "Enter 000000 and confirm"
+    expected: "Message 'Ungültiger Code.'; the user stays logged in"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Empty → 'Bitte aktuellen Code eingeben.' (OK); '000000' → POST disable 401, refresh, 401, app on /login (forced logout) instead of 'Ungültiger Code.'; valid code → disabled. Expected 'Ungültiger Code.' for a wrong code; observed a forced logout. Same as rounds 1 and 2 (round 2: T1 confirmed fail)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-SET-010.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D3
+    class: D
+    problems: []
+    item: UIR-AUDIT-012
+    summary: "Repeat of Z0-R2-D3 (not addressed in Z0): Protokoll lists user-management and session actions as unlabelled 'Sonstige Aktion'"
+    steps:
+      - "Log in as admin; edit user forscher1 and reset forscher1's TOTP in Verwaltung"
+      - "Open Protokoll, Kategorie 'Administration' (and 'Authentifizierung')"
+    expected: "Administration lists only Nutzer entfernt / Einstellungen / Einstellungen geändert; Authentifizierung only Anmeldung / Abmeldung / Token erneuert (+ Nutzer angelegt)"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Authentifizierung and Administration both also list 'Sonstige Aktion' rows (9 / 6). Expected step 3 only Anmeldung/Abmeldung/Token erneuert (+ Nutzer angelegt) and step 4 only Nutzer entfernt/Einstellungen/Einstellungen geändert; both lists additionally contain unlabelled 'Sonstige Aktion' rows. Same as rounds 1 and 2 (round 2: T1 confirmed fail)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-AUDIT-012.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D4
+    class: D
+    problems: []
+    item: UIR-ADMIN-025
+    summary: "Repeat of Z0-R2-D4 (not addressed in Z0): Sidebar 'Abmelden' does not end the server-side session; the session stays listed as active"
+    steps:
+      - "Log in as forscher2, then log out with the sidebar 'Abmelden'"
+      - "As admin open Verwaltung → forscher2 → 'Sitzungen'"
+    expected: "No active session for forscher2 after the logout"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Panel, Key, 3 timestamps, both buttons, blue chevron, aria-expanded true — but 'Aktive Sitzungen (3)': two ended forscher2 sessions still listed. Expected 'Aktive Sitzungen (1)' with one line (one forscher2 client is logged in). Observed (3): the 11:33:08 session was ended client-side by the wrong-code logout (UIR-ADMIN-024), the 11:33:20 session with the sidebar 'Abmelden' — both still count as active. Same behaviour as round 2 (UIR-ADMIN-025, T1: review → fail 'logout does not end the server-side session'); reproduce by hand."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-ADMIN-025.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D5
+    class: D
+    problems: []
+    item: UIR-COH-014
+    summary: "Repeat of Z0-R2-D7 (not addressed in Z0): After reload the visus upper bound becomes 2 with a range error and the cohort changes"
+    steps:
+      - "Open /cohort; tick AMD, enter 60/70 for age, 0,5 in the visus '0,0' field"
+      - "Reload the page"
+      - "Click 'Kohorte analysieren', then browser Back"
+    expected: "After reload and after Back the same checkbox, age and visus values (0.5) are set and the count is unchanged"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Before reload AMD, 60/70, visus 0,5–(empty), 4 Fälle; after reload and after Analyse→Back: visus 0.5–2, red 'Visus muss im Bereich 0–1 liegen', 32 Fälle. Expected the same values and an unchanged count after reload and navigation; observed an injected upper bound 2, a range error and a different count. Same as rounds 1 and 2 (round 2: T1 confirmed fail, Z0-R1-F6)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-COH-014.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D6
+    class: D
+    problems: []
+    item: UIR-COH-025
+    summary: "Repeat of Z0-R2-D8 (not addressed in Z0): Diagnosis tooltip in the cohort table shows the raw SNOMED code instead of the full term"
+    steps:
+      - "Open /cohort, click 'Detailansicht'"
+      - "Hover the diagnosis text of the first row for about one second"
+      - "Click the row and compare the pseudonym"
+    expected: "Native tooltip with the full diagnosis term; row click opens /case/<id> with the same pseudonym"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Row click → /case/pat-uka-001 'EM-UKA-0001' (OK) — but diagnosis tooltip shows the raw code '267718000', not the term. Expected a native tooltip with the full diagnosis term; observed the raw SNOMED/ICD code as tooltip. Same as rounds 1 and 2 (round 2: T1 confirmed fail, Z0-R1-D2)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-COH-025.png"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D7
+    class: D
+    problems: []
+    item: UIR-FEEDBACK-010
+    summary: "Repeat of Z0-R2-D9 (not addressed in Z0): Issue export: screenshot field missing / only one screenshot although two reports were made"
+    steps:
+      - "As forscher1 open a case, 'Problem melden', description 'Exporttest', 'Absenden'"
+      - "As admin open /settings, card 'Issues exportieren', click the button"
+      - "Open emd-issues-<today>.json"
+    expected: "File with { \"issues\": [ … ] }; last entry with page, user forscher1, ISO timestamp, description 'Exporttest', screenshot starting 'data:image/png;base64,', appVersion; button disabled when count is 0"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Export {issues:[…]}, last 'Exporttest' with page/user/timestamp/appVersion 1.21.2 — but no screenshot (case-page dialog has no preview). Expected the case-page entry to carry a screenshot starting with 'data:image/png;base64,'; it has none. Same as rounds 1 and 2 (round 2: T1 confirmed fail, Z0-R1-D3). The 'disabled when 0' clause was not checked in this run."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-FEEDBACK-010.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D8
+    class: D
+    problems: []
+    item: UIR-THEME-008
+    summary: "Repeat of Z0-R2-D10 (not addressed in Z0): Dark mode: light pills and a light hover cursor remain in the case view"
+    steps:
+      - "Design → 'Dunkel'"
+      - "Open any case (/case/<caseId>) and inspect header, timeline, charts, tooltips and cards"
+    expected: "Header, timeline, chart grids/ticks, tooltip boxes and all cards dark; no white card or white tooltip remains"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Dunkel /case/pat-uka-004: tooltip, grids, cards dark; 40 light elements remain: 'AMD (OS) seit 2.8.2023' pill bg-purple-50, injection number circles bg-blue-100, 'OS' bg-indigo-50, 'Aflibercept' bg-violet-50. Expected header/cards dark with no white element; light pills/badges remain. Same as rounds 1 and 2 (Z0-R1-D4; round 2 T1 confirmed fail)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-THEME-008.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D9
+    class: D
+    problems: []
+    item: UIR-THEME-009
+    summary: "Repeat of Z0-R2-D11 (not addressed in Z0): Dark mode: status pills and the inactive filter chip on /quality keep light backgrounds"
+    steps:
+      - "Design → 'Dunkel'"
+      - "Open /quality, inspect the case table and a flagged case"
+      - "Open /doc-quality, reveal the filter bar, inspect cards, chart and table"
+    expected: "Tables, cards, filter bar, chart grid/ticks/tooltip and the per-centre detail chart all dark with light text"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Dunkel: /quality list 0, OCT tab 0, /doc-quality (filter bar, cards, chart #374151, Zentrumsdetails) 0 light elements; case detail 21: active chip 'Alle 17' white, 'Offen' pills bg-gray-100. Expected no light-background table/chart/filter element; status pills and the active filter chip keep light backgrounds. Same as rounds 1 and 2 (Z0-R1-D5; round 2 T1 confirmed fail)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-THEME-009.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D10
+    class: D
+    problems: []
+    item: UIR-THEME-010
+    summary: "Repeat of Z0-R2-D12 (not addressed in Z0): English UI keeps the German term 'Visus'"
+    steps:
+      - "Clear localStorage 'emd-locale', reload, log in (German)"
+      - "Click 'English' and visit all pages without reload"
+    expected: "After 'English' every heading, button, nav label and chart title is English; switch without reload"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. EN: nav/headings English, doc-quality cards 'Completeness'/'Data Completeness'/'Plausibility'/'Overall Score'; German leftovers 'Visus …' (cohort, Verläufe, case, settings), Weitermachen sub-labels 'Analyse'/'Datenqualität'; DE: no English label. Expected no German label in English; 'Visus' remains and the stored Weitermachen sub-labels are not translated. Same as rounds 1 and 2 (Z0-R1-D6; round 2 T1 confirmed fail)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-THEME-010.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D11
+    class: D
+    problems: []
+    item: UIR-TRAJ-001
+    summary: "Repeat of Z0-R2-D13 (not addressed in Z0): Metric tablist: arrow-key navigation skips 'CRT'"
+    steps:
+      - "Open Analyse → 'Verläufe'"
+      - "Click 'CRT'"
+      - "Focus the 'CRT' tab, press ArrowRight, then ArrowLeft"
+    expected: "metric=crt after the click; ArrowRight activates and focuses 'Behandlungsintervall' (tabIndex 0); one ArrowLeft activates and focuses 'CRT' again"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. Click CRT → metric=crt, y 'CRT-Veränderung zum Ausgangswert (µm)'; ArrowRight → metric=interval but focus stays on CRT (tabIndex -1); ArrowLeft → metric=visus (CRT skipped). Expected 'Behandlungsintervall' focused after ArrowRight and 'CRT' active again after one ArrowLeft; focus does not follow the selection. Same as rounds 1 and 2 (Z0-R1-D7; round 2 T1 confirmed fail)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-TRAJ-001.jpg"
+    check: ""
+    attribution: ""
+  - id: Z0-R3-D12
+    class: D
+    problems: []
+    item: UIR-QUAL-025
+    summary: "Repeat of Z0-R2-D17 (not addressed in Z0): Confirming one row in the Datenqualität also confirms the other row with the same parameter and date"
+    steps:
+      - "Log in as admin; open Datenqualität and select case EM-UKC-0004 ('Fortschritt: 0 / 24 beurteilt')"
+      - "Click 'Bestätigen' in row 1 (Visual acuity 2024-03-20, 0.28)"
+    expected: "Only row 1 becomes 'bestätigt'; Fortschritt 1 / 24"
+    observed: "Unchanged in 1.21.2. Round 3: executed by Claude (registry-run.md, fail), confirmed as repeat by T1. 0 / 24 → two confirmations → 4 / 24 (twin rows same date also confirmed); Duplikat flag → still 4 / 24. Expected +2; observed +4 because each confirmation also judges a second row with the same parameter+date. Same as round 2 (T1 confirmed fail)."
+    screenshot: "acceptance-rounds/Z0/round-3/registry-run/UIR-QUAL-025.jpg"
+    check: ""
+    attribution: ""
 # - id: Z0-R3-F1
 #   class: A        # A fix does not work · B regression · C criterion wrong/ambiguous
 #                   # D pre-existing defect (already in the previous release): id Z<k>-R<r>-D<n>, problems []
