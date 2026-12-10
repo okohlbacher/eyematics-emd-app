@@ -563,6 +563,12 @@ export function useOutcomesRouteState(cohortFromPage?: ResolvedCohort | null, ce
       ? METRIC_TAB_ORDER[(idx + 1) % METRIC_TAB_ORDER.length]
       : METRIC_TAB_ORDER[(idx - 1 + METRIC_TAB_ORDER.length) % METRIC_TAB_ORDER.length];
     handleMetricChange(next);
+    // AT-M-006: focus follows the selection (WAI-ARIA tabs, automatic activation) — the
+    // previously focused tab gets tabIndex -1, so keyboard focus must move to the new tab.
+    e.currentTarget
+      .closest('[role="tablist"]')
+      ?.querySelector<HTMLButtonElement>(`[data-testid="metric-tab-${next}"]`)
+      ?.focus();
   };
 
   // Phase 16: patient counts for the compare drawer.
