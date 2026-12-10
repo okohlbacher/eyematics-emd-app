@@ -1902,9 +1902,9 @@ results:
   #       Detail, Status. The top row is your just-performed login (Aktion "Anmeldung", Detail "Anmeldung als
   #       admin") and its Zeitpunkt is later than or equal to every row below it.
   - item: UIR-AUDIT-002
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1 interactively: withdrawn/pass (login row below two same-second follow-up requests; as round 2)"
   # UIR-AUDIT-005 — Count line reads 'N von M' when fewer rows shown than server total — Route `/audit`
   #   1. Log in as admin and open "Protokoll" with no filter set.
   #   2. Read the line starting with "Einträge:" above the table.
@@ -2316,9 +2316,9 @@ results:
   #   Expected: Step 3: URL changes to /case/<id> and the header h1 shows the same pseudonym. Step 4: the browser
   #       returns to /cohort with the Detailansicht still shown.
   - item: UIR-CASE-001
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1 interactively: withdrawn/pass ('Zurück' returns to the cohort summary instead of the Detailansicht; as round 2)"
   # UIR-CASE-002 — Open case from Datenqualität detail panel — Route `/quality`
   #   1. Open Datenqualität (/quality).
   #   2. Click a case in the case list so the detail panel opens; note its Pseudonym.
@@ -4215,9 +4215,9 @@ results:
   #   Expected: The log shows two entries for the parameter: one "als korrekt bestätigt · Duplikat" and one still
   #       "als Fehler markiert · Formatfehler"; the heading count reads "2 Einträge".
   - item: UIR-QUAL-032
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (registry-run.md, fail), reviewed T1 interactively: withdrawn/pass (log is the protocol of the actions; confirmation recorded on the later flag; as round 2)"
   # UIR-QUAL-033 — Resolved flag shown as Behoben with upstream note — Route `/quality`
   #   1. Using the signed-in user's Bearer token, PUT /api/data/quality-flags with one flag {caseId, parameter:
   #       '<Display> (<YYYY-MM-DD>)', errorType: 'corrected', status: 'resolved'} for a known row (no UI path can
