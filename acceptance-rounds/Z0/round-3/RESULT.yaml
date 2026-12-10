@@ -4,7 +4,7 @@ round: 3
 cycle: Z0
 version: "1.21.2"
 digest: "sha256:d63535a327fe00b5bcecb7a56cdddbbed8d9323f12a251bf2a9948a5f1ada81c"
-date: ""            # JJJJ-MM-TT
+date: "2026-12-10"            # JJJJ-MM-TT
 # Pre-filled from the previous round — check and correct.
 environment:
   host: "study host (amd64)"  # study host (amd64); acceptance container on port 3001
@@ -14,8 +14,8 @@ environment:
     - "port 3001 instead of 3000 and own /data volume EMD-accept (decision C-23)"
 testers: ["T1"]  # e.g. [T1, T2]
 deployment_check:    # O-46: after `podman auto-update`, before testing; a different digest stops the round
-  running_digest: ""  # podman inspect --format '{{.ImageDigest}}' EMD-accept
-  checked: ""         # JJJJ-MM-TT HH:MM
+  running_digest: "sha256:d63535a327fe00b5bcecb7a56cdddbbed8d9323f12a251bf2a9948a5f1ada81c"  # podman inspect --format '{{.ImageDigest}}' EMD-accept
+  checked: "2026-12-10 09:48"         # JJJJ-MM-TT HH:MM
 # Per item: steps and expected result as comments above it; fill result (and tester, note).
 # pass = everything under Expected / Then holds. Re-test items quote a previous finding (the problem):
 # pass = it no longer occurs.
@@ -5587,10 +5587,10 @@ results:
   # ===== Pflichtenheft Must requirements without automated check, traced to changed files
   # EMDREQ-QUAL-009 — Kennzeichnung von Therapieabbruch/-unterbrechung (Must, no automated check)
   - item: EMDREQ-QUAL-009
-    result: ""      # pass | fail | not testable
-    tester: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
     note: ""
-residual_risk_signoff: ""  # tester code accepting the 4 uncovered Must requirements listed in PFLICHTENHEFT-REPORT.md
+residual_risk_signoff: "T1"  # tester code accepting the 4 uncovered Must requirements listed in PFLICHTENHEFT-REPORT.md
 findings:
   - id: Z0-R3-D1
     class: D

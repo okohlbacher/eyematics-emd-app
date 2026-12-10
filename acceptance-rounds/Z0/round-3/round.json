@@ -2423,5 +2423,158 @@
       "kind": "pflichtenheft",
       "problem": ""
     }
-  ]
+  ],
+  "closed": "2026-12-10T08:52:29Z",
+  "result_sha256": "1dcae1a9b916a1a914188fedcd5fccbf91214eeffa2cb2d4caa4dbe4ac0cc54e",
+  "date": "2026-12-10",
+  "findings": [],
+  "defects": [
+    {
+      "id": "Z0-R3-D1",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-AUTH-014",
+      "summary": "Repeat of Z0-R2-D1 (not addressed in Z0): No lockout after five combined password + OTP failures"
+    },
+    {
+      "id": "Z0-R3-D2",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-SET-010",
+      "summary": "Repeat of Z0-R2-D2 (not addressed in Z0): Wrong code when disabling TOTP logs the user out instead of showing 'Ungültiger Code.'"
+    },
+    {
+      "id": "Z0-R3-D3",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-AUDIT-012",
+      "summary": "Repeat of Z0-R2-D3 (not addressed in Z0): Protokoll lists user-management and session actions as unlabelled 'Sonstige Aktion'"
+    },
+    {
+      "id": "Z0-R3-D4",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-ADMIN-025",
+      "summary": "Repeat of Z0-R2-D4 (not addressed in Z0): Sidebar 'Abmelden' does not end the server-side session; the session stays listed as active"
+    },
+    {
+      "id": "Z0-R3-D5",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-COH-014",
+      "summary": "Repeat of Z0-R2-D7 (not addressed in Z0): After reload the visus upper bound becomes 2 with a range error and the cohort changes"
+    },
+    {
+      "id": "Z0-R3-D6",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-COH-025",
+      "summary": "Repeat of Z0-R2-D8 (not addressed in Z0): Diagnosis tooltip in the cohort table shows the raw SNOMED code instead of the full term"
+    },
+    {
+      "id": "Z0-R3-D7",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-FEEDBACK-010",
+      "summary": "Repeat of Z0-R2-D9 (not addressed in Z0): Issue export: screenshot field missing / only one screenshot although two reports were made"
+    },
+    {
+      "id": "Z0-R3-D8",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-THEME-008",
+      "summary": "Repeat of Z0-R2-D10 (not addressed in Z0): Dark mode: light pills and a light hover cursor remain in the case view"
+    },
+    {
+      "id": "Z0-R3-D9",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-THEME-009",
+      "summary": "Repeat of Z0-R2-D11 (not addressed in Z0): Dark mode: status pills and the inactive filter chip on /quality keep light backgrounds"
+    },
+    {
+      "id": "Z0-R3-D10",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-THEME-010",
+      "summary": "Repeat of Z0-R2-D12 (not addressed in Z0): English UI keeps the German term 'Visus'"
+    },
+    {
+      "id": "Z0-R3-D11",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-TRAJ-001",
+      "summary": "Repeat of Z0-R2-D13 (not addressed in Z0): Metric tablist: arrow-key navigation skips 'CRT'"
+    },
+    {
+      "id": "Z0-R3-D12",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-QUAL-025",
+      "summary": "Repeat of Z0-R2-D17 (not addressed in Z0): Confirming one row in the Datenqualität also confirms the other row with the same parameter and date"
+    },
+    {
+      "id": "Z0-R3-D13",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-DOCQ-011",
+      "summary": "Repeat of Z0-R2-D19 (not addressed in Z0): Dokumentationsqualität: overview Vollzähligkeit disagrees with the per-site values under a time filter"
+    },
+    {
+      "id": "Z0-R3-D14",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-QUAL-003",
+      "summary": "Repeat of Z0-R2-D5 (not addressed in Z0): Visus annotation keeps the old threshold text after the critical threshold is changed"
+    },
+    {
+      "id": "Z0-R3-D15",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-QUAL-028",
+      "summary": "Repeat of Z0-R2-D18 (not addressed in Z0): 'Alle sichtbaren … als bestätigt' leaves value-less finding rows 'Offen'"
+    },
+    {
+      "id": "Z0-R3-D16",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-TRAJ-032",
+      "summary": "Repeat of Z0-R2-D6 (not addressed in Z0): Verläufe shows 'Alle Patienten' after unticking down to one compared cohort"
+    },
+    {
+      "id": "Z0-R3-D17",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-THEME-007",
+      "summary": "Dark mode: the 'Diagramm-Anzeige' settings drawer (Einstellungen) in Verläufe stays white with near-white labels"
+    },
+    {
+      "id": "Z0-R3-D18",
+      "class": "D",
+      "problems": [],
+      "item": "AT-KOH-002-01",
+      "summary": "Repeat of Z0-R2-D14 (not addressed in Z0): No range filter for a time period in Kohortenbildung; further parameters (e.g. IOD) not filterable"
+    },
+    {
+      "id": "Z0-R3-D19",
+      "class": "D",
+      "problems": [],
+      "item": "AT-KOH-002-03",
+      "summary": "Repeat of Z0-R2-D15 (not addressed in Z0): Non-numeric input in the Visus range field is accepted without a validation message"
+    },
+    {
+      "id": "Z0-R3-D20",
+      "class": "D",
+      "problems": [],
+      "item": "AT-KOH-003-02",
+      "summary": "Repeat of Z0-R2-D16 (not addressed in Z0): Second-level sub-cohort cannot be saved; no hierarchy exploration of saved cohorts"
+    }
+  ],
+  "earlier_failed": [],
+  "dispositions": {
+    "Z0-R2-F5": {
+      "disposition": "confirmed"
+    }
+  },
+  "next": "no findings — run /useavibe-close 0; pre-existing defects (class D, AT defect track; they block neither the close nor PL07/PL09, but the next user test: defect phase after the close, O-32): Z0-R3-D1, Z0-R3-D2, Z0-R3-D3, Z0-R3-D4, Z0-R3-D5, Z0-R3-D6, Z0-R3-D7, Z0-R3-D8, Z0-R3-D9, Z0-R3-D10, Z0-R3-D11, Z0-R3-D12, Z0-R3-D13, Z0-R3-D14, Z0-R3-D15, Z0-R3-D16, Z0-R3-D17, Z0-R3-D18, Z0-R3-D19, Z0-R3-D20 — see findings/defects.md"
 }
