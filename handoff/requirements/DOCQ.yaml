@@ -227,29 +227,33 @@ requirements:
     notes: "The German label is \"Zielwert\" (translations.ts:664), not \"Schwellenwert\". The cited test covers the count on the centre-detail cards only; no test asserts the progress bar or the Zielwert line."
   - id: UIR-DOCQ-011
     title: "Vollzähligkeit matches Startseite definition"
-    statement: "The Vollzähligkeit card uses the Startseite definition: with \"Gesamter Zeitraum\" it equals the landing figure; with a filter both count and denominator follow the selected period."
+    statement: "The Vollzähligkeit card uses the site column's definition pooled over the sites shown for the period: patients active in the period (≥1 observation) / all registered patients (incl. stubs) of those sites. Only the numerator follows the time filter, so the card lies between the lowest and the highest site value; with \"Gesamter Zeitraum\" it equals the landing figure."
     status: implemented
-    sources: ["UAT v1.19 N8 (reverses v1.18 M14); v1.14 I5", "code: src/pages/DocQualityPage.tsx:105-142"]
+    sources: ["UAT v1.19 N8 (reverses v1.18 M14); v1.14 I5", "UseAVibe Z0 AT-M-008 (Z0-R2-D19, Z0-R3-D13): replaces the N8 windowed denominator, test lead NF 2026-12-10", "code: src/pages/DocQualityPage.tsx:116-123 ff."]
     evidence:
-      - "src/pages/DocQualityPage.tsx:105-108 (rawTotal = countRawPatientsInWindow when windowed, countRawPatients otherwise)"
-      - "src/pages/DocQualityPage.tsx:127-142 (aggregateVollzaehligkeit = distinct in-window patients / rawTotal)"
-      - "src/services/fhirLoader.ts:96-102,144-163 (countRawPatients, countRawPatientsInWindow)"
-      - "src/pages/LandingPage.tsx:65-71,199-204 (landing: cases.length / countRawPatients, \"{n} / {m} Patienten\")"
-      - "src/i18n/translations.ts:765-767 (tooltip: \"Zähler und Nenner folgen dem Zeitfilter\")"
-      - "shared/patientCases.ts:65-95 (one PatientCase per clinical Patient → distinct pseudonyms == cases.length)"
+      - "src/pages/DocQualityPage.tsx:116-123 ff. (aggregateVollzaehligkeit = Σ active patients in window / Σ registered patients incl. stubs, not windowed, of the sites shown)"
+      - "src/pages/DocQualityPage.tsx:51-55 (per-site: computeMetrics(filtered, rawTotal), rawTotal from countRawPatientsByCenter)"
+      - "src/services/fhirLoader.ts:96,122 (countRawPatients, countRawPatientsByCenter); countRawPatientsInWindow removed"
+      - "src/pages/LandingPage.tsx:78 (landing: countRawPatients denominator)"
+      - "src/i18n/translations.ts:810-813 (docQualityCompletenessTooltip: \"Nur der Zähler folgt dem Zeitfilter\")"
     tests:
       - file: tests/qualityMetrics.test.ts
         name: "aggregate matches the landing definition when unfiltered (active==registered)"
       - file: tests/stubIsolation.test.ts
         name: "returns total Patient count including stubs (denominator)"
+    e2e:
+      - file: tests/acceptance-at/AT-M-008.spec.ts
+        name: "[AT-M-008] Ohne Filter bleiben Übersicht und Standorte konsistent"
+      - file: tests/acceptance-at/AT-M-008.spec.ts
+        name: "[AT-M-008] Unter Zeitfilter folgt die Übersicht derselben Definition"
     browser:
       route: "/doc-quality"
       steps:
         - "Log in as admin, open / (Startseite) and note the DATENVOLLZÄHLIGKEIT percentage and its \"n / m Patienten\" sub-label."
-        - "Open /doc-quality with \"Gesamter Zeitraum\"; read the \"Vollzähligkeit\" card percentage and its \"… Patienten\" count."
-        - "Click \"Zeitraum\" → \"Letztes Jahr\" and read the card again; hover its ℹ icon."
-      expect: "Step 2 percentage equals the landing percentage and the Patienten count equals the landing n; after step 3 the Patienten count is ≤ the step-2 count and the percentage rises to (about) 100 % because numerator and denominator are both the in-window active population; the tooltip states that Zähler und Nenner follow the time filter."
-    notes: "With a window active the aggregate card reads ≈100 % by construction (N8 trade-off, DocQualityPage.tsx:97-104): countRawPatientsInWindow counts registered patients with ≥1 observation in the window, which is the same population as the numerator. No test covers countRawPatientsInWindow or the N8 windowed denominator; tests/docQualityVollzaehligkeit.test.tsx header still describes the superseded M14 rule."
+        - "Open /doc-quality with \"Gesamter Zeitraum\"; read the \"Vollzähligkeit\" card percentage and the Vollzähligkeit column of the site table."
+        - "Click \"Zeitraum\" → \"Letztes Jahr\"; read the card and the site column again; hover the card's ℹ icon."
+      expect: "Step 2 percentage equals the landing percentage and lies between the lowest and highest site value; after step 3 the card still lies between the lowest and highest site value (it does not jump to ≈100 %); the tooltip states that only the numerator (Zähler) follows the time filter."
+    notes: "Amended 2026-12-10 after AT-M-008: the v1.19 N8 windowed denominator (≈100 % under any filter) was reported as an inconsistency in Z0 rounds 2 and 3 (Z0-R2-D19, Z0-R3-D13). Landing parity under \"Gesamter Zeitraum\" holds while every registered site has ≥1 active patient (not covered by a test). The card's patient count uses distinct pseudonyms, the percentage Σ site counts."
   - id: UIR-DOCQ-012
     title: "Plausibilität reflects ranges set in Einstellungen"
     statement: "The Plausibilität metric reflects the plausibility ranges configured in Einstellungen."
