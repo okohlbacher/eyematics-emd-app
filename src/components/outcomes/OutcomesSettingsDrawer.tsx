@@ -106,17 +106,17 @@ export default function OutcomesSettingsDrawer({
     <aside
       id="outcomes-settings-drawer"
       aria-label={t('outcomesSettingsTitle')}
-      className={`fixed right-0 top-0 h-screen w-full sm:w-96 bg-white border-l border-gray-200 shadow-lg z-40 transition-transform duration-200 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
+      className={`fixed right-0 top-0 h-screen w-full sm:w-96 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 shadow-lg z-40 transition-transform duration-200 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
     >
       <div className="flex items-center justify-between p-6 pb-4">
-        <h2 className="text-base font-semibold text-gray-900">
+        <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
           {t('outcomesSettingsTitle')}
         </h2>
         <button
           type="button"
           onClick={onClose}
           aria-label={t('outcomesCloseSettings')}
-          className="p-1 rounded hover:bg-gray-100"
+          className="p-1 rounded text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
         >
           <X className="w-4 h-4" />
         </button>
@@ -131,10 +131,10 @@ export default function OutcomesSettingsDrawer({
           <>
             {/* Section 1: X axis */}
             <section>
-              <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide mb-2">
                 {t('outcomesSectionXAxis')}
               </h3>
-              <label className="flex items-center gap-2 text-sm">
+              <label className="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
                 <input
                   ref={firstRadioRef}
                   type="radio"
@@ -146,7 +146,7 @@ export default function OutcomesSettingsDrawer({
                 />
                 {t('outcomesXAxisTime')}
               </label>
-              <label className="flex items-center gap-2 text-sm">
+              <label className="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
                 <input
                   type="radio"
                   name="x-axis"
@@ -161,11 +161,11 @@ export default function OutcomesSettingsDrawer({
 
             {/* Section 2: Y metric */}
             <section>
-              <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide mb-2">
                 {t('outcomesSectionYMetric')}
               </h3>
               {(['absolute', 'delta', 'delta_percent'] as const).map((m) => (
-                <label key={m} className="flex items-center gap-2 text-sm">
+                <label key={m} className="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
                   <input
                     type="radio"
                     name="y-metric"
@@ -180,7 +180,7 @@ export default function OutcomesSettingsDrawer({
 
             {/* Section 3: Display layers */}
             <section>
-              <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide mb-2">
                 {t('outcomesSectionLayers')}
               </h3>
               {(
@@ -195,7 +195,7 @@ export default function OutcomesSettingsDrawer({
                 // compare mode too (each cohort in its own colour), so the toggles are
                 // no longer filtered out in cross mode.
                 .map(([key, labelKey]) => (
-                  <label key={key} className="flex items-center gap-2 text-sm">
+                  <label key={key} className="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
                     <input
                       type="checkbox"
                       aria-label={t(labelKey)}
@@ -209,7 +209,7 @@ export default function OutcomesSettingsDrawer({
                   </label>
                 ))}
               {/* Z0-P12: highlight the cases the header's critical-value count refers to, independent of the layers. */}
-              <label className="flex items-center gap-2 text-sm">
+              <label className="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
                 <input
                   type="checkbox"
                   aria-label={t('outcomesHighlightCritical')}
@@ -220,17 +220,17 @@ export default function OutcomesSettingsDrawer({
                 {t('outcomesHighlightCritical')}
               </label>
               {isCrossMode && (
-                <p className="text-xs text-gray-500 italic mt-2" data-testid="compare-layers-note">
+                <p className="text-xs text-gray-500 dark:text-gray-400 italic mt-2" data-testid="compare-layers-note">
                   {t('outcomesCompareLayersOptIn')}
                 </p>
               )}
               {!isCrossMode && perPatientDefaultedOff && !layers.perPatient && (
-                <p className="text-xs text-gray-500 italic mt-2" data-testid="perpatient-large-cohort-note">
+                <p className="text-xs text-gray-500 dark:text-gray-400 italic mt-2" data-testid="perpatient-large-cohort-note">
                   {t('outcomesLayerPerPatientLargeCohort')}
                 </p>
               )}
               {patientCount > 30 && (
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                   {t('outcomesSettingsScatterAdvisory')}
                 </p>
               )}
@@ -238,7 +238,7 @@ export default function OutcomesSettingsDrawer({
 
             {/* Section 4: Interpolation grid */}
             <section>
-              <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-200 uppercase tracking-wide mb-2">
                 {t('outcomesSectionGrid')}
               </h3>
               <input
@@ -253,7 +253,7 @@ export default function OutcomesSettingsDrawer({
                 aria-describedby="outcomes-grid-hint"
                 className="w-full accent-blue-600 disabled:opacity-50"
               />
-              <p id="outcomes-grid-hint" className="text-xs text-gray-500 mt-1">
+              <p id="outcomes-grid-hint" className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 {axisMode === 'treatments'
                   ? t('outcomesGridFixedTreatments')
                   : t('outcomesGridSliderLabel').replace('{n}', String(gridPoints))}
@@ -265,7 +265,7 @@ export default function OutcomesSettingsDrawer({
         {/* interval: no controls */}
         {activeMetric === 'interval' && (
           <p
-            className="text-sm text-gray-500 italic p-4"
+            className="text-sm text-gray-500 dark:text-gray-400 italic p-4"
             data-testid="drawer-interval-no-settings"
           >
             {t('metricsSettingsNoControls')}
@@ -275,10 +275,10 @@ export default function OutcomesSettingsDrawer({
         {/* responder: threshold input */}
         {activeMetric === 'responder' && (
           <section data-testid="drawer-responder-threshold" className="p-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-700 mb-2">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-700 dark:text-gray-200 mb-2">
               {t('metricsResponderThresholdSection')}
             </h3>
-            <label className="flex flex-col gap-1 text-sm text-gray-700">
+            <label className="flex flex-col gap-1 text-sm text-gray-700 dark:text-gray-200">
               <span>{t('metricsResponderThreshold').replace('{letters}', String(thresholdLetters))}</span>
               <input
                 type="number"
@@ -286,22 +286,22 @@ export default function OutcomesSettingsDrawer({
                 step={1}
                 value={thresholdLetters}
                 onChange={(e) => setThresholdLetters(Math.max(0, Number(e.target.value) || 0))}
-                className="w-24 border border-gray-200 rounded px-2 py-1 text-sm"
+                className="w-24 border border-gray-200 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 rounded px-2 py-1 text-sm"
                 data-testid="responder-threshold-input"
               />
             </label>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               {t('metricsResponderThresholdHelper')}
             </p>
           </section>
         )}
       </div>
 
-      <div className="border-t border-gray-100 p-6 pt-4">
+      <div className="border-t border-gray-100 dark:border-gray-700 p-6 pt-4">
         <button
           type="button"
           onClick={resetDefaults}
-          className="text-sm text-gray-600 hover:text-gray-900 underline"
+          className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 underline"
         >
           {t('outcomesResetSettings')}
         </button>
