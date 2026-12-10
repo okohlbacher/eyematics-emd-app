@@ -276,7 +276,13 @@ export default function CohortBuilderPage() {
     return '';
   })();
 
+  // AT-M-011: a visus text that is not a (partial) decimal number is rejected with a message.
+  const isVisusNumberText = (txt: string) => txt === '' || /^-?\d*[.,]?\d*$/.test(txt.trim());
+  const visusMinNonNumeric = !isVisusNumberText(visusMinText);
+  const visusMaxNonNumeric = !isVisusNumberText(visusMaxText);
+
   const visusError = (() => {
+    if (visusMinNonNumeric || visusMaxNonNumeric) return t('cohortValidationVisusNonNumeric');
     const minParsed = visusMinText !== '' && visusMinText !== '.' && visusMinText !== ','
       ? parseFloat(visusMinText.replace(',', '.'))
       : NaN;
@@ -788,6 +794,8 @@ export default function CohortBuilderPage() {
                   inputMode="decimal"
                   placeholder="0,0"
                   value={visusMinText}
+                  aria-invalid={visusMinNonNumeric ? 'true' : undefined}
+                  aria-describedby={visusError ? 'visus-range-validation' : undefined}
                   onChange={(e) => {
                     const raw = e.target.value;
                     setVisusMinText(raw);
@@ -808,6 +816,8 @@ export default function CohortBuilderPage() {
                   inputMode="decimal"
                   placeholder="1,0"
                   value={visusMaxText}
+                  aria-invalid={visusMaxNonNumeric ? 'true' : undefined}
+                  aria-describedby={visusError ? 'visus-range-validation' : undefined}
                   onChange={(e) => {
                     const raw = e.target.value;
                     setVisusMaxText(raw);

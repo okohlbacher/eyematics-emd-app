@@ -1200,6 +1200,7 @@ const translations = {
   // Phase 33 \u2014 COH-01 validation
   cohortValidationAgeNonNumeric: { de: 'Ung\u00fcltige Eingabe: nur Zahlen \u2265 0 erlaubt', en: 'Invalid input: numbers \u2265 0 only' },
   cohortValidationAgeLowerExceedsUpper: { de: 'Untergrenze darf die Obergrenze nicht \u00fcberschreiten', en: 'Lower bound must not exceed upper bound' },
+  cohortValidationVisusNonNumeric: { de: 'Bitte eine Zahl eingeben.', en: 'Please enter a number.' },
   cohortValidationVisusOutOfRange: { de: 'Visus muss im Bereich 0\u20131 liegen', en: 'Visual acuity must be in range 0\u20131' },
   cohortValidationVisusLowerExceedsUpper: { de: 'Untergrenze darf die Obergrenze nicht \u00fcberschreiten', en: 'Lower bound must not exceed upper bound' },
   cohortValidationCrtNonNumeric: { de: 'Ung\u00fcltige Eingabe: nur Zahlen \u2265 0 erlaubt', en: 'Invalid input: numbers \u2265 0 only' },
