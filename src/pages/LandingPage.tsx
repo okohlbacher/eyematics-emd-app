@@ -16,6 +16,7 @@ import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useRecentActivity } from '../hooks/useRecentActivity';
+import { type TranslationKey, translations } from '../i18n/translations';
 import { countRawPatients, getCenterShorthand } from '../services/fhirLoader';
 import { getDateLocale } from '../utils/dateFormat';
 
@@ -27,6 +28,16 @@ const CENTRE_ACCENTS: Record<string, string> = {
   UKM: 'var(--color-indigo)',
   UKT: 'var(--color-sage)',
 };
+
+// AT-M-005: recent-activity entries store their sub-label as text translated when the view was visited
+// (e.g. "Analyse", "Datenqualität"); map a known view name in either language back to its key so the
+// continue list follows the current language. Unknown text is shown unchanged.
+const RECENT_SUB_KEYS: readonly TranslationKey[] = ['navAnalysis', 'navQuality', 'outcomesTitle'];
+
+function recentSubLabel(sub: string, t: (key: TranslationKey) => string): string {
+  const key = RECENT_SUB_KEYS.find((k) => translations[k].de === sub || translations[k].en === sub);
+  return key ? t(key) : sub;
+}
 
 function completenessColor(fraction: number): string {
   if (fraction >= 0.5) return 'var(--color-sage)';
@@ -332,7 +343,7 @@ export default function LandingPage() {
                       {entry.label}
                     </div>
                     <div className="text-[13px] text-[var(--color-ink-3)]">
-                      {entry.sub}
+                      {recentSubLabel(entry.sub, t)}
                     </div>
                   </div>
                   <ChevronRight className="w-3.5 h-3.5 text-[var(--color-ink-3)]" aria-hidden="true" />

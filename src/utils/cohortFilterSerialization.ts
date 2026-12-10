@@ -102,7 +102,7 @@ export function summarizeCohortFilter(f: CohortFilter, locale: Locale = 'de'): s
     else if (hi != null) parts.push(`${tr('age')} ≤ ${hi}`);
   }
   if (f.visusRange) {
-    parts.push(`Visus ${f.visusRange[0]}–${f.visusRange[1]}`);
+    parts.push(`${tr('visusShortLabel')} ${f.visusRange[0]}–${f.visusRange[1]}`);
   }
   if (f.crtRange) {
     parts.push(`CRT ${f.crtRange[0]}–${f.crtRange[1]} µm`);

@@ -411,7 +411,7 @@ export default function CaseDetailPage() {
               }) => {
                 if (!props.active || !Array.isArray(props.payload) || props.payload.length === 0) return null;
                 const names: Record<string, string> = {
-                  visusChange: 'Visus %',
+                  visusChange: t('visusChangeLegendLabel'),
                   crtChange: 'CRT %',
                   visusChangeMedian: t('cohortReferenceMedianChange'),
                   crtChangeMedian: t('cohortReferenceMedianChange'),
@@ -491,7 +491,7 @@ export default function CaseDetailPage() {
                   <Line type="monotone" dataKey="crtChangeMedian" stroke="#c4b5fd" strokeWidth={1.5} strokeDasharray="4 3" name={t('cohortReferenceMedianCrtChange')} dot={false} connectNulls />
                 </>
               )}
-              <Line type="monotone" dataKey="visusChange" stroke="#10b981" name="Visus %" strokeWidth={2} dot={{ r: 3 }} connectNulls />
+              <Line type="monotone" dataKey="visusChange" stroke="#10b981" name={t('visusChangeLegendLabel')} strokeWidth={2} dot={{ r: 3 }} connectNulls />
               <Line type="monotone" dataKey="crtChange" stroke="#8b5cf6" name="CRT %" strokeWidth={2} dot={{ r: 3 }} connectNulls />
             </ComposedChart>
           </ResponsiveContainer>

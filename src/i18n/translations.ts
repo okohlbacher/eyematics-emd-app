@@ -161,7 +161,7 @@ const translations = {
   diagnosisDR: { de: 'Diabetische Retinopathie', en: 'Diabetic Retinopathy' },
   centers: { de: 'Zentren', en: 'Centers' },
   ageYears: { de: 'Alter (Jahre)', en: 'Age (Years)' },
-  visusDecimal: { de: 'Visus (0.0 \u2013 1.0)', en: 'Visual Acuity (0.0 \u2013 1.0)' },
+  visusDecimal: { de: 'Visus (0.0 \u2013 1.0)', en: 'Visual acuity (0.0 \u2013 1.0)' },
   retinalThickness: { de: 'Netzhautdicke (µm)', en: 'Retinal Thickness (µm)' },
   searchNamePlaceholder: { de: 'z.B. AMD Kohorte 2026', en: 'e.g. AMD Cohort 2026' },
   saveCohortLabel: { de: 'Aktuelle Filter speichern', en: 'Save current filters' },
@@ -180,7 +180,7 @@ const translations = {
   cohortSplitAttrDiagnosis: { de: 'Diagnose', en: 'Diagnosis' },
   cohortSplitAttrCenter: { de: 'Zentrum', en: 'Center' },
   cohortSplitAttrAge: { de: 'Alter', en: 'Age' },
-  cohortSplitAttrVisus: { de: 'Visus', en: 'Visus' },
+  cohortSplitAttrVisus: { de: 'Visus', en: 'Visual acuity' },
   cohortSplitAttrCrt: { de: 'Netzhautdicke (CRT)', en: 'Retinal thickness (CRT)' },
   cohortSplitMode: { de: 'Bereichsmodus', en: 'Range mode' },
   cohortSplitModeCutpoints: { de: 'Eigene Grenzwerte', en: 'Custom cut points' },
@@ -211,7 +211,7 @@ const translations = {
   of: { de: 'von', en: 'of' },
   analyzeCohort: { de: 'Kohorte analysieren', en: 'Analyze Cohort' },
   pseudonym: { de: 'Pseudonym', en: 'Pseudonym' },
-  visus: { de: 'Visus', en: 'Visual Acuity' },
+  visus: { de: 'Visus', en: 'Visual acuity' },
   execute: { de: 'Ausführen', en: 'Execute' },
   detailedView: { de: 'Detailansicht', en: 'Detailed view' },
   summaryView: { de: 'Zusammenfassung', en: 'Summary' },
@@ -247,7 +247,7 @@ const translations = {
   diagnosisLegendAriaLabel: { de: 'Diagnoselegende mit Abkürzungen und vollständigen Namen', en: 'Diagnosis legend with abbreviations and full names' },
   visusTrend: {
     de: 'Visus im zeitlichen Verlauf (Mittelwert)',
-    en: 'Visual Acuity over Time (Mean)',
+    en: 'Visual acuity over Time (Mean)',
   },
   crtDistribution: {
     de: 'Netzhautdicke (CRT) Verteilung',
@@ -255,9 +255,9 @@ const translations = {
   },
   ageVsVisus: {
     de: 'Alter vs. Visus (letzter Messwert)',
-    en: 'Age vs. Visual Acuity (latest measurement)',
+    en: 'Age vs. Visual acuity (latest measurement)',
   },
-  meanVisus: { de: 'Mittlerer Visus', en: 'Mean Visual Acuity' },
+  meanVisus: { de: 'Mittlerer Visus', en: 'Mean Visual acuity' },
   measurements: { de: 'Messungen', en: 'Measurements' },
   quarter: { de: 'Quartal', en: 'Quarter' },
 
@@ -265,7 +265,7 @@ const translations = {
   caseNotFound: { de: 'Fall nicht gefunden.', en: 'Case not found.' },
   visusAndCrt: {
     de: 'Visusverlauf und Netzhautdicke (CRT)',
-    en: 'Visual Acuity and Retinal Thickness (CRT)',
+    en: 'Visual acuity and Retinal Thickness (CRT)',
   },
   critical: { de: 'Kritisch', en: 'Critical' },
   intravitreal: {
@@ -432,7 +432,7 @@ const translations = {
   logFlagged: { de: 'als Fehler markiert', en: 'flagged as error' },
   status: { de: 'Status', en: 'Status' },
   crtAnomaly: { de: 'CRT > 400 µm', en: 'CRT > 400 µm' },
-  visusAnomaly: { de: 'Visus < 0.1', en: 'Visual Acuity < 0.1' },
+  visusAnomaly: { de: 'Visus < 0.1', en: 'Visual acuity < 0.1' },
   visusJump: { de: 'Sprung > 0.3', en: 'Jump > 0.3' },
 
   // Admin page
@@ -781,21 +781,23 @@ const translations = {
   // Case Detail — additional analytics (N05.19, N05.31, N05.32, N05.33, N05.35)
   criticalExceedances: { de: 'Kritische Überschreitungen', en: 'Critical Exceedances' },
   criticalCrtCount: { de: '{0}× CRT > 400 µm', en: '{0}× CRT > 400 µm' },
-  criticalVisusCount: { de: '{0}× Visus < 0.1', en: '{0}× Visus < 0.1' },
+  criticalVisusCount: { de: '{0}× Visus < 0.1', en: '{0}× visual acuity < 0.1' },
   criticalIopCount: { de: '{0}× IOD > 21 mmHg', en: '{0}× IOP > 21 mmHg' },
   crtLegendLabel: { de: 'CRT (µm)', en: 'CRT (µm)' },
+  // AT-M-005: legend/tooltip name of the case-view baseline-change chart (visual acuity series).
+  visusChangeLegendLabel: { de: 'Visus %', en: 'Visual acuity %' },
   visusYAxisLabel: { de: 'Visus (Dezimal, bestkorrigiert)', en: 'Visual acuity (decimal, best-corrected)' },
-  visusShortLabel: { de: 'Visus', en: 'Visus' },
+  visusShortLabel: { de: 'Visus', en: 'Visual acuity' },
   // Z0-P23 (Q31): legend of the case-view Visus/CRT chart (logMAR).
   visusLogmarLegendLabel: { de: 'Visus (logMAR, bestkorrigiert)', en: 'Visual acuity (logMAR, best-corrected)' },
-  scatterVisusAxisLabel: { de: 'Visus (dezimal)', en: 'Visus (decimal)' },
+  scatterVisusAxisLabel: { de: 'Visus (dezimal)', en: 'Visual acuity (decimal)' },
   scatterCrtAxisLabel: { de: 'CRT (µm)', en: 'CRT (µm)' },
   distributionTitle: { de: 'Werteverteilung', en: 'Value Distribution' },
-  distributionVisus: { de: 'Visus-Verteilung', en: 'Visus Distribution' },
+  distributionVisus: { de: 'Visus-Verteilung', en: 'Visual acuity distribution' },
   distributionCrt: { de: 'CRT-Verteilung (µm)', en: 'CRT Distribution (µm)' },
   frequency: { de: 'Häufigkeit', en: 'Frequency' },
   correlationTitle: { de: 'Parameterkorrelation', en: 'Parameter Correlation' },
-  correlationVisusCrt: { de: 'Visus vs. CRT', en: 'Visus vs. CRT' },
+  correlationVisusCrt: { de: 'Visus vs. CRT', en: 'Visual acuity vs. CRT' },
 
   // DocQuality metric descriptions (m-02)
   docQualityCompletenessAvg: { de: 'Vollzähligkeit', en: 'Completeness' },
@@ -885,7 +887,7 @@ const translations = {
   outcomesCardOdMeasurements: { de: 'Messungen OD', en: 'OD measurements' },
   outcomesCardOsMeasurements: { de: 'Messungen OS', en: 'OS measurements' },
   outcomesCardExcluded: { de: '{count} ausgeschlossen', en: '{count} excluded' },
-  outcomesCardExcludedTooltip: { de: 'Patient:innen ohne Visusmessung in diesem Auge.', en: 'Patients with no visus measurement in this eye.' },
+  outcomesCardExcludedTooltip: { de: 'Patient:innen ohne Visusmessung in diesem Auge.', en: 'Patients with no visual acuity measurement in this eye.' },
 
   // Chart panels
   outcomesPanelOd: { de: 'Rechtes Auge (OD)', en: 'Right eye (OD)' },
@@ -928,7 +930,7 @@ const translations = {
   outcomesPreviewColDate: { de: 'Datum', en: 'Date' },
   outcomesPreviewColDaysSinceBaseline: { de: 'Tage seit Baseline', en: 'Days since baseline' },
   outcomesPreviewColTreatmentIndex: { de: 'Behandlungsindex', en: 'Treatment index' },
-  outcomesPreviewColVisusLogmar: { de: 'Visus (logMAR)', en: 'Visus (logMAR)' },
+  outcomesPreviewColVisusLogmar: { de: 'Visus (logMAR)', en: 'Visual acuity (logMAR)' },
   outcomesPreviewColSnellenNum: { de: 'Snellen Zähler', en: 'Snellen numerator' },
   outcomesPreviewColSnellenDen: { de: 'Snellen Nenner', en: 'Snellen denominator' },
   outcomesPreviewEyeOd: { de: 'OD', en: 'OD' },
@@ -954,7 +956,7 @@ const translations = {
   outcomesEmptyCohortTitle: { de: 'Keine Patient:innen in dieser Kohorte', en: 'No patients in this cohort' },
   outcomesEmptyCohortBody: { de: 'Passen Sie den Filter in der Kohortenbildung an oder wählen Sie eine andere gespeicherte Suche.', en: 'Adjust filters in the Cohort Builder or pick a different saved search.' },
   outcomesEmptyCohortAction: { de: 'Zur Kohortenbildung', en: 'Go to Cohort Builder' },
-  outcomesNoVisusTitle: { de: 'Keine Visus-Messungen in dieser Kohorte', en: 'No visus measurements in this cohort' },
+  outcomesNoVisusTitle: { de: 'Keine Visus-Messungen in dieser Kohorte', en: 'No visual acuity measurements in this cohort' },
   outcomesNoVisusBody: { de: 'Die ausgewählten Patient:innen haben keine Observation mit LOINC 79880-1.', en: 'The selected patients have no observation with LOINC 79880-1.' },
   outcomesEmptyAllEyesFilteredTitle: { de: 'Keine Augen entsprechen den aktuellen Filtern.', en: 'No eyes match the current filters.' },
   outcomesEmptyAllEyesFilteredBody: { de: 'Passen Sie die OD/OS- oder Layer-Filter an, um Daten zu sehen.', en: 'Adjust the OD/OS or layer toggles to see data.' },
@@ -1031,7 +1033,7 @@ const translations = {
   },
 
   // ---- Phase 13: Metric Selector (METRIC-04 / D-01) ----
-  metricsVisus: { de: 'Visus', en: 'Visus' },
+  metricsVisus: { de: 'Visus', en: 'Visual acuity' },
   metricsCrt: { de: 'CRT', en: 'CRT' },
   metricsInterval: { de: 'Behandlungsintervall', en: 'Treatment Interval' },
   metricsResponder: { de: 'Responder', en: 'Responder' },
@@ -1081,17 +1083,17 @@ const translations = {
   metricsResponderBarXAxis: { de: 'Auge', en: 'Eye' },
   metricsResponderBarYAxis: { de: 'Anzahl Patient:innen', en: 'Patient count' },
   metricsResponderTrajectoryTitle: { de: 'Medianverlauf nach Bucket', en: 'Median trajectory by bucket' },
-  metricsResponderThreshold: { de: 'Responder-Schwelle: Δvisus ≥ {letters} Buchstaben @ 12 Monate', en: 'Responder threshold: Δvisus ≥ {letters} letters @ 12 months' },
+  metricsResponderThreshold: { de: 'Responder-Schwelle: Δvisus ≥ {letters} Buchstaben @ 12 Monate', en: 'Responder threshold: Δ visual acuity ≥ {letters} letters @ 12 months' },
   metricsResponderThresholdSection: { de: 'Responder-Schwelle', en: 'Responder threshold' },
   metricsResponderThresholdHelper: { de: 'Nur für aktive Kohorte, setzt sich bei Reload zurück.', en: 'Session-only; resets on page reload.' },
   metricsResponderNoDataTitle: { de: 'Klassifikation nicht möglich', en: 'Classification not possible' },
   metricsResponderNoDataBody: { de: 'Zu wenig Messungen für eine Responder-Klassifikation.', en: 'Insufficient measurements for responder classification.' },
-  metricsResponderTooltip: { de: 'Responder: Visus-Verbesserung ≥ 5 Buchstaben ETDRS oder CRT-Reduktion ≥ 10 % gegenüber Baseline', en: 'Responder: Visus improvement ≥ 5 ETDRS letters or CRT reduction ≥ 10 % from baseline' },
+  metricsResponderTooltip: { de: 'Responder: Visus-Verbesserung ≥ 5 Buchstaben ETDRS oder CRT-Reduktion ≥ 10 % gegenüber Baseline', en: 'Responder: visual acuity improvement ≥ 5 ETDRS letters or CRT reduction ≥ 10 % from baseline' },
   metricsResponderCohortLegendAriaLabel: { de: 'Kohorten-Legende', en: 'Cohort legend' },
 
   // ---- Phase 42 / ANL-011: Aggregated tab cross-cohort comparison labels ----
   analysisCompareDiagnosisTitle: { de: 'Diagnoseverteilung nach Kohorte', en: 'Diagnosis Distribution by Cohort' },
-  analysisCompareAgeVisusTitle: { de: 'Alter vs. Visus nach Kohorte', en: 'Age vs. Visual Acuity by Cohort' },
+  analysisCompareAgeVisusTitle: { de: 'Alter vs. Visus nach Kohorte', en: 'Age vs. Visual acuity by Cohort' },
   analysisCompareLegendAriaLabel: { de: 'Kohortenlegende (Farbe → Name)', en: 'Cohort legend (color → name)' },
 
   // ---- Phase 42 / ANL-012: direct ?filters= load — derived cohort name ----
@@ -1112,7 +1114,7 @@ const translations = {
   metricsPreviewColGapDays: { de: 'Tage (Lücke)', en: 'Gap days' },
   metricsPreviewColProcedureDate: { de: 'Behandlungsdatum', en: 'Procedure date' },
   metricsPreviewColBucket: { de: 'Responder-Bucket', en: 'Responder bucket' },
-  metricsPreviewColDeltaVisusLetters: { de: 'Δ Visus (Buchstaben)', en: 'Δ visus (letters)' },
+  metricsPreviewColDeltaVisusLetters: { de: 'Δ Visus (Buchstaben)', en: 'Δ visual acuity (letters)' },
   metricsPreviewColMeasurementDate: { de: 'Messdatum', en: 'Measurement date' },
 
   // ---- Phase 13: Error States ----
@@ -1198,7 +1200,7 @@ const translations = {
   // Phase 33 \u2014 COH-01 validation
   cohortValidationAgeNonNumeric: { de: 'Ung\u00fcltige Eingabe: nur Zahlen \u2265 0 erlaubt', en: 'Invalid input: numbers \u2265 0 only' },
   cohortValidationAgeLowerExceedsUpper: { de: 'Untergrenze darf die Obergrenze nicht \u00fcberschreiten', en: 'Lower bound must not exceed upper bound' },
-  cohortValidationVisusOutOfRange: { de: 'Visus muss im Bereich 0\u20131 liegen', en: 'Visus must be in range 0\u20131' },
+  cohortValidationVisusOutOfRange: { de: 'Visus muss im Bereich 0\u20131 liegen', en: 'Visual acuity must be in range 0\u20131' },
   cohortValidationVisusLowerExceedsUpper: { de: 'Untergrenze darf die Obergrenze nicht \u00fcberschreiten', en: 'Lower bound must not exceed upper bound' },
   cohortValidationCrtNonNumeric: { de: 'Ung\u00fcltige Eingabe: nur Zahlen \u2265 0 erlaubt', en: 'Invalid input: numbers \u2265 0 only' },
   cohortValidationCrtLowerExceedsUpper: { de: 'Untergrenze darf die Obergrenze nicht \u00fcberschreiten', en: 'Lower bound must not exceed upper bound' },
@@ -1208,7 +1210,7 @@ const translations = {
   presetTherapyBreaker: { de: 'Therapie-Abbrecher', en: 'Therapy breakers' },
   presetImplausibleCrt: { de: 'Unplausible CRT-Werte', en: 'Implausible CRT' },
   presetFlaggedQuality: { de: 'Markierte Qualit\u00e4tsf\u00e4lle', en: 'Flagged quality cases' },
-  presetImplausibleVisus: { de: 'Implausible Visus', en: 'Implausible Visus' },
+  presetImplausibleVisus: { de: 'Implausible Visus', en: 'Implausible visual acuity' },
 
   // Phase 33 \u2014 COH-04 advanced dialog
   advancedFilters: { de: 'Erweiterte Filter', en: 'Advanced filters' },
@@ -1247,19 +1249,19 @@ const translations = {
   settingsThresholdTitle: { de: 'Klinische Schwellenwerte', en: 'Clinical thresholds' },
   settingsThresholdCriticalCrtUm: { de: 'CRT kritischer Schwellenwert (\u00b5m)', en: 'CRT critical threshold (\u00b5m)' },
   settingsThresholdCriticalCrtUmHint: { de: 'CRT-Werte oberhalb dieses Schwellenwerts gelten als kritisch (Standard: 400 \u00b5m).', en: 'CRT values above this threshold are flagged as critical (default: 400 \u00b5m).' },
-  settingsThresholdCriticalVisus: { de: 'Visus kritischer Schwellenwert', en: 'Visus critical threshold' },
-  settingsThresholdCriticalVisusHint: { de: 'Visus-Werte unterhalb dieses Schwellenwerts gelten als kritisch. Muss im Bereich (0, 2] liegen (Standard: 0,1).', en: 'Visus values below this threshold are flagged as critical. Must be in range (0, 2] (default: 0.1).' },
+  settingsThresholdCriticalVisus: { de: 'Visus kritischer Schwellenwert', en: 'Visual acuity critical threshold' },
+  settingsThresholdCriticalVisusHint: { de: 'Visus-Werte unterhalb dieses Schwellenwerts gelten als kritisch. Muss im Bereich (0, 2] liegen (Standard: 0,1).', en: 'Visual acuity values below this threshold are flagged as critical. Must be in range (0, 2] (default: 0.1).' },
   settingsThresholdCriticalIopMmHg: { de: 'IOD kritischer Schwellenwert (mmHg)', en: 'IOP critical threshold (mmHg)' },
   settingsThresholdCriticalIopMmHgHint: { de: 'IOD-Werte oberhalb dieses Schwellenwerts gelten als kritisch (Standard: 21 mmHg).', en: 'IOP values above this threshold are flagged as critical (default: 21 mmHg).' },
-  settingsThresholdVisusJump: { de: 'Visus-Sprung Schwellenwert', en: 'Visus jump threshold' },
-  settingsThresholdVisusJumpHint: { de: 'Pl\u00f6tzliche Visus\u00e4nderungen oberhalb dieses Werts werden als Sprung markiert (Standard: 0,3).', en: 'Sudden visus changes above this value are flagged as a jump (default: 0.3).' },
+  settingsThresholdVisusJump: { de: 'Visus-Sprung Schwellenwert', en: 'Visual acuity jump threshold' },
+  settingsThresholdVisusJumpHint: { de: 'Pl\u00f6tzliche Visus\u00e4nderungen oberhalb dieses Werts werden als Sprung markiert (Standard: 0,3).', en: 'Sudden visual acuity changes above this value are flagged as a jump (default: 0.3).' },
   settingsThresholdValidationError: { de: 'Ung\u00fcltige Schwellenwerte. Bitte Eingaben pr\u00fcfen.', en: 'Invalid threshold values. Please check your inputs.' },
 
   // Settings: Plausibility ranges (CFG-02)
   settingsPlausibilityTitle: { de: 'Plausibilit\u00e4tsbereiche', en: 'Plausibility ranges' },
-  settingsPlausibilityVisusMin: { de: 'Visus Minimum', en: 'Visus minimum' },
-  settingsPlausibilityVisusMax: { de: 'Visus Maximum', en: 'Visus maximum' },
-  settingsPlausibilityVisusHint: { de: 'Plausibler Visusbereich (Standard: 0 \u2013 2,0). Minimum muss kleiner als Maximum sein.', en: 'Plausible visus range (default: 0 \u2013 2.0). Minimum must be less than maximum.' },
+  settingsPlausibilityVisusMin: { de: 'Visus Minimum', en: 'Visual acuity minimum' },
+  settingsPlausibilityVisusMax: { de: 'Visus Maximum', en: 'Visual acuity maximum' },
+  settingsPlausibilityVisusHint: { de: 'Plausibler Visusbereich (Standard: 0 \u2013 2,0). Minimum muss kleiner als Maximum sein.', en: 'Plausible visual acuity range (default: 0 \u2013 2.0). Minimum must be less than maximum.' },
   settingsPlausibilityCrtMin: { de: 'CRT Minimum (\u00b5m)', en: 'CRT minimum (\u00b5m)' },
   settingsPlausibilityCrtMax: { de: 'CRT Maximum (\u00b5m)', en: 'CRT maximum (\u00b5m)' },
   settingsPlausibilityCrtHint: { de: 'Plausibler CRT-Bereich in \u00b5m (Standard: 100 \u2013 800). Minimum muss kleiner als Maximum sein.', en: 'Plausible CRT range in \u00b5m (default: 100 \u2013 800). Minimum must be less than maximum.' },
@@ -1301,11 +1303,11 @@ const translations = {
   },
   visusCrtPlotInfo: {
     de: 'Verlauf der gemessenen Sehschärfe (Visus, linke Achse) und der zentralen Netzhautdicke (CRT, rechte Achse) über die Kalenderdaten der Visiten.',
-    en: 'Trajectory of measured visual acuity (Visus, left axis) and central retinal thickness (CRT, right axis) over the visit calendar dates.',
+    en: 'Trajectory of measured visual acuity (left axis) and central retinal thickness (CRT, right axis) over the visit calendar dates.',
   },
   baselineChangePlotInfo: {
     de: 'Relative prozentuale Änderung gegenüber dem Ausgangswert — Visus bezogen auf den ersten Visus-Wert, CRT bezogen auf den ersten CRT-Wert (je eigener Ausgangswert).',
-    en: 'Relative percent change from baseline — Visus relative to the first Visus value, CRT relative to the first CRT value (each metric anchored to its own baseline).',
+    en: 'Relative percent change from baseline — visual acuity relative to the first visual acuity value, CRT relative to the first CRT value (each metric anchored to its own baseline).',
   },
   iopPlotInfo: {
     de: 'Verlauf des Augeninnendrucks (IOD) je Visite. Die rote Linie markiert den kritischen Schwellenwert.',
@@ -1332,9 +1334,9 @@ const translations = {
   // M5: distinct legend entries so the unified baseline-change legend shows a
   // Visus AND a CRT IQR-band entry plus per-metric median lines (was a single
   // generic band entry with the CRT band/median hidden via legendType="none").
-  cohortReferenceBandVisusChange: { de: 'Kohorten-IQR Visus-Änderung (25.–75. Perz.)', en: 'Cohort IQR Visus change (25th–75th pct)' },
+  cohortReferenceBandVisusChange: { de: 'Kohorten-IQR Visus-Änderung (25.–75. Perz.)', en: 'Cohort IQR visual acuity change (25th–75th pct)' },
   cohortReferenceBandCrtChange: { de: 'Kohorten-IQR CRT-Änderung (25.–75. Perz.)', en: 'Cohort IQR CRT change (25th–75th pct)' },
-  cohortReferenceMedianVisusChange: { de: 'Kohorten-Median Visus-Änderung', en: 'Cohort median Visus change' },
+  cohortReferenceMedianVisusChange: { de: 'Kohorten-Median Visus-Änderung', en: 'Cohort median visual acuity change' },
   cohortReferenceMedianCrtChange: { de: 'Kohorten-Median CRT-Änderung', en: 'Cohort median CRT change' },
 
   // ==== v1.19 WS-B (per-patient case-detail view — UAT round 7) ====

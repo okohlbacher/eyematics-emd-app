@@ -15,7 +15,7 @@ import {
 import { CRITICAL_CRT_THRESHOLD } from '../../config/clinicalThresholds';
 import { useThemeSafe } from '../../context/ThemeContext';
 import type { CombinedDataPoint } from '../../hooks/useCaseData';
-import type { TranslationKey } from '../../i18n/translations';
+import { t as translate, type TranslationKey } from '../../i18n/translations';
 import type { Observation, Procedure } from '../../types/fhir';
 import { translateClinical } from '../../utils/clinicalTerms';
 import {
@@ -308,7 +308,7 @@ export default function VisusCrtChart({
             y={avgVisusLogmar}
             stroke="#94a3b8"
             strokeDasharray="5 5"
-            label={{ value: `Visus Ø ${avgVisusLogmar.toFixed(2)}`, position: 'insideTopLeft', fontSize: 9, fill: '#94a3b8' }}
+            label={{ value: `${translate('visusShortLabel', locale === 'en' ? 'en' : 'de')} Ø ${avgVisusLogmar.toFixed(2)}`, position: 'insideTopLeft', fontSize: 9, fill: '#94a3b8' }}
           />
           <ReferenceLine
             yAxisId="crt"

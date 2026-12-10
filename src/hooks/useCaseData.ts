@@ -567,7 +567,7 @@ export function useCaseData(
     };
     visusObs.forEach((o) => {
       const d = o.effectiveDateTime?.substring(0, 10) ?? '';
-      if (d) ensure(d).events.push({ type: 'visus', label: `Visus: ${o.valueQuantity?.value ?? '\u2014'}` });
+      if (d) ensure(d).events.push({ type: 'visus', label: `${t('visusShortLabel')}: ${o.valueQuantity?.value ?? '\u2014'}` });
     });
     crtObs.forEach((o) => {
       const d = o.effectiveDateTime?.substring(0, 10) ?? '';

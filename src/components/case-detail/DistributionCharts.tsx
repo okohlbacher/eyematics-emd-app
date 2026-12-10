@@ -218,7 +218,7 @@ export default function DistributionCharts({
           <ResponsiveContainer width="100%" height={180}>
             <ScatterChart>
               <CartesianGrid strokeDasharray="3 3" stroke={colors.grid} />
-              <XAxis dataKey="visus" name="Visus" type="number" domain={[0, 1]} tickCount={5} tickFormatter={fmtTick} tick={{ fontSize: 9, fill: colors.axisTick }} stroke={colors.grid} label={{ value: t('scatterVisusAxisLabel'), position: 'insideBottom', offset: -2, fontSize: 10, fill: colors.axisLabel }} />
+              <XAxis dataKey="visus" name={t('visusShortLabel')} type="number" domain={[0, 1]} tickCount={5} tickFormatter={fmtTick} tick={{ fontSize: 9, fill: colors.axisTick }} stroke={colors.grid} label={{ value: t('scatterVisusAxisLabel'), position: 'insideBottom', offset: -2, fontSize: 10, fill: colors.axisLabel }} />
               <YAxis dataKey="crt" name="CRT" unit=" µm" tickCount={5} tick={{ fontSize: 9, fill: colors.axisTick }} stroke={colors.grid} label={{ value: t('scatterCrtAxisLabel'), angle: -90, position: 'insideLeft', fontSize: 10, fill: colors.axisLabel }} />
               <Tooltip
                 cursor={{ stroke: colors.cursor }}
@@ -228,7 +228,7 @@ export default function DistributionCharts({
                   return (
                     <div className="rounded-lg shadow-lg px-3 py-2 text-xs border" style={{ background: colors.tooltipBg, borderColor: colors.tooltipBorder }}>
                       <p style={{ color: colors.tooltipText }}>{d.date}</p>
-                      <p style={{ color: colors.tooltipHeading }}>Visus: <strong>{fmtVisus(d.visus)}</strong></p>
+                      <p style={{ color: colors.tooltipHeading }}>{t('visusShortLabel')}: <strong>{fmtVisus(d.visus)}</strong></p>
                       <p style={{ color: colors.tooltipHeading }}>CRT: <strong>{d.crt} µm</strong></p>
                     </div>
                   );
