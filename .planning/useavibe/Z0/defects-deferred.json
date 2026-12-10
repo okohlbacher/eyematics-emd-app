@@ -136,5 +136,11 @@
     "reason": "AT-FALL-004-01 passed in rounds 2 and 3 (T1); 'Visus Ø' is the cohort mean by Z0-P23 Q31 (UIR-CASE registry); AT-M-012 withdrawn",
     "by": "NF",
     "at": "2026-12-10T15:14:32Z"
+  },
+  {
+    "id": "Z0-R1-D9",
+    "reason": "AT-KOH-001-02 passed in rounds 2 and 3 (T1); AT-M-013 withdrawn",
+    "by": "NF",
+    "at": "2026-12-10T15:14:32Z"
   }
 ]
