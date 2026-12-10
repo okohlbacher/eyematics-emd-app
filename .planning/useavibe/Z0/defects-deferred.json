@@ -76,5 +76,11 @@
     "reason": "Nr. 14 Visus-Annotation alter Schwellentext: zurückgestellt (Testleitung 2026-12-10)",
     "by": "NF",
     "at": "2026-12-10T09:04:15Z"
+  },
+  {
+    "id": "Z0-R2-D18",
+    "reason": "Nr. 15 'Alle sichtbaren als bestätigt' ohne Wert: zurückgestellt (Testleitung 2026-12-10)",
+    "by": "NF",
+    "at": "2026-12-10T09:04:15Z"
   }
 ]
