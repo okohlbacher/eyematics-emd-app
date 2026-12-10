@@ -62,11 +62,11 @@ function setAgeBound(f: CohortFilter, index: 0 | 1, value: number | null): Cohor
 /**
  * Per-code diagnosis chip rendered with the terminology resolver hook (Phase 25 D-19).
  * Extracted so `useDiagnosisDisplay` lives at the top of a component.
- * `system` is undefined here — this map iterates raw codes pulled from
- * `cond.code.coding.map((cd) => cd.code)`, which loses system context (D-05 sentinel path).
+ * `system` comes from the coding so the seed/full-text lookup hits (AT-M-002); a coding without
+ * system falls back to the D-05 sentinel path.
  */
-function DiagnosisCodeChip({ code, locale, prefix }: { code: string; locale: string; prefix: string }) {
-  const { label, fullText } = useDiagnosisDisplay(code, undefined, locale);
+function DiagnosisCodeChip({ code, system, locale, prefix }: { code: string; system: string | undefined; locale: string; prefix: string }) {
+  const { label, fullText } = useDiagnosisDisplay(code, system, locale);
   return (
     <span title={fullText} className="cursor-help border-b border-dotted border-gray-400 dark:border-gray-500">
       {prefix}{label}
@@ -1119,9 +1119,7 @@ export default function CohortBuilderPage() {
                         c.observations,
                         LOINC_CRT
                       );
-                      const diagCodes = c.conditions.flatMap((cond) =>
-                        cond.code.coding.map((cd) => cd.code)
-                      );
+                      const diagCodings = c.conditions.flatMap((cond) => cond.code.coding);
                       return (
                         <tr
                           key={c.id}
@@ -1138,8 +1136,8 @@ export default function CohortBuilderPage() {
                             {getAge(c.birthDate)}
                           </td>
                           <td className="px-4 py-3 text-sm">
-                            {diagCodes.map((code, i) => (
-                              <DiagnosisCodeChip key={code} code={code} locale={locale} prefix={i > 0 ? ', ' : ''} />
+                            {diagCodings.map((cd, i) => (
+                              <DiagnosisCodeChip key={`${cd.system ?? '_'}|${cd.code}`} code={cd.code} system={cd.system} locale={locale} prefix={i > 0 ? ', ' : ''} />
                             ))}
                           </td>
                           <td className="px-4 py-3 text-sm text-right font-mono">
