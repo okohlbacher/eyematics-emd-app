@@ -45,6 +45,9 @@ import CohortSplitDialog from './CohortSplitDialog';
 
 type SortField = 'date' | 'name';
 
+/** Upper visus bound stored when only Min is entered (open upper bound). */
+const VISUS_OPEN_MAX = 2;
+
 /**
  * Z0-P01: set one age bound (0 = Min, 1 = Max) without touching the other; null = open bound.
  * The ageRange key is dropped when both bounds are open.
@@ -194,12 +197,15 @@ export default function CohortBuilderPage() {
 
   // Text state for visus inputs (allows typing decimals with comma or dot)
   // CR-02: seed from restored visusRange so inputs are not blank after sessionStorage rehydration
+  // AT-M-001: show the value with the locale's decimal separator, and leave the max field empty
+  // when it holds the open-bound sentinel (2, set by a min-only entry), so no range error appears.
+  const visusText = (v: number) => (locale === 'de' ? String(v).replace('.', ',') : String(v));
   const [visusMinText, setVisusMinText] = useState(() => {
     try {
       const raw = sessionStorage.getItem('emd-cohort-filters');
       if (!raw) return '';
       const restored = safePickCohortFilter(JSON.parse(raw) as unknown);
-      return restored.visusRange?.[0] != null ? String(restored.visusRange[0]) : '';
+      return restored.visusRange?.[0] != null ? visusText(restored.visusRange[0]) : '';
     } catch { return ''; }
   });
   const [visusMaxText, setVisusMaxText] = useState(() => {
@@ -207,7 +213,8 @@ export default function CohortBuilderPage() {
       const raw = sessionStorage.getItem('emd-cohort-filters');
       if (!raw) return '';
       const restored = safePickCohortFilter(JSON.parse(raw) as unknown);
-      return restored.visusRange?.[1] != null ? String(restored.visusRange[1]) : '';
+      const max = restored.visusRange?.[1];
+      return max != null && max !== VISUS_OPEN_MAX ? visusText(max) : '';
     } catch { return ''; }
   });
 
@@ -790,7 +797,7 @@ export default function CohortBuilderPage() {
                     }
                     const v = parseFloat(raw.replace(',', '.'));
                     if (!isNaN(v) && v >= 0) {
-                      clearPresetOnManualEdit((f) => ({ ...f, visusRange: [v, f.visusRange?.[1] ?? 2] }));
+                      clearPresetOnManualEdit((f) => ({ ...f, visusRange: [v, f.visusRange?.[1] ?? VISUS_OPEN_MAX] }));
                     }
                   }}
                   className="w-20 px-2 py-1.5 border rounded text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400"
