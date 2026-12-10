@@ -256,31 +256,31 @@ export default function QualityCaseDetail({
     switch (verdict) {
       case 'confirmed':
         return (
-          <span className={`${PILL_BASE} bg-green-50 text-green-700`} aria-label={`${t('status')}: ${t('statusConfirmed')}`}>
+          <span className={`${PILL_BASE} bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300`} aria-label={`${t('status')}: ${t('statusConfirmed')}`}>
             <Check className="w-3 h-3" /> {t('statusConfirmed')}
           </span>
         );
       case 'resolved':
         return (
-          <span className={`${PILL_BASE} bg-blue-50 text-blue-700`} aria-label={`${t('status')}: ${t('statusResolved')}`}>
+          <span className={`${PILL_BASE} bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300`} aria-label={`${t('status')}: ${t('statusResolved')}`}>
             <ArrowUpRight className="w-3 h-3" /> {t('statusResolved')}
           </span>
         );
       case 'anomalous':
         return (
-          <span className={`${PILL_BASE} bg-amber-50 text-amber-600`} aria-label={`${t('status')}: ${t('statusAnomalous')}`}>
+          <span className={`${PILL_BASE} bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300`} aria-label={`${t('status')}: ${t('statusAnomalous')}`}>
             <AlertCircle className="w-3 h-3" /> {t('statusAnomalous')}
           </span>
         );
       case 'missing':
         return (
-          <span className={`${PILL_BASE} bg-amber-50 text-amber-600 border border-dashed border-amber-200`} aria-label={`${t('status')}: ${t('statusMissing')}`}>
+          <span className={`${PILL_BASE} bg-amber-50 text-amber-600 border border-dashed border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700`} aria-label={`${t('status')}: ${t('statusMissing')}`}>
             <AlertCircle className="w-3 h-3" /> {t('statusMissing')}
           </span>
         );
       default:
         return (
-          <span className={`${PILL_BASE} bg-gray-100 text-gray-600`} aria-label={`${t('status')}: ${t('statusOpen')}`}>
+          <span className={`${PILL_BASE} bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-200`} aria-label={`${t('status')}: ${t('statusOpen')}`}>
             <Circle className="w-3 h-3" /> {t('statusOpen')}
           </span>
         );
@@ -380,7 +380,7 @@ export default function QualityCaseDetail({
               )}
             </Tooltip>
             {isExcluded && (
-              <span className="px-2 py-0.5 bg-red-50 text-red-600 rounded text-xs font-medium flex items-center gap-1">
+              <span className="px-2 py-0.5 bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-300 rounded text-xs font-medium flex items-center gap-1">
                 <Ban className="w-3 h-3" /> {t('excludedCase')}
               </span>
             )}
@@ -490,7 +490,7 @@ export default function QualityCaseDetail({
                   aria-pressed={filter === key}
                   className={`text-xs rounded-full px-3 py-1 border transition-colors ${
                     filter === key
-                      ? 'bg-gray-900 text-white border-gray-900 dark:bg-white dark:text-gray-900'
+                      ? 'bg-gray-900 text-white border-gray-900 dark:bg-gray-600 dark:text-white dark:border-gray-400'
                       : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600'
                   }`}
                 >

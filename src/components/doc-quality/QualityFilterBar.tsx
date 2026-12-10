@@ -91,7 +91,7 @@ export function QualityFilterBar({
               onClick={() => onTimeRangeChange(value)}
               className={`px-3 py-1.5 transition-colors ${
                 presetActive(value)
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-blue-600 text-white dark:bg-blue-700'
                   : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
               }`}
             >
@@ -102,7 +102,7 @@ export function QualityFilterBar({
             onClick={activateCustom}
             className={`px-3 py-1.5 transition-colors ${
               isCustomActive
-                ? 'bg-blue-600 text-white'
+                ? 'bg-blue-600 text-white dark:bg-blue-700'
                 : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50'
             }`}
           >
