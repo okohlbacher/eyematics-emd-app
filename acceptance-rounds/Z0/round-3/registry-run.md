@@ -3162,7 +3162,7 @@ Short: Streupunkte on: CRT 1149/1070/2098, Visus 1955/1845/3684, ticked; compare
 
 Steps: all 245 (cleared state), drawer → Streupunkte on; tabs CRT, Visus; 'Kohorten vergleichen' → ticked DR and AMD-Test (plus the current 'Alle Patienten'); 'Einzelne Kohorte anzeigen'; reopened drawer.
 Observed: CRT dots 1149/1070/2098 with checkbox ticked, Visus 1955/1845/3684 ticked; compare: OD 4002 circles with fills rgba(110,231,183,.7), rgba(252,211,77,.7), rgba(103,232,249,.7) (screenshot); after leaving compare 1955/1845/3684, checkbox ticked.
-Side observation: in dark mode the 'Kohorten vergleichen' drawer is also white (screenshot), cf. UIR-THEME-007 addendum.
+Side observation (corrected 2026-12-10 during the manual pre-run): the earlier note here said the 'Kohorten vergleichen' drawer is white in dark mode; that is wrong — this drawer is dark in dark mode (background oklch(0.278 …), labels oklch(0.928 …); re-checked on Aggregiert, Verläufe, ?compare=open and the case view; the registry screenshot UIR-TRAJ-035 also shows it dark). Only the settings drawer 'Einstellungen' is white (UIR-THEME-007 addendum).
 
 ### UIR-TRAJ-021
 
@@ -3302,7 +3302,7 @@ Observed: note 'Streupunkte und Einzelkurven werden im Vergleichsmodus je Kohort
 Short: Loaded ?compare=open: drawer at x 1470 (closed 1854), title 'Kohorten vergleichen', hint 'Bis zu 4 Kohorten auswählen', no click
 
 Steps: loaded /analysis?tab=trajectories&compare=open in the address bar (full navigation).
-Observed: compare drawer aside at x 1470 (open; closed position 1854 = viewport width), title 'Kohorten vergleichen', hint 'Bis zu 4 Kohorten auswählen', without clicking (screenshot; the drawer is white in dark mode, cf. UIR-THEME-007 addendum).
+Observed: compare drawer aside at x 1470 (open; closed position 1854 = viewport width), title 'Kohorten vergleichen', hint 'Bis zu 4 Kohorten auswählen', without clicking (screenshot; the drawer is dark in dark mode — an earlier note here said 'white', corrected 2026-12-10, see UIR-TRAJ-030).
 
 ### UIR-TRAJ-036
 
