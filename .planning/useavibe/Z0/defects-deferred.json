@@ -106,5 +106,11 @@
     "reason": "Nr. 18 Zeitraum-/IOD-Filter: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10)",
     "by": "NF",
     "at": "2026-12-10T09:04:16Z"
+  },
+  {
+    "id": "Z0-R1-D12",
+    "reason": "Nr. 20 Sub-Kohorten-Hierarchie: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10)",
+    "by": "NF",
+    "at": "2026-12-10T09:04:16Z"
   }
 ]
