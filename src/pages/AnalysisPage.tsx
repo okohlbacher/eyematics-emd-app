@@ -149,6 +149,23 @@ export default function AnalysisPage() {
     () => (savedSearchId ? (savedSearches.find((s) => s.id === savedSearchId) ?? null) : null),
     [savedSearchId, savedSearches],
   );
+  // AT-M-009 (UIR-TRAJ-032): a comparison deselected down to ONE saved cohort (?cohorts=<id>, no ?cohort= and no
+  // ?filters=) shows that cohort as the single cohort, not "Alle Patienten". It is not promoted to ?cohort= (the
+  // compare base): it stays freely deselectable in the drawer (J7).
+  const soleCompareSearch = useMemo(() => {
+    if (savedSearchId || searchParams.get('filters') !== null || !rawCohortsParam) return null;
+    const known = new Set(
+      rawCohortsParam
+        .split(',')
+        .map((s) => s.trim())
+        .filter((id) => id === ALL_PATIENTS_COHORT_ID || savedSearches.some((s) => s.id === id)),
+    );
+    if (known.size !== 1) return null;
+    const [id] = known;
+    return savedSearches.find((s) => s.id === id) ?? null;
+  }, [savedSearchId, searchParams, rawCohortsParam, savedSearches]);
+  /** The saved cohort the single-cohort view shows: ?cohort=, else the sole remaining compare cohort. */
+  const shownSavedSearch = activeSavedSearch ?? soleCompareSearch;
 
   // Record a recent-activity entry on mount (UX-02).
   // path captures the full URL so cohort/filter params are preserved for restoration.
@@ -169,7 +186,7 @@ export default function AnalysisPage() {
     [searchParams],
   );
   // If a saved search is referenced, use its stored filters (KOH-005 / Issue 4 fix).
-  const filters: CohortFilter = activeSavedSearch ? activeSavedSearch.filters : urlFilters;
+  const filters: CohortFilter = shownSavedSearch ? shownSavedSearch.filters : urlFilters;
 
   /**
    * ANL-012: name of the unsaved filtered cohort (?filters=), null without one.
@@ -187,7 +204,7 @@ export default function AnalysisPage() {
   const primaryCohortId = compareBaseCohortId(savedSearchId, filteredCohortName !== null);
 
   /** ANL-012: display name — saved name, else the filtered cohort, else null ("Alle Patienten", Z0-P17). */
-  const displayCohortName: string | null = activeSavedSearch ? activeSavedSearch.name : filteredCohortName;
+  const displayCohortName: string | null = shownSavedSearch ? shownSavedSearch.name : filteredCohortName;
 
   // Z0-P22 (Q16): "Kohorte wählen" options — "Alle Patienten", the unsaved filtered cohort (if any), then the saved
   // cohorts by name with sub-cohorts indented under their parent.
@@ -208,7 +225,7 @@ export default function AnalysisPage() {
     ];
   }, [savedSearches, filteredCohortName, t, locale]);
 
-  const selectedCohortOption = savedSearchId ?? (filteredCohortName ? FILTERED_COHORT_OPTION : ALL_PATIENTS_OPTION);
+  const selectedCohortOption = savedSearchId ?? soleCompareSearch?.id ?? (filteredCohortName ? FILTERED_COHORT_OPTION : ALL_PATIENTS_OPTION);
 
   // Z0-P22: choosing a cohort writes ?cohort= (both tabs follow); "Alle Patienten" also drops the filtered cohort.
   // A running comparison keeps its other cohorts (withBaseCohort); "Alle Patienten" enters it as its reserved id.
