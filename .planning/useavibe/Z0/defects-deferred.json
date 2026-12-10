@@ -46,5 +46,11 @@
     "reason": "Nr. 4 Abmelden beendet Server-Sitzung nicht: zurückgestellt (Testleitung 2026-12-10)",
     "by": "NF",
     "at": "2026-12-10T09:04:14Z"
+  },
+  {
+    "id": "Z0-R1-D3",
+    "reason": "Nr. 7 Issue-Export Screenshots: zurückgestellt (Testleitung 2026-12-10)",
+    "by": "NF",
+    "at": "2026-12-10T09:04:14Z"
   }
 ]
