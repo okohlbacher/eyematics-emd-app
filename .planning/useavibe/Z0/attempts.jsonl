@@ -392,3 +392,4 @@
 {"id":"AT-M-006","ts":"2026-12-10T12:52:43.367Z","session_id":"798b0607-e7e3-41b4-a4d8-0ef4726f9e33","head":"f10dcf3184d5ce476cf970b2da112f4b7b66bae4","result":"recheck","attempt":1,"fingerprint":"961c58a03b43264cece4490d08a9bd3c66b2dd5872f5a0043650f15fb2838218"}
 {"id":"AT-M-006","ts":"2026-12-10T12:53:51.058Z","session_id":"4f2daf74-72c7-4cbe-91a6-0a84de7336ff","head":"f10dcf3184d5ce476cf970b2da112f4b7b66bae4","result":"recheck","attempt":1,"fingerprint":"961c58a03b43264cece4490d08a9bd3c66b2dd5872f5a0043650f15fb2838218"}
 {"id":"AT-M-006","ts":"2026-12-10T12:54:28.082Z","head":"f10dcf3184d5ce476cf970b2da112f4b7b66bae4","result":"review","verdict":"pass"}
+{"id":"AT-M-006","ts":"2026-12-10T12:54:43.896Z","session_id":"4f2daf74-72c7-4cbe-91a6-0a84de7336ff","head":"f10dcf3184d5ce476cf970b2da112f4b7b66bae4","result":"recheck","attempt":1,"fingerprint":"961c58a03b43264cece4490d08a9bd3c66b2dd5872f5a0043650f15fb2838218"}
