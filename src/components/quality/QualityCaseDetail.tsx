@@ -134,7 +134,8 @@ export default function QualityCaseDetail({
   //     persists and re-associates the same way the prior anomaly card did.
   const { anomalyByObsId, missingItems } = useMemo(() => {
     const byObs = new Map<string, string>(); // observation.id → reason
-    const missing: Array<{ parameter: string; reason: string }> = [];
+    // AT-M-014: `label` is the displayed (translated) name; `parameter` stays the literal flag key.
+    const missing: Array<{ parameter: string; label: string; reason: string }> = [];
     const activeKeys = new Set(resolveQualityParams(activeQualityParams));
 
     const visObs = getObservationsByCode(selectedCase.observations, LOINC_VISUS);
@@ -144,11 +145,11 @@ export default function QualityCaseDetail({
     );
 
     if (activeKeys.has('missingVisus') && visObs.length === 0)
-      missing.push({ parameter: 'Visus', reason: t('missingVisus') });
+      missing.push({ parameter: 'Visus', label: t('visus'), reason: t('missingVisus') });
     if (activeKeys.has('missingCrt') && crtObs.length === 0)
-      missing.push({ parameter: 'CRT', reason: t('missingCrt') });
+      missing.push({ parameter: 'CRT', label: 'CRT', reason: t('missingCrt') });
     if (activeKeys.has('missingInjections') && injections.length === 0)
-      missing.push({ parameter: 'IVOM', reason: t('missingInjections') });
+      missing.push({ parameter: 'IVOM', label: 'IVOM', reason: t('missingInjections') });
 
     if (activeKeys.has('crtCritical')) {
       crtObs.forEach((o) => {
@@ -207,7 +208,7 @@ export default function QualityCaseDetail({
     missingItems.forEach((m) => {
       result.push({
         paramKey: m.parameter,
-        label: m.parameter,
+        label: m.label,
         date: '',
         value: '—',
         reason: m.reason,

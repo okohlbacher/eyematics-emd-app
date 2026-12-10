@@ -34,6 +34,8 @@ const CENTRE_ACCENTS: Record<string, string> = {
 // continue list follows the current language. Unknown text is shown unchanged.
 const RECENT_SUB_KEYS: readonly TranslationKey[] = ['navAnalysis', 'navQuality', 'outcomesTitle'];
 
+// AT-M-014: an Analyse entry without a saved search (id "analysis") stores the view name as its main label too;
+// it is mapped the same way. Saved-search names are user data and stay unchanged.
 function recentSubLabel(sub: string, t: (key: TranslationKey) => string): string {
   const key = RECENT_SUB_KEYS.find((k) => translations[k].de === sub || translations[k].en === sub);
   return key ? t(key) : sub;
@@ -340,7 +342,7 @@ export default function LandingPage() {
                 >
                   <div>
                     <div className="text-[13px] font-semibold text-[var(--color-ink)]">
-                      {entry.label}
+                      {entry.id === 'analysis' ? recentSubLabel(entry.label, t) : entry.label}
                     </div>
                     <div className="text-[13px] text-[var(--color-ink-3)]">
                       {recentSubLabel(entry.sub, t)}

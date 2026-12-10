@@ -24,7 +24,7 @@ interface RangeRow {
   loinc: string;
 }
 
-function buildRows(): RangeRow[] {
+function buildRows(visusLabel: string): RangeRow[] {
   // Single source of truth: settings.yaml plausibility config (CFG-02).
   const p = getSettings().plausibility ?? {
     visusMin: 0,
@@ -35,7 +35,8 @@ function buildRows(): RangeRow[] {
     iopMax: 40,
   };
   return [
-    { parameter: 'Visus', range: `${p.visusMin} – ${p.visusMax}`, loinc: LOINC_VISUS },
+    // AT-M-014: the visual-acuity row is labelled in the interface language (DE "Visus", EN "Visual acuity").
+    { parameter: visusLabel, range: `${p.visusMin} – ${p.visusMax}`, loinc: LOINC_VISUS },
     { parameter: 'CRT', range: `${p.crtMin} – ${p.crtMax} µm`, loinc: LOINC_CRT },
     { parameter: 'IOP', range: `${p.iopMin} – ${p.iopMax} mmHg`, loinc: LOINC_IOP },
   ];
@@ -43,7 +44,7 @@ function buildRows(): RangeRow[] {
 
 function RangesTable() {
   const { t } = useLanguage();
-  const rows = buildRows();
+  const rows = buildRows(t('visus'));
   return (
     <table className="w-full text-sm">
       <thead>
