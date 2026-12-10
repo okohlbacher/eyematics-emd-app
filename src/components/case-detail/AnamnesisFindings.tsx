@@ -35,7 +35,7 @@ export default function AnamnesisFindings({
         </span>
       )}
       {cond.bodySite?.[0] && (
-        <span className="text-xs px-1.5 py-0.5 bg-white/50 rounded">
+        <span className="text-xs px-1.5 py-0.5 bg-white/50 dark:bg-gray-900/40 rounded">
           {cond.bodySite[0].coding?.[0]?.code === SNOMED_EYE_RIGHT ? 'OD' : 'OS'}
         </span>
       )}

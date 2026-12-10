@@ -174,7 +174,7 @@ export default function DistributionCharts({
             <CartesianGrid strokeDasharray="3 3" stroke={colors.grid} />
             <XAxis dataKey="range" tickFormatter={binLabel} tick={{ fontSize: 9, fill: colors.axisTick }} stroke={colors.grid} />
             <YAxis allowDecimals={false} tickCount={5} tick={{ fontSize: 10, fill: colors.axisTick }} stroke={colors.grid} label={{ value: t('frequency'), angle: -90, position: 'insideLeft', fontSize: 10, fill: colors.axisLabel }} />
-            <Tooltip content={makeCountTooltip(patientTotal)} />
+            <Tooltip content={makeCountTooltip(patientTotal)} cursor={{ fill: colors.cursor }} />
             {critical && <ReferenceLine x={critical.range} stroke="#ef4444" strokeDasharray="3 3" />}
             <Bar dataKey="count" fill={patientColor} name={t('measurements')} radius={[3, 3, 0, 0]}>
               {critical &&
@@ -221,6 +221,7 @@ export default function DistributionCharts({
               <XAxis dataKey="visus" name="Visus" type="number" domain={[0, 1]} tickCount={5} tickFormatter={fmtTick} tick={{ fontSize: 9, fill: colors.axisTick }} stroke={colors.grid} label={{ value: t('scatterVisusAxisLabel'), position: 'insideBottom', offset: -2, fontSize: 10, fill: colors.axisLabel }} />
               <YAxis dataKey="crt" name="CRT" unit=" µm" tickCount={5} tick={{ fontSize: 9, fill: colors.axisTick }} stroke={colors.grid} label={{ value: t('scatterCrtAxisLabel'), angle: -90, position: 'insideLeft', fontSize: 10, fill: colors.axisLabel }} />
               <Tooltip
+                cursor={{ stroke: colors.cursor }}
                 content={({ active, payload }) => {
                   if (!active || !payload?.length) return null;
                   const d = payload[0].payload as { visus: number; crt: number; date: string };

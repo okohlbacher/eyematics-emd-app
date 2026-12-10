@@ -301,7 +301,7 @@ export default function VisusCrtChart({
             stroke={colors.grid}
             label={{ value: t('outcomesYAxisCrtAbsolute'), angle: -90, position: 'insideRight', fontSize: AXIS_TICK_FONT_SIZE, fill: CRT_COLOR, style: { textAnchor: 'middle' } }}
           />
-          <Tooltip content={renderTooltip} />
+          <Tooltip content={renderTooltip} cursor={{ stroke: colors.cursor }} />
           <Legend content={renderLegend} />
           <ReferenceLine
             yAxisId="visus"

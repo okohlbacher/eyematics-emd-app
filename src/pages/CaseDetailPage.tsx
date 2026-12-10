@@ -321,7 +321,7 @@ export default function CaseDetailPage() {
                         : 'bg-gray-50 dark:bg-gray-700 hover:bg-blue-50 dark:hover:bg-gray-600'
                     }`}
                   >
-                    <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold flex-shrink-0">
+                    <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs font-bold flex-shrink-0">
                       {i + 1}
                     </span>
                     <span className="whitespace-nowrap">
@@ -329,12 +329,12 @@ export default function CaseDetailPage() {
                     </span>
                     <span className="text-gray-400 dark:text-gray-500 truncate">{t('intravitralInjection')}</span>
                     {inj.bodySite?.[0] && (
-                      <span className="text-xs px-1 py-0.5 bg-indigo-50 text-indigo-600 rounded ml-auto flex-shrink-0">
+                      <span className="text-xs px-1 py-0.5 bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 rounded ml-auto flex-shrink-0">
                         {inj.bodySite[0].coding?.[0]?.code === SNOMED_EYE_RIGHT ? 'OD' : 'OS'}
                       </span>
                     )}
                     {primaryDrug && (
-                      <span className="text-xs px-1.5 py-0.5 bg-violet-50 text-violet-700 rounded ml-1 flex-shrink-0 truncate max-w-[100px]" title={primaryDrug}>
+                      <span className="text-xs px-1.5 py-0.5 bg-violet-50 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 rounded ml-1 flex-shrink-0 truncate max-w-[100px]" title={primaryDrug}>
                         {primaryDrug}
                       </span>
                     )}
@@ -405,7 +405,7 @@ export default function CaseDetailPage() {
                   medians (numbers only) so the IQR band tuples (visusChangeBand /
                   crtChangeBand = [p25,p75]) never leak into the tooltip as raw
                   "12,14" strings — mirrors the VisusCrtChart tooltip. */}
-              <Tooltip content={(props: {
+              <Tooltip cursor={{ stroke: chartColors.cursor }} content={(props: {
                 active?: boolean;
                 payload?: ReadonlyArray<{ dataKey?: unknown; value?: unknown; color?: string; payload?: { date?: string; relMonths?: number } }>;
               }) => {

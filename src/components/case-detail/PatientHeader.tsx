@@ -96,17 +96,17 @@ function DiagnosisPill({
   const { label, fullText } = useDiagnosisDisplay(code, system, locale);
   return (
     <span
-      className="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-sm flex items-center gap-1.5 cursor-help"
+      className="px-3 py-1 bg-purple-50 dark:bg-purple-900/40 text-purple-700 dark:text-purple-200 rounded-full text-sm flex items-center gap-1.5 cursor-help"
       title={fullText}
     >
       {label}
       {cond.bodySite?.[0] && (
-        <span className="text-purple-400 text-xs">
+        <span className="text-purple-400 dark:text-purple-300 text-xs">
           ({cond.bodySite[0].coding?.[0]?.code === SNOMED_EYE_RIGHT ? 'OD' : 'OS'})
         </span>
       )}
       {cond.onsetDateTime && (
-        <span className="text-purple-400">
+        <span className="text-purple-400 dark:text-purple-300">
           {t('since')}{' '}
           {new Date(cond.onsetDateTime).toLocaleDateString(dateFmt)}
         </span>

@@ -231,7 +231,7 @@ export default function ClinicalParametersRow({
                 />
               )}
               <YAxis domain={[0, 30]} tickCount={5} tick={{ fontSize: 10, fill: colors.axisTick }} stroke={colors.grid} />
-              <Tooltip content={renderIopTooltip} />
+              <Tooltip content={renderIopTooltip} cursor={{ stroke: colors.cursor }} />
               {hasIopReference && <Legend content={renderIopLegend} />}
               <ReferenceLine y={CRITICAL_IOP_THRESHOLD()} stroke="#ef4444" strokeDasharray="3 3" label={{ value: String(CRITICAL_IOP_THRESHOLD()), fontSize: 9, fill: '#ef4444' }} />
               {hasIopReference && (

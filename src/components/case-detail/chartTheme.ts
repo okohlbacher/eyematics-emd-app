@@ -13,6 +13,8 @@ export interface CaseChartColors {
   tooltipBorder: string;
   tooltipText: string;
   tooltipHeading: string;
+  /** AT-M-003: Recharts hover cursor (line/cross stroke, bar-band fill); light mode keeps the Recharts default #ccc. */
+  cursor: string;
 }
 
 export function caseChartColors(isDark: boolean): CaseChartColors {
@@ -25,6 +27,7 @@ export function caseChartColors(isDark: boolean): CaseChartColors {
     tooltipBorder: isDark ? '#374151' : '#e5e7eb',
     tooltipText: isDark ? '#d1d5db' : '#4b5563', // gray-300 / gray-600
     tooltipHeading: isDark ? '#f3f4f6' : '#374151', // gray-100 / gray-700
+    cursor: isDark ? '#4b5563' : '#cccccc', // gray-600 / Recharts default
   };
 }
 
