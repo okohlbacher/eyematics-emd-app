@@ -13,6 +13,7 @@ import {
 import { useMemo, useState } from 'react';
 
 import { pickCoding } from '../../../shared/fhirQueries';
+import { resolveEye } from '../../../shared/laterality';
 import { resolveQualityParams } from '../../../shared/qualityParams';
 import {
   CRITICAL_CRT_THRESHOLD,
@@ -175,11 +176,21 @@ export default function QualityCaseDetail({
   // row for each MISSING parameter so missing data is visible inline (NF point 2).
   const rows = useMemo<ReviewRow[]>(() => {
     const result: ReviewRow[] = [];
+    const usedKeys = new Set<string>();
 
     selectedCase.observations.forEach((obs) => {
       const label = obs.code.coding[0]?.display ?? '';
       const date = obs.effectiveDateTime?.substring(0, 10) ?? '';
-      const paramKey = `${label} (${date})`;
+      // AT-M-007: the flag key must identify exactly one row. The first observation of a parameter on a date keeps
+      // the established key "<label> (<date>)" (stored flags stay attached); a further same-day observation (e.g. the
+      // other eye) gets the eye, or failing that its observation id, appended.
+      let paramKey = `${label} (${date})`;
+      if (usedKeys.has(paramKey)) {
+        const eye = resolveEye(obs.bodySite);
+        paramKey = `${label} (${date}, ${eye ? eye.toUpperCase() : obs.id})`;
+        if (usedKeys.has(paramKey)) paramKey = `${label} (${date}, ${obs.id})`;
+      }
+      usedKeys.add(paramKey);
       const reason = anomalyByObsId.get(obs.id);
       result.push({
         paramKey,
