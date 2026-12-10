@@ -11,9 +11,7 @@ import { QualityFilterBar } from '../components/doc-quality/QualityFilterBar';
 import { useData } from '../context/DataContext';
 import { useLanguage } from '../context/LanguageContext';
 import {
-  countRawPatients,
   countRawPatientsByCenter,
-  countRawPatientsInWindow,
   getCenterShorthand,
 } from '../services/fhirLoader';
 import type { PatientCase } from '../types/fhir';
@@ -24,7 +22,6 @@ import {
   filterCasesByTimeRange,
   isCustomTimeRange,
   type TimeRange,
-  timeRangeWindow,
 } from '../utils/qualityMetrics';
 
 // ---------------------------------------------------------------------------
@@ -94,19 +91,6 @@ export default function DocQualityPage() {
   // aggregate card. NOT windowed (full registration). Derived from `bundles`,
   // keyed by Patient.meta.source = centerId (same mapping as the cases).
   const rawByCenter = useMemo(() => countRawPatientsByCenter(bundles), [bundles]);
-  // N8 (v1.19, round-7 decision — reverses the round-6 call): the Vollzähligkeit
-  // DENOMINATOR now follows the time-range filter, per the tester ("the denominator
-  // should be adapted to the registered total in the time range"), so the count AND
-  // the % both reflect the window. With no window ('all') it is the full registered
-  // total (incl. stubs, landing parity); with a window active it restricts to the
-  // registered patients with ≥1 observation in that window. (Trade-off the owner
-  // accepted: since the numerator is also the active-in-window population, the % reads
-  // high for narrow windows — the tooltip says "active in the selected period".)
-  const rawTotal = useMemo(() => {
-    const window = timeRangeWindow(timeRange);
-    return window ? countRawPatientsInWindow(bundles, window) : countRawPatients(bundles);
-  }, [bundles, timeRange]);
-
   const centerMetrics = useMemo(
     () => buildCenterMetrics(casesByCenter, timeRange, rawByCenter),
     [casesByCenter, timeRange, rawByCenter]
@@ -129,17 +113,22 @@ export default function DocQualityPage() {
     return new Set(windowCases.map((c) => c.pseudonym)).size;
   }, [cases, timeRange]);
 
-  // I5 / N8 (round-7): aggregate Vollzähligkeit = distinct patients active in the
-  // window (numerator) / registered total IN the same window (denominator — N8 now
-  // windows it too, per the tester, so both the count and the % track the filter).
-  // When timeRange === 'all' this matches the landing-page definition exactly
-  // (distinctPatientCount === cases.length, rawTotal === countRawPatients). Computed
-  // directly (NOT averaged over centres) so it stays consistent with the landing
-  // number. 0-safe + clamped.
-  const aggregateVollzaehligkeit = useMemo(
-    () => (rawTotal > 0 ? Math.min(100, (distinctPatientCount / rawTotal) * 100) : 0),
-    [distinctPatientCount, rawTotal]
-  );
+  // AT-M-008 (UIR-DOCQ-011): aggregate Vollzähligkeit = the site column's definition
+  // pooled over all sites shown for the selected period: Σ patients active in the
+  // window / Σ registered patients (incl. stubs, NOT windowed) of those sites. It
+  // therefore always lies between the lowest and the highest site value; with
+  // 'all' it equals the landing figure whenever every registered site has ≥1
+  // active patient (then Σ raw = all registered). Replaces the N8 windowed denominator, which read ≈100 % under any
+  // filter. 0-safe + clamped.
+  const aggregateVollzaehligkeit = useMemo(() => {
+    let active = 0;
+    let registered = 0;
+    for (const m of centerMetrics) {
+      active += m.patientCount;
+      registered += rawByCenter.get(m.centerId) ?? casesByCenter.get(m.centerId)?.length ?? 0;
+    }
+    return registered > 0 ? Math.min(100, (active / registered) * 100) : 0;
+  }, [centerMetrics, rawByCenter, casesByCenter]);
 
   const detailMetrics = useMemo(
     () =>

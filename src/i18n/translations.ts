@@ -808,8 +808,8 @@ const translations = {
   // I5 (v1.14): Vollzähligkeit — patients active in the selected window over the
   // full registered population incl. stubs (same definition as the landing page).
   docQualityCompletenessTooltip: {
-    de: 'Vollzähligkeit: Anteil der im gewählten Zeitraum aktiven Patient:innen (mit ≥1 Messwert) an den im selben Zeitraum registrierten Patient:innen. Ohne Zeitfilter: Anteil an allen registrierten Patient:innen (inkl. noch ohne Messwerte) — gleiche Definition wie auf der Startseite. Zähler und Nenner folgen dem Zeitfilter.',
-    en: 'Completeness (Vollzähligkeit): share of patients active in the selected period (≥1 measurement) among the patients registered in that same period. With no time filter: share among all registered patients (incl. those without measurements yet) — same definition as on the start page. Both numerator and denominator follow the time filter.',
+    de: 'Vollzähligkeit: Anteil der im gewählten Zeitraum aktiven Patient:innen (mit ≥1 Messwert) an allen registrierten Patient:innen (inkl. noch ohne Messwerte). Nur der Zähler folgt dem Zeitfilter; die Übersicht fasst die im Zeitraum vertretenen Standorte zusammen. Ohne Zeitfilter gleiche Definition wie auf der Startseite.',
+    en: 'Completeness (Vollzähligkeit): share of patients active in the selected period (≥1 measurement) among all registered patients (incl. those without measurements yet). Only the numerator follows the time filter; the overview pools the sites present in the period. With no time filter: same definition as on the start page.',
   },
   docQualityDataCompletenessDesc: { de: '% Beobachtungen mit Wert', en: '% observations with value' },
   // I5: Vollständigkeit — share of observations carrying a numeric value. Distinct
