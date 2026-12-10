@@ -34,5 +34,11 @@
     "reason": "Nr. 3 Protokoll-Labels 'Sonstige Aktion': zurückgestellt (Testleitung 2026-12-10)",
     "by": "NF",
     "at": "2026-12-10T09:04:13Z"
+  },
+  {
+    "id": "Z0-R2-D4",
+    "reason": "Nr. 4 Abmelden beendet Server-Sitzung nicht: zurückgestellt (Testleitung 2026-12-10)",
+    "by": "NF",
+    "at": "2026-12-10T09:04:14Z"
   }
 ]
