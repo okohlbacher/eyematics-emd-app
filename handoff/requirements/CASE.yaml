@@ -214,7 +214,7 @@ requirements:
     title: "No cohort-reference checkbox; the ticked comparison cohort switches the overlay"
     statement: "The header has no \"Kohorten-Referenz anzeigen\" checkbox. The cohort overlay on all case plots is shown exactly while a cohort is ticked in \"Kohorten vergleichen\" (UIR-CASE-013); when a case opens without an earlier choice none is ticked, so the overlay is off by default. The button \"Kohorten vergleichen\" is the rightmost element of the header's top-right cluster, right of the AE/critical badges (Z0 PLAN Q61 a/Q62 a, 2026-12-09)."
     status: implemented
-    sources: ["spec: EMDREQ-FALL-006 / N05.23", "uat: v1.18 M4; v1.19 N3", "code: src/components/case-detail/PatientHeader.tsx:191-254; src/pages/CaseDetailPage.tsx:55,247-248", "manual: Benutzerhandbuch §6.3"]
+    sources: ["spec: EMDREQ-FALL-006 / N05.23", "uat: v1.18 M4; v1.19 N3", "code: src/components/case-detail/PatientHeader.tsx:191-254; src/pages/CaseDetailPage.tsx:55,247-248", "manual: Benutzerhandbuch §6.3", "Z0 round 2 Z0-R2-F1 — regression test, NF 2026-12-10"]
     evidence:
       - "src/components/case-detail/PatientHeader.tsx:191-254 (cluster order: AE badge → critical badge → selector+checkbox; input aria-label={t('cohortReferenceToggle')})"
       - "src/pages/CaseDetailPage.tsx:55 (useState(false)), 247-248, 271 (VisusCrtChart), 490 (DistributionCharts), 499 (ClinicalParametersRow), 443 (baseline chart)"
@@ -226,6 +226,11 @@ requirements:
         name: "M4: ticking a cohort selects it and unticking it clears the comparison (Z0 PLAN Q61 a)"
       - file: tests/CaseDetailRound7.test.tsx
         name: "orders the cluster [adverse events] → [critical warnings] → [Kohorten vergleichen]"
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R2-F1 Englische Einzelfallansicht: Vergleich nur über Compare cohorts"
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R2-F1 Fall außerhalb der Vergleichskohorte zeigt Alle Patienten, und diese Wahl bleibt"
     browser:
       route: "/case/:caseId"
       steps:
@@ -346,10 +351,13 @@ requirements:
     title: "Highlights reset on case change; the comparison cohort carries over"
     statement: "Visit and injection highlights reset when the user navigates to a different case. The ticked comparison cohort stays ticked if the new case belongs to it, otherwise \"Alle Patienten\" is ticked; with no cohort ticked none stays ticked (Z0 PLAN Q61 a/Q62 a, 2026-12-09)."
     status: implemented
-    sources: ["uat: v1.16 K3d; v1.17 L6", "code: src/pages/CaseDetailPage.tsx:62-75"]
+    sources: ["uat: v1.16 K3d; v1.17 L6", "code: src/pages/CaseDetailPage.tsx:62-75", "Z0 round 1 Z0-R1-F4 — regression test, NF 2026-12-10"]
     evidence:
       - "src/pages/CaseDetailPage.tsx:67-75 (prevCaseId guard resets highlightDate, highlightInjectionDate and overlayCohortId to ALL_PATIENTS_COHORT_ID during render)"
     tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R1-F4 Kohorten-Referenz anzeigen bleibt beim Wechsel zu einem anderen Fall angehakt"
     browser:
       route: "/case/:caseId"
       steps:
@@ -564,7 +572,7 @@ requirements:
     title: "Overlay switches x-axis to months since first visit"
     statement: "The Visus/CRT x-axis shows calendar dates when the overlay is off and switches to \"Monate seit Erstvisite\" when it is on; IVI markers and highlight lines follow the active axis."
     status: implemented
-    sources: ["uat: v1.17 L5", "code: src/components/case-detail/VisusCrtChart.tsx:76-82,247-256"]
+    sources: ["uat: v1.17 L5", "code: src/components/case-detail/VisusCrtChart.tsx:76-82,247-256", "Z0 round 1 Z0-R1-F5 — regression test, NF 2026-12-10"]
     evidence:
       - "src/components/case-detail/VisusCrtChart.tsx:76-82 (useRelativeAxis = hasReference), 87-117 (xForDate resolves relMonths vs dateMs for markers/highlight), 247-256 (relMonths XAxis with label t('relativeMonthsAxisLabel'))"
       - "src/i18n/translations.ts:1219 (relativeMonthsAxisLabel 'Monate seit Erstvisite')"
@@ -573,6 +581,9 @@ requirements:
         name: "keys the X axis on relMonths (numeric) when the overlay is ON"
       - file: tests/CaseDetailRound5.test.tsx
         name: "L5: IVI markers + highlight use relMonths values when the overlay is ON"
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R1-F5 IOD mit Kohorten-Referenz zeigt ganze Monate auf der x-Achse"
     browser:
       route: "/case/pat-uka-003"
       steps:
@@ -1123,3 +1134,75 @@ requirements:
         - "Open the case; read the small grey line directly under the \"Visusverlauf und Netzhautdicke (CRT)\" title."
       expect: "A line reading 'Best corrected visual acuity' (no German mapping exists in CLINICAL_TERMS_DE, so the English display is shown) followed by '(contact lens)'; the line is absent for a case whose visus observations carry no method."
     notes: "Added by the refute pass. 'Best corrected visual acuity' is not in CLINICAL_TERMS_DE (src/utils/clinicalTerms.ts), so the DE UI shows the English method text — a candidate i18n fix."
+
+  - id: UIR-CASE-058
+    title: "Z0-P15 — Vollständiger Titel ohne Kohortenvergleich"
+    statement: "Vollständiger Titel ohne Kohortenvergleich: the second chart is titled \"Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P15 (Vollständiger Titel der Abbildung „Veränderung zum Ausgangswert“)", "acceptance/Z0/Z0-P15.feature: Scenario Vollständiger Titel ohne Kohortenvergleich", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P15.spec.ts
+        name: "[Z0-P15] Vollständiger Titel ohne Kohortenvergleich"
+    browser:
+      route: "/case/<id>"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open the \"Einzelfallansicht\" of any case with at least \"2\" visus measurements"
+      expect: "Then the second chart is titled \"Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-CASE-059
+    title: "Z0-P15 — Vollständiger Titel mit Kohortenvergleich"
+    statement: "Vollständiger Titel mit Kohortenvergleich: the second chart is titled \"Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P15 (Vollständiger Titel der Abbildung „Veränderung zum Ausgangswert“)", "acceptance/Z0/Z0-P15.feature: Scenario Vollständiger Titel mit Kohortenvergleich", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P15.spec.ts
+        name: "[Z0-P15] Vollständiger Titel mit Kohortenvergleich"
+    browser:
+      route: "/case/<id>"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open the \"Einzelfallansicht\" of any case with at least \"2\" visus measurements"
+        - "When I click \"Kohorten vergleichen\" and tick \"Alle Patienten\""
+      expect: "Then the second chart is titled \"Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-CASE-060
+    title: "Z0-P15 — Englische Oberfläche"
+    statement: "Englische Oberfläche: the second chart is titled \"Change in visual acuity and CRT from baseline (first measurement of each)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P15 (Vollständiger Titel der Abbildung „Veränderung zum Ausgangswert“)", "acceptance/Z0/Z0-P15.feature: Scenario Englische Oberfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P15.spec.ts
+        name: "[Z0-P15] Englische Oberfläche"
+    browser:
+      route: "/case/<id>"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open the \"Einzelfallansicht\" of any case with at least \"2\" visus measurements"
+        - "Given the UI language is \"English\""
+      expect: "Then the second chart is titled \"Change in visual acuity and CRT from baseline (first measurement of each)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-CASE-061
+    title: "Z0-P15 — Legende und Achsenbeschriftung bleiben unverändert"
+    statement: "Legende und Achsenbeschriftung bleiben unverändert: legend entries and axis labels of the second chart are the same as before the change."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P15 (Vollständiger Titel der Abbildung „Veränderung zum Ausgangswert“)", "acceptance/Z0/Z0-P15.feature: Scenario Legende und Achsenbeschriftung bleiben unverändert", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P15.spec.ts
+        name: "[Z0-P15] Legende und Achsenbeschriftung bleiben unverändert"
+    visual: true
+    browser:
+      route: "/case/<id>"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open the \"Einzelfallansicht\" of any case with at least \"2\" visus measurements"
+        - "When I click \"Kohorten vergleichen\" and tick \"Alle Patienten\""
+      expect: "Then legend entries and axis labels of the second chart are the same as before the change"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."

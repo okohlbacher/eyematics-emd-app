@@ -916,3 +916,156 @@ requirements:
         - "Log in again as forscher1 in the same tab and open /cohort."
       expect: "After step 3 no checkbox is ticked, the age field is empty and \"Kohorte: N Fälle\" shows the unfiltered total; the filters from step 1 are not restored."
     notes: "Added by the refute pass: the behaviour was only mentioned in UIR-COH-014 notes but is a distinct, tested, user-observable rule. Also applies to the inactivity auto-logout (same performLogout path)."
+
+  - id: UIR-COH-044
+    title: "Z0-P01 — Untergrenze trägt keine Obergrenze ein"
+    statement: "Untergrenze trägt keine Obergrenze ein: the \"Alter\" field \"Max\" is empty; the \"Alter\" field \"Max\" does not contain \"120\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P01 (Altersfilter ohne automatisch eingetragene Obergrenze)", "acceptance/Z0/Z0-P01.feature: Scenario Untergrenze trägt keine Obergrenze ein", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P01.spec.ts
+        name: "[Z0-P01] Untergrenze trägt keine Obergrenze ein"
+    browser:
+      route: "/cohort"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Kohortenbildung\""
+        - "When I enter \"70\" in the \"Alter\" field \"Min\""
+      expect: "Then the \"Alter\" field \"Max\" is empty And the \"Alter\" field \"Max\" does not contain \"120\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-COH-045
+    title: "Z0-P01 — Nur Untergrenze filtert ab der Untergrenze"
+    statement: "Nur Untergrenze filtert ab der Untergrenze: every case in the result list has an age of at least \"70\"; no validation message is shown at the \"Alter\" field."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P01 (Altersfilter ohne automatisch eingetragene Obergrenze)", "acceptance/Z0/Z0-P01.feature: Scenario Nur Untergrenze filtert ab der Untergrenze", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P01.spec.ts
+        name: "[Z0-P01] Nur Untergrenze filtert ab der Untergrenze"
+    browser:
+      route: "/cohort"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Kohortenbildung\""
+        - "When I enter \"70\" in the \"Alter\" field \"Min\""
+        - "And I leave the \"Alter\" field \"Max\" empty"
+      expect: "Then every case in the result list has an age of at least \"70\" And no validation message is shown at the \"Alter\" field"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-COH-046
+    title: "Z0-P01 — Eigene Obergrenze ohne vorheriges Löschen eingeben"
+    statement: "Eigene Obergrenze ohne vorheriges Löschen eingeben: the \"Alter\" field \"Max\" contains \"85\"; every case in the result list has an age between \"70\" and \"85\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P01 (Altersfilter ohne automatisch eingetragene Obergrenze)", "acceptance/Z0/Z0-P01.feature: Scenario Eigene Obergrenze ohne vorheriges Löschen eingeben", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P01.spec.ts
+        name: "[Z0-P01] Eigene Obergrenze ohne vorheriges Löschen eingeben"
+    browser:
+      route: "/cohort"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Kohortenbildung\""
+        - "Given I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "When I type \"85\" into the \"Alter\" field \"Max\""
+      expect: "Then the \"Alter\" field \"Max\" contains \"85\" And every case in the result list has an age between \"70\" and \"85\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-COH-047
+    title: "Z0-P01 — Nur Obergrenze filtert bis zur Obergrenze"
+    statement: "Nur Obergrenze filtert bis zur Obergrenze: the \"Alter\" field \"Min\" is empty; every case in the result list has an age of at most \"60\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P01 (Altersfilter ohne automatisch eingetragene Obergrenze)", "acceptance/Z0/Z0-P01.feature: Scenario Nur Obergrenze filtert bis zur Obergrenze", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P01.spec.ts
+        name: "[Z0-P01] Nur Obergrenze filtert bis zur Obergrenze"
+    browser:
+      route: "/cohort"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Kohortenbildung\""
+        - "When I enter \"60\" in the \"Alter\" field \"Max\""
+      expect: "Then the \"Alter\" field \"Min\" is empty And every case in the result list has an age of at most \"60\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-COH-048
+    title: "Z0-P02 — Schaltfläche der gespeicherten Suchen erklärt sich selbst"
+    statement: "Schaltfläche der gespeicherten Suchen erklärt sich selbst: a tooltip reads \"Gespeicherte Kohorten anzeigen und laden\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P02 (Gespeicherte Kohorten erkennbar laden)", "acceptance/Z0/Z0-P02.feature: Scenario Schaltfläche der gespeicherten Suchen erklärt sich selbst", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P02.spec.ts
+        name: "[Z0-P02] Schaltfläche der gespeicherten Suchen erklärt sich selbst"
+    browser:
+      route: "/cohort"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists with the \"Alter\" filter \"Min\" \"70\""
+        - "And I open \"Kohortenbildung\""
+        - "When I hover over the button \"Gespeicherte Suchen\""
+      expect: "Then a tooltip reads \"Gespeicherte Kohorten anzeigen und laden\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-COH-049
+    title: "Z0-P02 — Lade-Schaltfläche nennt Aktion und Kohorte"
+    statement: "Lade-Schaltfläche nennt Aktion und Kohorte: the row \"Testkohorte\" has a button with the accessible name \"Kohorte „Testkohorte“ laden\"; hovering that button shows the tooltip \"Kohorte „Testkohorte“ laden\"; no button in the row \"Testkohorte\" is labelled only \"Ausführen\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P02 (Gespeicherte Kohorten erkennbar laden)", "acceptance/Z0/Z0-P02.feature: Scenario Lade-Schaltfläche nennt Aktion und Kohorte", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P02.spec.ts
+        name: "[Z0-P02] Lade-Schaltfläche nennt Aktion und Kohorte"
+    browser:
+      route: "/cohort"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists with the \"Alter\" filter \"Min\" \"70\""
+        - "And I open \"Kohortenbildung\""
+        - "When I open \"Gespeicherte Suchen\""
+      expect: "Then the row \"Testkohorte\" has a button with the accessible name \"Kohorte „Testkohorte“ laden\" And hovering that button shows the tooltip \"Kohorte „Testkohorte“ laden\" And no button in the row \"Testkohorte\" is labelled only \"Ausführen\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-COH-050
+    title: "Z0-P02 — Laden ersetzt die aktuellen Filter durch die gespeicherten"
+    statement: "Laden ersetzt die aktuellen Filter durch die gespeicherten: the \"Alter\" field \"Min\" contains \"70\"; the page shows the loaded cohort name \"Testkohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P02 (Gespeicherte Kohorten erkennbar laden)", "acceptance/Z0/Z0-P02.feature: Scenario Laden ersetzt die aktuellen Filter durch die gespeicherten", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P02.spec.ts
+        name: "[Z0-P02] Laden ersetzt die aktuellen Filter durch die gespeicherten"
+    browser:
+      route: "/cohort"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists with the \"Alter\" filter \"Min\" \"70\""
+        - "And I open \"Kohortenbildung\""
+        - "Given I have entered \"50\" in the \"Alter\" field \"Min\""
+        - "When I open \"Gespeicherte Suchen\""
+        - "And I load the cohort \"Testkohorte\""
+      expect: "Then the \"Alter\" field \"Min\" contains \"70\" And the page shows the loaded cohort name \"Testkohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-COH-051
+    title: "Z0-P02 — Englische Oberfläche"
+    statement: "Englische Oberfläche: a tooltip reads \"Show and load saved cohorts\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P02 (Gespeicherte Kohorten erkennbar laden)", "acceptance/Z0/Z0-P02.feature: Scenario Englische Oberfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P02.spec.ts
+        name: "[Z0-P02] Englische Oberfläche"
+    browser:
+      route: "/cohort"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists with the \"Alter\" filter \"Min\" \"70\""
+        - "And I open \"Kohortenbildung\""
+        - "Given the UI language is \"English\""
+        - "When I hover over the button \"Saved Searches\""
+      expect: "Then a tooltip reads \"Show and load saved cohorts\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."

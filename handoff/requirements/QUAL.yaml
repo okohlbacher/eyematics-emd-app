@@ -861,3 +861,243 @@ requirements:
         - "Expand \"Fallstatus & Prüfprotokoll\" and click \"Als geprüft markieren\"."
       expect: "The clicked row is highlighted blue; its icon changes from a grey circle to an amber clock after the flag and to a green check after marking as reviewed."
     notes: "Added by the refute pass: the row content and the icon vocabulary were covered by no other QUAL requirement. No unit test asserts the icons."
+
+  - id: UIR-QUAL-038
+    title: "Z0-P14 — Einzelfallansicht als deutliche Schaltfläche"
+    statement: "Einzelfallansicht als deutliche Schaltfläche: the case panel shows a button \"Vollständige Fallansicht\" in its header row next to the pseudonym; the button has the tooltip \"Einzelfallansicht mit Verläufen und Vergleich mit einer Kohorte öffnen\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P14 (Einzelfallansicht und Kohortenvergleich aus der Datenqualität auffindbar)", "acceptance/Z0/Z0-P14.feature: Scenario Einzelfallansicht als deutliche Schaltfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P14.spec.ts
+        name: "[Z0-P14] Einzelfallansicht als deutliche Schaltfläche"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "And I select the first case in the case list"
+      expect: "Then the case panel shows a button \"Vollständige Fallansicht\" in its header row next to the pseudonym And the button has the tooltip \"Einzelfallansicht mit Verläufen und Vergleich mit einer Kohorte öffnen\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-039
+    title: "Z0-P14 — Hinweis auf den Kohortenvergleich"
+    statement: "Hinweis auf den Kohortenvergleich: the case panel shows the text \"In der vollständigen Fallansicht können Sie diesen Fall mit einer Kohorte vergleichen.\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P14 (Einzelfallansicht und Kohortenvergleich aus der Datenqualität auffindbar)", "acceptance/Z0/Z0-P14.feature: Scenario Hinweis auf den Kohortenvergleich", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P14.spec.ts
+        name: "[Z0-P14] Hinweis auf den Kohortenvergleich"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "And I select the first case in the case list"
+      expect: "Then the case panel shows the text \"In der vollständigen Fallansicht können Sie diesen Fall mit einer Kohorte vergleichen.\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-040
+    title: "Z0-P14 — Einzelfallansicht öffnen"
+    statement: "Einzelfallansicht öffnen: the \"Einzelfallansicht\" of the selected case opens; it shows the selector \"Vergleichskohorte wählen\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P14 (Einzelfallansicht und Kohortenvergleich aus der Datenqualität auffindbar)", "acceptance/Z0/Z0-P14.feature: Scenario Einzelfallansicht öffnen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P14.spec.ts
+        name: "[Z0-P14] Einzelfallansicht öffnen"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "And I select the first case in the case list"
+        - "When I click \"Vollständige Fallansicht\""
+      expect: "Then the \"Einzelfallansicht\" of the selected case opens And it shows the selector \"Vergleichskohorte wählen\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-041
+    title: "Z0-P16 — Alle Filter in einem Filterbereich"
+    statement: "Alle Filter in einem Filterbereich: one region labelled \"Filterkriterien\" contains the controls \"Zeitraum\", \"Prüfstatus\", \"Therapiestatus\", \"CRT-Wert\" and the search field \"Pseudonym suchen...\"; no filter control of the case list is placed outside the region \"Filterkriterien\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P16 (Filter der Datenqualität an einer Stelle)", "acceptance/Z0/Z0-P16.feature: Scenario Alle Filter in einem Filterbereich", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P16.spec.ts
+        name: "[Z0-P16] Alle Filter in einem Filterbereich"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+      expect: "Then one region labelled \"Filterkriterien\" contains the controls \"Zeitraum\", \"Prüfstatus\", \"Therapiestatus\", \"CRT-Wert\" and the search field \"Pseudonym suchen...\" And no filter control of the case list is placed outside the region \"Filterkriterien\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-042
+    title: "Z0-P16 — Kohortenauswahl bleibt eine einzelne Schaltfläche"
+    statement: "Kohortenauswahl bleibt eine einzelne Schaltfläche: exactly \"1\" control labelled \"Kohorte\" is shown; it is placed directly next to the region \"Filterkriterien\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P16 (Filter der Datenqualität an einer Stelle)", "acceptance/Z0/Z0-P16.feature: Scenario Kohortenauswahl bleibt eine einzelne Schaltfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P16.spec.ts
+        name: "[Z0-P16] Kohortenauswahl bleibt eine einzelne Schaltfläche"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+      expect: "Then exactly \"1\" control labelled \"Kohorte\" is shown And it is placed directly next to the region \"Filterkriterien\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-043
+    title: "Z0-P16 — Filter wirken weiterhin"
+    statement: "Filter wirken weiterhin: every case in the case list carries the badge \"UB\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P16 (Filter der Datenqualität an einer Stelle)", "acceptance/Z0/Z0-P16.feature: Scenario Filter wirken weiterhin", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P16.spec.ts
+        name: "[Z0-P16] Filter wirken weiterhin"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "Given a saved cohort \"Testkohorte\" exists"
+        - "When I choose \"Testkohorte\" in \"Kohorte\""
+        - "And I choose \"Therapieunterbrecher\" in \"Therapiestatus\""
+      expect: "Then every case in the case list carries the badge \"UB\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-044
+    title: "Z0-P24 — Bestätigen erklärt Wirkung und Geltungsbereich"
+    statement: "Bestätigen erklärt Wirkung und Geltungsbereich: a tooltip contains \"Markiert diesen Messwert als geprüft und korrekt\"; the tooltip contains \"gilt nur für Ihr Benutzerkonto\"; the tooltip contains \"Die Daten im Quellsystem werden nicht verändert\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P24 (Erklärung von Bestätigen und Ausschließen in der Datenqualität)", "acceptance/Z0/Z0-P24.feature: Scenario Bestätigen erklärt Wirkung und Geltungsbereich", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P24.spec.ts
+        name: "[Z0-P24] Bestätigen erklärt Wirkung und Geltungsbereich"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "And I select the first case in the case list"
+        - "When I hover over the first button \"Bestätigen\""
+      expect: "Then a tooltip contains \"Markiert diesen Messwert als geprüft und korrekt\" And the tooltip contains \"gilt nur für Ihr Benutzerkonto\" And the tooltip contains \"Die Daten im Quellsystem werden nicht verändert\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-045
+    title: "Z0-P24 — Ausschließen erklärt Wirkung und Geltungsbereich"
+    statement: "Ausschließen erklärt Wirkung und Geltungsbereich: a tooltip contains \"Dieser Fall wird in Ihren Kohortenanalysen nicht mehr berücksichtigt\"; the tooltip contains \"gilt nur für Ihr Benutzerkonto\"; the tooltip contains \"rückgängig\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P24 (Erklärung von Bestätigen und Ausschließen in der Datenqualität)", "acceptance/Z0/Z0-P24.feature: Scenario Ausschließen erklärt Wirkung und Geltungsbereich", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P24.spec.ts
+        name: "[Z0-P24] Ausschließen erklärt Wirkung und Geltungsbereich"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "And I select the first case in the case list"
+        - "When I hover over the button \"Von Analysen ausschließen\""
+      expect: "Then a tooltip contains \"Dieser Fall wird in Ihren Kohortenanalysen nicht mehr berücksichtigt\" And the tooltip contains \"gilt nur für Ihr Benutzerkonto\" And the tooltip contains \"rückgängig\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-046
+    title: "Z0-P24 — Erklärung per Tastatur erreichbar"
+    statement: "Erklärung per Tastatur erreichbar: the same explanation is shown or announced as accessible description containing \"gilt nur für Ihr Benutzerkonto\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P24 (Erklärung von Bestätigen und Ausschließen in der Datenqualität)", "acceptance/Z0/Z0-P24.feature: Scenario Erklärung per Tastatur erreichbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P24.spec.ts
+        name: "[Z0-P24] Erklärung per Tastatur erreichbar"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "And I select the first case in the case list"
+        - "When I move the keyboard focus to the button \"Von Analysen ausschließen\""
+      expect: "Then the same explanation is shown or announced as accessible description containing \"gilt nur für Ihr Benutzerkonto\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-047
+    title: "Z0-P24 — Englische Oberfläche"
+    statement: "Englische Oberfläche: a tooltip contains \"applies to your user account only\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P24 (Erklärung von Bestätigen und Ausschließen in der Datenqualität)", "acceptance/Z0/Z0-P24.feature: Scenario Englische Oberfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P24.spec.ts
+        name: "[Z0-P24] Englische Oberfläche"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "And I select the first case in the case list"
+        - "Given the UI language is \"English\""
+        - "When I hover over the button \"Exclude from analyses\""
+      expect: "Then a tooltip contains \"applies to your user account only\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-048
+    title: "Z0-P25 — Therapiestatus-Kennzeichen nutzen eine eigene Farbfamilie"
+    statement: "Therapiestatus-Kennzeichen nutzen eine eigene Farbfamilie: the background colours of \"AB\" and \"UB\" differ from the colours used for \"auffällig\" and for \"Kritisch\"; \"AB\" and \"UB\" differ from each other."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P25 (Unterschiedliche Farben für Therapiestatus und auffällige/kritische Werte)", "acceptance/Z0/Z0-P25.feature: Scenario Therapiestatus-Kennzeichen nutzen eine eigene Farbfamilie", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P25.spec.ts
+        name: "[Z0-P25] Therapiestatus-Kennzeichen nutzen eine eigene Farbfamilie"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "Given the case list shows a case with the badge \"AB\" and a case with the badge \"UB\""
+      expect: "Then the background colours of \"AB\" and \"UB\" differ from the colours used for \"auffällig\" and for \"Kritisch\" And \"AB\" and \"UB\" differ from each other"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-049
+    title: "Z0-P25 — Kennzeichen sind auch ohne Farbe unterscheidbar"
+    statement: "Kennzeichen sind auch ohne Farbe unterscheidbar: the badge \"AB\" has the tooltip or accessible name \"Therapieabbrecher\"; the badge \"UB\" has the tooltip or accessible name \"Therapieunterbrecher\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P25 (Unterschiedliche Farben für Therapiestatus und auffällige/kritische Werte)", "acceptance/Z0/Z0-P25.feature: Scenario Kennzeichen sind auch ohne Farbe unterscheidbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P25.spec.ts
+        name: "[Z0-P25] Kennzeichen sind auch ohne Farbe unterscheidbar"
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+      expect: "Then the badge \"AB\" has the tooltip or accessible name \"Therapieabbrecher\" And the badge \"UB\" has the tooltip or accessible name \"Therapieunterbrecher\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-QUAL-050
+    title: "Z0-P25 — Kein Verwechseln neben Werten"
+    statement: "Kein Verwechseln neben Werten: the therapy status badge and the value status \"auffällig\" are clearly different colours in the case panel."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P25 (Unterschiedliche Farben für Therapiestatus und auffällige/kritische Werte)", "acceptance/Z0/Z0-P25.feature: Scenario Kein Verwechseln neben Werten", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P25.spec.ts
+        name: "[Z0-P25] Kein Verwechseln neben Werten"
+    visual: true
+    browser:
+      route: "/quality"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And I open \"Datenqualität\""
+        - "When I select a case with the badge \"UB\" that also has an anomalous value"
+      expect: "Then the therapy status badge and the value status \"auffällig\" are clearly different colours in the case panel"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."

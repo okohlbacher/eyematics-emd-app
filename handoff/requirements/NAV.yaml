@@ -301,3 +301,57 @@ requirements:
         - "Switch to dark mode and repeat step 2."
       expect: "Step 1: the field is visible on all four pages. Step 2: a scrollable suggestion list overlays the navigation; Enter opens the case view of the highlighted pseudonym and the field is empty afterwards. Step 3: the list shows 'Kein Fall gefunden'. Step 4: field and list are legible. The audit log shows case_search rows without the typed text."
     notes: "Added after Z0-P18 (9d98642). tests/acceptance/Z0/Z0-P18.spec.ts asserts the field on the four pages, opening a case with 8 characters and 'Kein Fall gefunden' for a restricted user; the audit row and keyboard handling are not asserted. Open for the acceptance round: whether the search term itself should be logged (auditApi forbids identifiers in filter); case-wise paged view out of scope (Q30 a). Browser check pending."
+
+  - id: UIR-NAV-016
+    title: "Z0-P18 — Fallsuche in der Navigation"
+    statement: "Fallsuche in der Navigation: each of the \"4\" pages shows the search field \"Fall öffnen (Pseudonym)\" in the navigation."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P18 (Einzelfallansicht von jeder Seite aus öffnen)", "acceptance/Z0/Z0-P18.feature: Scenario Fallsuche in der Navigation", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P18.spec.ts
+        name: "[Z0-P18] Fallsuche in der Navigation"
+    browser:
+      route: "/"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "When I open, one after another, \"Startseite\", \"Kohortenbildung\", \"Analyse\" and \"Datenqualität\""
+      expect: "Then each of the \"4\" pages shows the search field \"Fall öffnen (Pseudonym)\" in the navigation"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-NAV-017
+    title: "Z0-P18 — Fall über die Navigation öffnen"
+    statement: "Fall über die Navigation öffnen: the \"Einzelfallansicht\" of that case opens."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P18 (Einzelfallansicht von jeder Seite aus öffnen)", "acceptance/Z0/Z0-P18.feature: Scenario Fall über die Navigation öffnen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P18.spec.ts
+        name: "[Z0-P18] Fall über die Navigation öffnen"
+    browser:
+      route: "/"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "Given I am on \"Analyse\""
+        - "When I type the first \"8\" characters of an existing pseudonym into \"Fall öffnen (Pseudonym)\""
+        - "And I choose that pseudonym from the suggestions"
+      expect: "Then the \"Einzelfallansicht\" of that case opens"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-NAV-018
+    title: "Z0-P18 — Nur berechtigte Fälle werden vorgeschlagen"
+    statement: "Nur berechtigte Fälle werden vorgeschlagen: the suggestion list shows \"Kein Fall gefunden\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P18 (Einzelfallansicht von jeder Seite aus öffnen)", "acceptance/Z0/Z0-P18.feature: Scenario Nur berechtigte Fälle werden vorgeschlagen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P18.spec.ts
+        name: "[Z0-P18] Nur berechtigte Fälle werden vorgeschlagen"
+    browser:
+      route: "/"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "Given I am logged in as a user restricted to \"1\" site"
+        - "When I type the first \"8\" characters of a pseudonym of another site into \"Fall öffnen (Pseudonym)\""
+      expect: "Then the suggestion list shows \"Kein Fall gefunden\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."

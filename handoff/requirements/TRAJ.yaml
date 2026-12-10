@@ -375,7 +375,7 @@ requirements:
     title: "Empty states for no cohort, no visus data and no CRT data"
     statement: "The Verläufe tab shows empty states for no cohort (with a link to /cohort), no visus data and no CRT data."
     status: implemented
-    sources: ["code: src/components/outcomes/OutcomesView.tsx:138-140,196-199,216-219", "code: src/components/outcomes/VisusMetricContainer.tsx:67-75", "code: src/components/outcomes/OutcomesEmptyState.tsx:19-62"]
+    sources: ["code: src/components/outcomes/OutcomesView.tsx:138-140,196-199,216-219", "code: src/components/outcomes/VisusMetricContainer.tsx:67-75", "code: src/components/outcomes/OutcomesEmptyState.tsx:19-62", "Z0 round 1 Z0-R1-F7 — regression test, NF 2026-12-10"]
     evidence:
       - "src/components/outcomes/OutcomesView.tsx:138-140 — no cohort / 0 cases → variant no-cohort; 197-199 no aggregate → no-cohort; 216-219 no crtAggregate → no-crt"
       - "src/components/outcomes/VisusMetricContainer.tsx:67-75 — 0 OD and 0 OS measurements → no-visus"
@@ -392,6 +392,9 @@ requirements:
         name: "5. renders no-cohort empty state when ?filter= is invalid JSON"
       - file: tests/outcomesEmptyState.test.tsx
         name: "still renders an action link for the no-cohort variant (regression guard)"
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R1-F7 Leerzustand der Verläufe ist im Theme Dunkel lesbar"
     browser:
       route: "/analysis?tab=trajectories&cohort=does-not-exist"
       steps:
@@ -941,7 +944,7 @@ requirements:
     title: "Dark mode uses light axis/legend text; the median keeps one colour across panels"
     statement: "The trajectory panels use light axis, grid and legend text in dark mode, and the cohort median has the same colour in the OD, OS and OD+OS panels, clearly visible on the dark card (amended per Z0 round 1 Z0-R1-F8, team decision NF 2026-12-08: Z0-P23 'the same quantity uses the same colour' supersedes the earlier per-eye dark median colours)."
     status: implemented
-    sources: ["code: src/components/outcomes/OutcomesPanel.tsx:100-129", "code: src/components/outcomes/palette.ts:46-60", "acceptance: acceptance/Z0/Z0-P23.feature (Einheitliches Erscheinungsbild der Diagramme, amended 2026-12-08)"]
+    sources: ["code: src/components/outcomes/OutcomesPanel.tsx:100-129", "code: src/components/outcomes/palette.ts:46-60", "acceptance: acceptance/Z0/Z0-P23.feature (Einheitliches Erscheinungsbild der Diagramme, amended 2026-12-08)", "Z0 round 1 Z0-R1-F8 — regression test, NF 2026-12-10"]
     evidence:
       - "src/components/outcomes/OutcomesPanel.tsx:100-101 — useThemeSafe → isDark; 118-129 grid #374151, tick #9ca3af, axisLabel/legend #d1d5db in dark; eyeColors = DARK_EYE_COLORS; 336-359 colours applied to layout font/axes/legend"
       - "src/components/outcomes/palette.ts:54-58 — DARK_EYE_COLORS OD #93c5fd blue-300, OS #fca5a5, OD+OS #c4b5fd"
@@ -951,6 +954,9 @@ requirements:
         name: "DARK_EYE_COLORS["
       - file: tests/rechartsDarkTheme.test.tsx
         name: "returns distinct dark vs light tokens"
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R1-F8 Median hat in OD, OS und OD+OS dieselbe Farbe und ist im Theme Dunkel sichtbar"
     browser:
       route: "/analysis?tab=trajectories"
       steps:
@@ -963,7 +969,7 @@ requirements:
     title: "Header names the active cohort with patient and case count"
     statement: "The Verläufe heading names the active cohort with the same text as the analysis header after 'Aktive Kohorte: ' — the saved cohort's name, 'Gefilterte Kohorte · <filter summary>' for an unsaved filtered cohort, or 'Alle Patienten' without a cohort; there is no 'Outcomes' prefix — and the subtitle '<p> Patient:innen · <c> Fälle' (amended per Z0 C4/C5 a after Z0-P04 and Z0-P17, and per Z0 Q27/Q43/Q47 a; the shared analysis header above both tabs names the active cohort, UIR-AGG-004)."
     status: implemented
-    sources: ["code: src/components/outcomes/OutcomesView.tsx:283-299"]
+    sources: ["code: src/components/outcomes/OutcomesView.tsx:283-299", "Z0 round 1 Z0-R1-F9 — regression test, NF 2026-12-10"]
     evidence:
       - "src/components/outcomes/OutcomesView.tsx:289-291 — h2 `${outcomesTitle}: ${cohort.name}` when the cohort has a name, else outcomesTitle"
       - "src/components/outcomes/OutcomesView.tsx:292-304 — subtitle outcomesSubtitleCounts with {patients} = distinctPatientCount(cohort.cases), {cases} = cohort.cases.length (cross mode replaces it, see UIR-TRAJ-033)"
@@ -973,6 +979,9 @@ requirements:
         name: "1. renders outcomesTitle heading when cohort resolves via fallback (activeCases)"
       - file: tests/OutcomesPage.test.tsx
         name: "4. parses ?filter= valid JSON and renders outcomesTitle"
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R1-F9 Überschrift der Verläufe mit dem Kohortennamen ist im Theme Dunkel lesbar"
     browser:
       route: "/analysis?tab=trajectories"
       steps:
@@ -1044,3 +1053,1040 @@ requirements:
         - "Hover a median point in Verläufe, a point of 'Alter vs. Visus' on Aggregiert and a visus point in a case view (also with \"Alle Patienten\" ticked in \"Kohorten vergleichen\"); repeat in English."
       expect: "Step 1: x ticks whole numbers, y ticks round steps with at most 2 decimals. Step 2: no curve, point or band outside the plot area. Step 3: German shows decimal commas (e.g. '0,5'), English decimal points ('0.5'), no thousands separators."
     notes: "Added after the Z0-P23 follow-up (dae3de0). The container e2e spec tests/acceptance/Z0/Z0-P23.spec.ts covers the three added scenarios (curves-in-plot-area is @visual with a DOM proxy). Unchanged per Q42: 'Visus Ø'/'CRT Ø' and the Aggregiert median line label (outside chart tooltips/ticks). UIR-AGG-013 and UIR-CASE-042 expects amended to the decimal comma. Browser check pending (release pre-check)."
+
+  - id: UIR-TRAJ-046
+    title: "Z0-P03 — Veränderungsdarstellung CRT nennt Größe, Bezug und Einheit"
+    statement: "Veränderungsdarstellung CRT nennt Größe, Bezug und Einheit: the y-axis title reads \"CRT-Veränderung zum Ausgangswert (µm)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P03 (Selbsterklärende Y-Achse der Verläufe)", "acceptance/Z0/Z0-P03.feature: Scenario Veränderungsdarstellung CRT nennt Größe, Bezug und Einheit", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P03.spec.ts
+        name: "[Z0-P03] Veränderungsdarstellung CRT nennt Größe, Bezug und Einheit"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "Given the y-axis shows the change from baseline in µm"
+      expect: "Then the y-axis title reads \"CRT-Veränderung zum Ausgangswert (µm)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-047
+    title: "Z0-P03 — Prozentuale Veränderung CRT"
+    statement: "Prozentuale Veränderung CRT: the y-axis title reads \"CRT-Veränderung zum Ausgangswert (%)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P03 (Selbsterklärende Y-Achse der Verläufe)", "acceptance/Z0/Z0-P03.feature: Scenario Prozentuale Veränderung CRT", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P03.spec.ts
+        name: "[Z0-P03] Prozentuale Veränderung CRT"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "When I set the y-axis to the percentage change in \"Diagramm-Anzeige\""
+      expect: "Then the y-axis title reads \"CRT-Veränderung zum Ausgangswert (%)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-048
+    title: "Z0-P03 — Absolutwerte CRT"
+    statement: "Absolutwerte CRT: the y-axis title reads \"Netzhautdicke (µm)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P03 (Selbsterklärende Y-Achse der Verläufe)", "acceptance/Z0/Z0-P03.feature: Scenario Absolutwerte CRT", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P03.spec.ts
+        name: "[Z0-P03] Absolutwerte CRT"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "When I set the y-axis to absolute values in \"Diagramm-Anzeige\""
+      expect: "Then the y-axis title reads \"Netzhautdicke (µm)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-049
+    title: "Z0-P03 — Veränderungsdarstellung Visus"
+    statement: "Veränderungsdarstellung Visus: the y-axis title reads \"Visus-Veränderung zum Ausgangswert (logMAR)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P03 (Selbsterklärende Y-Achse der Verläufe)", "acceptance/Z0/Z0-P03.feature: Scenario Veränderungsdarstellung Visus", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P03.spec.ts
+        name: "[Z0-P03] Veränderungsdarstellung Visus"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "When I open the metric tab \"Visus\""
+      expect: "Then the y-axis title reads \"Visus-Veränderung zum Ausgangswert (logMAR)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-050
+    title: "Z0-P03 — Erklärung per Mouseover an der Y-Achse"
+    statement: "Erklärung per Mouseover an der Y-Achse: a tooltip contains \"Ausgangswert\"; the tooltip contains \"erste Messung\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P03 (Selbsterklärende Y-Achse der Verläufe)", "acceptance/Z0/Z0-P03.feature: Scenario Erklärung per Mouseover an der Y-Achse", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P03.spec.ts
+        name: "[Z0-P03] Erklärung per Mouseover an der Y-Achse"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "When I hover over the info icon next to the y-axis title"
+      expect: "Then a tooltip contains \"Ausgangswert\" And the tooltip contains \"erste Messung\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-051
+    title: "Z0-P03 — Englische Oberfläche"
+    statement: "Englische Oberfläche: the y-axis title reads \"CRT change from baseline (µm)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P03 (Selbsterklärende Y-Achse der Verläufe)", "acceptance/Z0/Z0-P03.feature: Scenario Englische Oberfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P03.spec.ts
+        name: "[Z0-P03] Englische Oberfläche"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "Given the UI language is \"English\""
+      expect: "Then the y-axis title reads \"CRT change from baseline (µm)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-052
+    title: "Z0-P03 — Infosymbol verdeckt den Y-Achsentitel nicht"
+    statement: "Infosymbol verdeckt den Y-Achsentitel nicht: in every chart card the info icon \"Erläuterung der Y-Achse\" stays at the upper end of the y-axis; the info icon \"Erläuterung der Y-Achse\" overlaps neither the y-axis title, nor the y-axis tick labels, nor the plot area; the y-axis title, e.g. \"Visus-Veränderung zum Ausgangswert (logMAR)\", is drawn in full inside its chart card, including the closing \")\"; the same holds with the UI language \"English\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P03 (Selbsterklärende Y-Achse der Verläufe)", "acceptance/Z0/Z0-P03.feature: Scenario Infosymbol verdeckt den Y-Achsentitel nicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P03.spec.ts
+        name: "[Z0-P03] Infosymbol verdeckt den Y-Achsentitel nicht"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "When I open each metric tab \"Visus\" and \"CRT\" with each y-axis setting \"Absolut\", \"Δ\" and \"Δ %\" in \"Diagramm-Anzeige\""
+      expect: "Then in every chart card the info icon \"Erläuterung der Y-Achse\" stays at the upper end of the y-axis And the info icon \"Erläuterung der Y-Achse\" overlaps neither the y-axis title, nor the y-axis tick labels, nor the plot area And the y-axis title, e.g. \"Visus-Veränderung zum Ausgangswert (logMAR)\", is drawn in full inside its chart card, including the closing \")\" And the same holds with the UI language \"English\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-053
+    title: "Z0-P04 — Gefilterte, nicht gespeicherte Kohorte erscheint in Verläufe"
+    statement: "Gefilterte, nicht gespeicherte Kohorte erscheint in Verläufe: the \"Verläufe\" heading names the same cohort as the \"Kohortenanalyse\" header; the \"Verläufe\" view shows the same number of cases as \"Fälle in der aktuellen Kohorte\"; the text \"Keine Patient:innen in dieser Kohorte\" is not shown."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P04 (Ausgewählte Kohorte wird in den Verläufen dargestellt)", "acceptance/Z0/Z0-P04.feature: Scenario Gefilterte, nicht gespeicherte Kohorte erscheint in Verläufe", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P04.spec.ts
+        name: "[Z0-P04] Gefilterte, nicht gespeicherte Kohorte erscheint in Verläufe"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "Given in \"Kohortenbildung\" I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "And I have opened the cohort analysis for this filter"
+        - "And the \"Kohortenanalyse\" header shows the cohort name \"Gefilterte Kohorte\" with a case count"
+        - "When I open the tab \"Verläufe\""
+      expect: "Then the \"Verläufe\" heading names the same cohort as the \"Kohortenanalyse\" header And the \"Verläufe\" view shows the same number of cases as \"Fälle in der aktuellen Kohorte\" And the text \"Keine Patient:innen in dieser Kohorte\" is not shown"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-054
+    title: "Z0-P04 — Gespeicherte Kohorte erscheint in Verläufe"
+    statement: "Gespeicherte Kohorte erscheint in Verläufe: the \"Verläufe\" heading contains \"Testkohorte\"; the \"Verläufe\" view shows the same number of cases as \"Fälle in der aktuellen Kohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P04 (Ausgewählte Kohorte wird in den Verläufen dargestellt)", "acceptance/Z0/Z0-P04.feature: Scenario Gespeicherte Kohorte erscheint in Verläufe", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P04.spec.ts
+        name: "[Z0-P04] Gespeicherte Kohorte erscheint in Verläufe"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "Given a saved cohort \"Testkohorte\" exists"
+        - "When I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+      expect: "Then the \"Verläufe\" heading contains \"Testkohorte\" And the \"Verläufe\" view shows the same number of cases as \"Fälle in der aktuellen Kohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-055
+    title: "Z0-P04 — Kohorte bleibt beim Wechsel zwischen Aggregiert und Verläufe erhalten"
+    statement: "Kohorte bleibt beim Wechsel zwischen Aggregiert und Verläufe erhalten: the \"Kohortenanalyse\" header still shows \"Gefilterte Kohorte\"; the \"Verläufe\" view shows the same number of cases as \"Fälle in der aktuellen Kohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P04 (Ausgewählte Kohorte wird in den Verläufen dargestellt)", "acceptance/Z0/Z0-P04.feature: Scenario Kohorte bleibt beim Wechsel zwischen Aggregiert und Verläufe erhalten", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P04.spec.ts
+        name: "[Z0-P04] Kohorte bleibt beim Wechsel zwischen Aggregiert und Verläufe erhalten"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "Given in \"Kohortenbildung\" I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "And I have opened the cohort analysis for this filter"
+        - "When I open the tab \"Verläufe\""
+        - "And I open the tab \"Aggregiert\""
+        - "And I open the tab \"Verläufe\""
+      expect: "Then the \"Kohortenanalyse\" header still shows \"Gefilterte Kohorte\" And the \"Verläufe\" view shows the same number of cases as \"Fälle in der aktuellen Kohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-056
+    title: "Z0-P04 — Verläufe-Überschrift nennt die aktive Kohorte wie der Kopf"
+    statement: "Verläufe-Überschrift nennt die aktive Kohorte wie der Kopf: the \"Verläufe\" heading reads \"Testkohorte\", the same text as after \"Aktive Kohorte: \" in the \"Kohortenanalyse\" header; the \"Verläufe\" heading does not contain \"Outcomes\"; the texts \"Gespeicherte Kohorte\" and \"Ad-hoc-Filter\" are not shown; with the UI language \"English\" the \"Verläufe\" heading reads \"Testkohorte\" and does not contain \"Outcomes\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P04 (Ausgewählte Kohorte wird in den Verläufen dargestellt)", "acceptance/Z0/Z0-P04.feature: Scenario Verläufe-Überschrift nennt die aktive Kohorte wie der Kopf", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P04.spec.ts
+        name: "[Z0-P04] Verläufe-Überschrift nennt die aktive Kohorte wie der Kopf"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "Given a saved cohort \"Testkohorte\" exists"
+        - "When I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+      expect: "Then the \"Verläufe\" heading reads \"Testkohorte\", the same text as after \"Aktive Kohorte: \" in the \"Kohortenanalyse\" header And the \"Verläufe\" heading does not contain \"Outcomes\" And the texts \"Gespeicherte Kohorte\" and \"Ad-hoc-Filter\" are not shown And with the UI language \"English\" the \"Verläufe\" heading reads \"Testkohorte\" and does not contain \"Outcomes\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-057
+    title: "Z0-P04 — Verläufe-Überschrift einer gefilterten Kohorte und ohne Kohorte"
+    statement: "Verläufe-Überschrift einer gefilterten Kohorte und ohne Kohorte: the \"Verläufe\" heading starts with \"Gefilterte Kohorte\", the same text as after \"Aktive Kohorte: \" in the \"Kohortenanalyse\" header; When I open \"Analyse\" from the navigation without choosing a cohort; I open the tab \"Verläufe\"; the \"Verläufe\" heading reads \"Alle Patienten\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P04 (Ausgewählte Kohorte wird in den Verläufen dargestellt)", "acceptance/Z0/Z0-P04.feature: Scenario Verläufe-Überschrift einer gefilterten Kohorte und ohne Kohorte", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P04.spec.ts
+        name: "[Z0-P04] Verläufe-Überschrift einer gefilterten Kohorte und ohne Kohorte"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "Given in \"Kohortenbildung\" I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "And I have opened the cohort analysis for this filter"
+        - "When I open the tab \"Verläufe\""
+      expect: "Then the \"Verläufe\" heading starts with \"Gefilterte Kohorte\", the same text as after \"Aktive Kohorte: \" in the \"Kohortenanalyse\" header When I open \"Analyse\" from the navigation without choosing a cohort And I open the tab \"Verläufe\" Then the \"Verläufe\" heading reads \"Alle Patienten\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-058
+    title: "Z0-P04 — Unverändert geladene gespeicherte Kohorte behält ihren Namen"
+    statement: "Unverändert geladene gespeicherte Kohorte behält ihren Namen: the \"Kohortenanalyse\" header reads \"Aktive Kohorte: Testkohorte\"; after opening the tab \"Verläufe\" the \"Verläufe\" heading reads \"Testkohorte\"; When in \"Kohortenbildung\" I load \"Testkohorte\", change one of its filters and click \"Kohorte analysieren\"; the \"Kohortenanalyse\" header starts with \"Aktive Kohorte: Gefilterte Kohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P04 (Ausgewählte Kohorte wird in den Verläufen dargestellt)", "acceptance/Z0/Z0-P04.feature: Scenario Unverändert geladene gespeicherte Kohorte behält ihren Namen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P04.spec.ts
+        name: "[Z0-P04] Unverändert geladene gespeicherte Kohorte behält ihren Namen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "Given a saved cohort \"Testkohorte\" exists"
+        - "And in \"Kohortenbildung\" I have loaded \"Testkohorte\" without changing its filters"
+        - "When I click \"Kohorte analysieren\""
+      expect: "Then the \"Kohortenanalyse\" header reads \"Aktive Kohorte: Testkohorte\" And after opening the tab \"Verläufe\" the \"Verläufe\" heading reads \"Testkohorte\" When in \"Kohortenbildung\" I load \"Testkohorte\", change one of its filters and click \"Kohorte analysieren\" Then the \"Kohortenanalyse\" header starts with \"Aktive Kohorte: Gefilterte Kohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-059
+    title: "Z0-P05 — Grundgesamtheit ist ohne eigene Kohortenbildung wählbar"
+    statement: "Grundgesamtheit ist ohne eigene Kohortenbildung wählbar: the drawer \"Kohorten vergleichen\" lists \"Alle Patienten\" as its first comparison option; the option \"Alle Patienten\" shows the number of patients of all accessible cases."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P05 (Grundgesamtheit als Standard im Kohortenvergleich der Verläufe)", "acceptance/Z0/Z0-P05.feature: Scenario Grundgesamtheit ist ohne eigene Kohortenbildung wählbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P05.spec.ts
+        name: "[Z0-P05] Grundgesamtheit ist ohne eigene Kohortenbildung wählbar"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "When I click \"Kohorten vergleichen\""
+      expect: "Then the drawer \"Kohorten vergleichen\" lists \"Alle Patienten\" as its first comparison option And the option \"Alle Patienten\" shows the number of patients of all accessible cases"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-060
+    title: "Z0-P05 — Grundgesamtheit ist beim ersten Öffnen vorausgewählt"
+    statement: "Grundgesamtheit ist beim ersten Öffnen vorausgewählt: the option \"Alle Patienten\" is selected; the view shows \"2 Kohorten verglichen\"; the legend contains \"Testkohorte\" and \"Alle Patienten\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P05 (Grundgesamtheit als Standard im Kohortenvergleich der Verläufe)", "acceptance/Z0/Z0-P05.feature: Scenario Grundgesamtheit ist beim ersten Öffnen vorausgewählt", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P05.spec.ts
+        name: "[Z0-P05] Grundgesamtheit ist beim ersten Öffnen vorausgewählt"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "When I click \"Kohorten vergleichen\""
+      expect: "Then the option \"Alle Patienten\" is selected And the view shows \"2 Kohorten verglichen\" And the legend contains \"Testkohorte\" and \"Alle Patienten\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-061
+    title: "Z0-P05 — Grundgesamtheit lässt sich wieder abwählen"
+    statement: "Grundgesamtheit lässt sich wieder abwählen: the option \"Alle Patienten\" is not selected; the text \"2 Kohorten verglichen\" is not shown."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P05 (Grundgesamtheit als Standard im Kohortenvergleich der Verläufe)", "acceptance/Z0/Z0-P05.feature: Scenario Grundgesamtheit lässt sich wieder abwählen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P05.spec.ts
+        name: "[Z0-P05] Grundgesamtheit lässt sich wieder abwählen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "Given I have opened \"Kohorten vergleichen\""
+        - "When I deselect \"Alle Patienten\""
+      expect: "Then the option \"Alle Patienten\" is not selected And the text \"2 Kohorten verglichen\" is not shown"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-062
+    title: "Z0-P05 — Gleiche Bezeichnung wie in der Einzelfallansicht"
+    statement: "Gleiche Bezeichnung wie in der Einzelfallansicht: the drawer lists \"All patients\" as its first comparison option."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P05 (Grundgesamtheit als Standard im Kohortenvergleich der Verläufe)", "acceptance/Z0/Z0-P05.feature: Scenario Gleiche Bezeichnung wie in der Einzelfallansicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P05.spec.ts
+        name: "[Z0-P05] Gleiche Bezeichnung wie in der Einzelfallansicht"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "Given the UI language is \"English\""
+        - "When I click \"Compare cohorts\""
+      expect: "Then the drawer lists \"All patients\" as its first comparison option"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-063
+    title: "Z0-P06 — Einstellungen überstehen den Wechsel zur Kohortenbildung"
+    statement: "Einstellungen überstehen den Wechsel zur Kohortenbildung: \"Diagramm-Anzeige\" shows the x-axis \"Anzahl Behandlungen\" selected; \"Streuband (IQR)\" is unticked."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P06 (Diagramm-Einstellungen der Verläufe bleiben in der Sitzung erhalten)", "acceptance/Z0/Z0-P06.feature: Scenario Einstellungen überstehen den Wechsel zur Kohortenbildung", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P06.spec.ts
+        name: "[Z0-P06] Einstellungen überstehen den Wechsel zur Kohortenbildung"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And in \"Diagramm-Anzeige\" I set the x-axis to \"Anzahl Behandlungen\""
+        - "And in \"Diagramm-Anzeige\" I untick \"Streuband (IQR)\""
+        - "When I open \"Kohortenbildung\""
+        - "And I return to the tab \"Verläufe\" of the cohort analysis for \"Testkohorte\""
+      expect: "Then \"Diagramm-Anzeige\" shows the x-axis \"Anzahl Behandlungen\" selected And \"Streuband (IQR)\" is unticked"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-064
+    title: "Z0-P06 — Einstellungen gelten auch für eine neu gewählte Kohorte"
+    statement: "Einstellungen gelten auch für eine neu gewählte Kohorte: \"Diagramm-Anzeige\" shows the x-axis \"Anzahl Behandlungen\" selected; \"Streuband (IQR)\" is unticked."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P06 (Diagramm-Einstellungen der Verläufe bleiben in der Sitzung erhalten)", "acceptance/Z0/Z0-P06.feature: Scenario Einstellungen gelten auch für eine neu gewählte Kohorte", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P06.spec.ts
+        name: "[Z0-P06] Einstellungen gelten auch für eine neu gewählte Kohorte"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And in \"Diagramm-Anzeige\" I set the x-axis to \"Anzahl Behandlungen\""
+        - "And in \"Diagramm-Anzeige\" I untick \"Streuband (IQR)\""
+        - "When I open \"Kohortenbildung\""
+        - "And I open the cohort analysis for \"Vergleichskohorte\""
+        - "And I open the tab \"Verläufe\""
+      expect: "Then \"Diagramm-Anzeige\" shows the x-axis \"Anzahl Behandlungen\" selected And \"Streuband (IQR)\" is unticked"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-065
+    title: "Z0-P06 — Einstellungen überstehen den Wechsel zum Tab Aggregiert"
+    statement: "Einstellungen überstehen den Wechsel zum Tab Aggregiert: \"Diagramm-Anzeige\" shows the x-axis \"Anzahl Behandlungen\" selected; \"Streuband (IQR)\" is unticked."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P06 (Diagramm-Einstellungen der Verläufe bleiben in der Sitzung erhalten)", "acceptance/Z0/Z0-P06.feature: Scenario Einstellungen überstehen den Wechsel zum Tab Aggregiert", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P06.spec.ts
+        name: "[Z0-P06] Einstellungen überstehen den Wechsel zum Tab Aggregiert"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And in \"Diagramm-Anzeige\" I set the x-axis to \"Anzahl Behandlungen\""
+        - "And in \"Diagramm-Anzeige\" I untick \"Streuband (IQR)\""
+        - "When I open the tab \"Aggregiert\""
+        - "And I open the tab \"Verläufe\""
+      expect: "Then \"Diagramm-Anzeige\" shows the x-axis \"Anzahl Behandlungen\" selected And \"Streuband (IQR)\" is unticked"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-066
+    title: "Z0-P07 — Streuband im Vergleich ausblenden"
+    statement: "Streuband im Vergleich ausblenden: each chart panel shows \"0\" IQR bands."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P07 (Streuband-Schalter wirkt auch im Kohortenvergleich)", "acceptance/Z0/Z0-P07.feature: Scenario Streuband im Vergleich ausblenden", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P07.spec.ts
+        name: "[Z0-P07] Streuband im Vergleich ausblenden"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the metric tab \"CRT\""
+        - "Given \"Streuband (IQR)\" is ticked"
+        - "When I untick \"Streuband (IQR)\" in \"Diagramm-Anzeige\""
+      expect: "Then each chart panel shows \"0\" IQR bands"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-067
+    title: "Z0-P07 — Streuband im Vergleich einblenden"
+    statement: "Streuband im Vergleich einblenden: each chart panel shows \"2\" IQR bands, one per cohort; each band has the legend colour of its cohort \"Testkohorte\" or \"Vergleichskohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P07 (Streuband-Schalter wirkt auch im Kohortenvergleich)", "acceptance/Z0/Z0-P07.feature: Scenario Streuband im Vergleich einblenden", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P07.spec.ts
+        name: "[Z0-P07] Streuband im Vergleich einblenden"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the metric tab \"CRT\""
+        - "Given \"Streuband (IQR)\" is unticked"
+        - "When I tick \"Streuband (IQR)\" in \"Diagramm-Anzeige\""
+      expect: "Then each chart panel shows \"2\" IQR bands, one per cohort And each band has the legend colour of its cohort \"Testkohorte\" or \"Vergleichskohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-068
+    title: "Z0-P07 — Einzelne Kohorte unverändert"
+    statement: "Einzelne Kohorte unverändert: each chart panel shows \"0\" IQR bands; after ticking \"Streuband (IQR)\" each chart panel shows \"1\" IQR band."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P07 (Streuband-Schalter wirkt auch im Kohortenvergleich)", "acceptance/Z0/Z0-P07.feature: Scenario Einzelne Kohorte unverändert", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P07.spec.ts
+        name: "[Z0-P07] Einzelne Kohorte unverändert"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the metric tab \"CRT\""
+        - "Given I click \"Einzelne Kohorte anzeigen\""
+        - "When I untick \"Streuband (IQR)\" in \"Diagramm-Anzeige\""
+      expect: "Then each chart panel shows \"0\" IQR bands And after ticking \"Streuband (IQR)\" each chart panel shows \"1\" IQR band"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-069
+    title: "Z0-P08 — Kopfzeile des Mouseovers nennt Achse und x-Wert"
+    statement: "Kopfzeile des Mouseovers nennt Achse und x-Wert: the tooltip heading reads \"Anzahl Behandlungen: 5\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P08 (Mouseover der Verläufe wie in der Einzelfallansicht)", "acceptance/Z0/Z0-P08.feature: Scenario Kopfzeile des Mouseovers nennt Achse und x-Wert", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P08.spec.ts
+        name: "[Z0-P08] Kopfzeile des Mouseovers nennt Achse und x-Wert"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the metric tab \"CRT\""
+        - "And in \"Diagramm-Anzeige\" I set the x-axis to \"Anzahl Behandlungen\""
+        - "When I hover over the median point at x = 5 of \"Testkohorte\""
+      expect: "Then the tooltip heading reads \"Anzahl Behandlungen: 5\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-070
+    title: "Z0-P08 — Zeilen des Mouseovers sind beschriftet und der Kohorte zugeordnet"
+    statement: "Zeilen des Mouseovers sind beschriftet und der Kohorte zugeordnet: the tooltip has a row starting with \"Testkohorte · Median\"; that row shows a value with the unit \"µm\"; the row \"Testkohorte · Median\" has the legend colour of \"Testkohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P08 (Mouseover der Verläufe wie in der Einzelfallansicht)", "acceptance/Z0/Z0-P08.feature: Scenario Zeilen des Mouseovers sind beschriftet und der Kohorte zugeordnet", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P08.spec.ts
+        name: "[Z0-P08] Zeilen des Mouseovers sind beschriftet und der Kohorte zugeordnet"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the metric tab \"CRT\""
+        - "And in \"Diagramm-Anzeige\" I set the x-axis to \"Anzahl Behandlungen\""
+        - "When I hover over the median point at x = 5 of \"Testkohorte\""
+      expect: "Then the tooltip has a row starting with \"Testkohorte · Median\" And that row shows a value with the unit \"µm\" And the row \"Testkohorte · Median\" has the legend colour of \"Testkohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-071
+    title: "Z0-P08 — Exakter Messpunkt bei ganzzahliger Behandlungsanzahl"
+    statement: "Exakter Messpunkt bei ganzzahliger Behandlungsanzahl: a median point of \"Testkohorte\" is highlighted at exactly x = \"5\"; no median point of \"Testkohorte\" lies between x = \"4\" and x = \"5\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P08 (Mouseover der Verläufe wie in der Einzelfallansicht)", "acceptance/Z0/Z0-P08.feature: Scenario Exakter Messpunkt bei ganzzahliger Behandlungsanzahl", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P08.spec.ts
+        name: "[Z0-P08] Exakter Messpunkt bei ganzzahliger Behandlungsanzahl"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the metric tab \"CRT\""
+        - "And in \"Diagramm-Anzeige\" I set the x-axis to \"Anzahl Behandlungen\""
+        - "When I hover over the chart at x = 5"
+      expect: "Then a median point of \"Testkohorte\" is highlighted at exactly x = \"5\" And no median point of \"Testkohorte\" lies between x = \"4\" and x = \"5\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-072
+    title: "Z0-P08 — Zeitachse im Mouseover"
+    statement: "Zeitachse im Mouseover: the tooltip heading starts with \"Tage seit Baseline:\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P08 (Mouseover der Verläufe wie in der Einzelfallansicht)", "acceptance/Z0/Z0-P08.feature: Scenario Zeitachse im Mouseover", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P08.spec.ts
+        name: "[Z0-P08] Zeitachse im Mouseover"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the metric tab \"CRT\""
+        - "And in \"Diagramm-Anzeige\" I set the x-axis to \"Anzahl Behandlungen\""
+        - "Given in \"Diagramm-Anzeige\" I set the x-axis to \"Tage seit Baseline\""
+        - "When I hover over any median point of \"Testkohorte\""
+      expect: "Then the tooltip heading starts with \"Tage seit Baseline:\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-073
+    title: "Z0-P08 — Hervorhebung des Messpunkts wie in der Einzelfallansicht"
+    statement: "Hervorhebung des Messpunkts wie in der Einzelfallansicht: the hovered point is visibly enlarged like the active point in the \"Einzelfallansicht\"; the tooltip uses the same box layout as the tooltip of the \"Einzelfallansicht\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P08 (Mouseover der Verläufe wie in der Einzelfallansicht)", "acceptance/Z0/Z0-P08.feature: Scenario Hervorhebung des Messpunkts wie in der Einzelfallansicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P08.spec.ts
+        name: "[Z0-P08] Hervorhebung des Messpunkts wie in der Einzelfallansicht"
+    visual: true
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the metric tab \"CRT\""
+        - "And in \"Diagramm-Anzeige\" I set the x-axis to \"Anzahl Behandlungen\""
+        - "When I hover over a median point of \"Testkohorte\""
+      expect: "Then the hovered point is visibly enlarged like the active point in the \"Einzelfallansicht\" And the tooltip uses the same box layout as the tooltip of the \"Einzelfallansicht\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-074
+    title: "Z0-P10 — Jeder Kennzahl-Tab zeigt die ausgewählte Kohorte"
+    statement: "Jeder Kennzahl-Tab zeigt die ausgewählte Kohorte: each of the \"4\" tabs shows the same number of patients as the \"Kohortenanalyse\" header; none of them shows the text \"Keine Patient:innen in dieser Kohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P10 (Alle Kennzahlen der Verläufe verwenden die ausgewählte Kohorte)", "acceptance/Z0/Z0-P10.feature: Scenario Jeder Kennzahl-Tab zeigt die ausgewählte Kohorte", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P10.spec.ts
+        name: "[Z0-P10] Jeder Kennzahl-Tab zeigt die ausgewählte Kohorte"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And in \"Kohortenbildung\" I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "And I have opened the cohort analysis for this filter"
+        - "And I open the tab \"Verläufe\""
+        - "When I open, one after another, the metric tabs \"Visus\", \"CRT\", \"Behandlungsintervall\" and \"Responder\""
+      expect: "Then each of the \"4\" tabs shows the same number of patients as the \"Kohortenanalyse\" header And none of them shows the text \"Keine Patient:innen in dieser Kohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-075
+    title: "Z0-P10 — Rohdaten enthalten nur Fälle der ausgewählten Kohorte"
+    statement: "Rohdaten enthalten nur Fälle der ausgewählten Kohorte: every pseudonym in the raw data table belongs to a case aged at least \"70\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P10 (Alle Kennzahlen der Verläufe verwenden die ausgewählte Kohorte)", "acceptance/Z0/Z0-P10.feature: Scenario Rohdaten enthalten nur Fälle der ausgewählten Kohorte", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P10.spec.ts
+        name: "[Z0-P10] Rohdaten enthalten nur Fälle der ausgewählten Kohorte"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And in \"Kohortenbildung\" I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "And I have opened the cohort analysis for this filter"
+        - "And I open the tab \"Verläufe\""
+        - "When I click \"Rohdaten anzeigen\""
+      expect: "Then every pseudonym in the raw data table belongs to a case aged at least \"70\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-076
+    title: "Z0-P11 — Hilfe-Schaltfläche im Verläufe-Tab"
+    statement: "Hilfe-Schaltfläche im Verläufe-Tab: a button with the accessible name \"Hilfe zu Verläufen\" is visible next to \"Diagramm-Anzeige\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P11 (Hilfe erklärt die Möglichkeiten des Verläufe-Tabs)", "acceptance/Z0/Z0-P11.feature: Scenario Hilfe-Schaltfläche im Verläufe-Tab", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P11.spec.ts
+        name: "[Z0-P11] Hilfe-Schaltfläche im Verläufe-Tab"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+      expect: "Then a button with the accessible name \"Hilfe zu Verläufen\" is visible next to \"Diagramm-Anzeige\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-077
+    title: "Z0-P11 — Hilfe erklärt Einzelfallauswahl, Vergleich und Anzeige"
+    statement: "Hilfe erklärt Einzelfallauswahl, Vergleich und Anzeige: a dialog \"Hilfe zu Verläufen\" opens; it explains how to open a single case and contains \"Einzelfallansicht\"; it contains \"Kohorten vergleichen\"; it contains \"Diagramm-Anzeige\"; it contains \"Rohdaten anzeigen\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P11 (Hilfe erklärt die Möglichkeiten des Verläufe-Tabs)", "acceptance/Z0/Z0-P11.feature: Scenario Hilfe erklärt Einzelfallauswahl, Vergleich und Anzeige", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P11.spec.ts
+        name: "[Z0-P11] Hilfe erklärt Einzelfallauswahl, Vergleich und Anzeige"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "When I click \"Hilfe zu Verläufen\""
+      expect: "Then a dialog \"Hilfe zu Verläufen\" opens And it explains how to open a single case and contains \"Einzelfallansicht\" And it contains \"Kohorten vergleichen\" And it contains \"Diagramm-Anzeige\" And it contains \"Rohdaten anzeigen\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-078
+    title: "Z0-P11 — Hilfe schließen"
+    statement: "Hilfe schließen: the dialog \"Hilfe zu Verläufen\" is closed; the focus returns to the button \"Hilfe zu Verläufen\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P11 (Hilfe erklärt die Möglichkeiten des Verläufe-Tabs)", "acceptance/Z0/Z0-P11.feature: Scenario Hilfe schließen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P11.spec.ts
+        name: "[Z0-P11] Hilfe schließen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "Given the dialog \"Hilfe zu Verläufen\" is open"
+        - "When I press \"Escape\""
+      expect: "Then the dialog \"Hilfe zu Verläufen\" is closed And the focus returns to the button \"Hilfe zu Verläufen\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-079
+    title: "Z0-P11 — Englische Oberfläche"
+    statement: "Englische Oberfläche: a dialog \"Help on trajectories\" opens."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P11 (Hilfe erklärt die Möglichkeiten des Verläufe-Tabs)", "acceptance/Z0/Z0-P11.feature: Scenario Englische Oberfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P11.spec.ts
+        name: "[Z0-P11] Englische Oberfläche"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "Given the UI language is \"English\""
+        - "When I click \"Help on trajectories\""
+      expect: "Then a dialog \"Help on trajectories\" opens"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-080
+    title: "Z0-P12 — Option zum Hervorheben"
+    statement: "Option zum Hervorheben: a checkbox \"Fälle mit kritischen Werten hervorheben\" is shown; \"Fälle mit kritischen Werten hervorheben\" is unticked by default."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P12 (Fälle mit kritischen Werten in den Verläufen hervorheben)", "acceptance/Z0/Z0-P12.feature: Scenario Option zum Hervorheben", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P12.spec.ts
+        name: "[Z0-P12] Option zum Hervorheben"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "When I open \"Diagramm-Anzeige\""
+      expect: "Then a checkbox \"Fälle mit kritischen Werten hervorheben\" is shown And \"Fälle mit kritischen Werten hervorheben\" is unticked by default"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-081
+    title: "Z0-P12 — Kritische Fälle werden hervorgehoben"
+    statement: "Kritische Fälle werden hervorgehoben: the chart shows as many highlighted per-patient curves as the number before \"Fälle mit kritischen Werten (CRT > 400 µm)\"; the legend contains \"Fälle mit kritischen Werten\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P12 (Fälle mit kritischen Werten in den Verläufen hervorheben)", "acceptance/Z0/Z0-P12.feature: Scenario Kritische Fälle werden hervorgehoben", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P12.spec.ts
+        name: "[Z0-P12] Kritische Fälle werden hervorgehoben"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "When I tick \"Fälle mit kritischen Werten hervorheben\" in \"Diagramm-Anzeige\""
+      expect: "Then the chart shows as many highlighted per-patient curves as the number before \"Fälle mit kritischen Werten (CRT > 400 µm)\" And the legend contains \"Fälle mit kritischen Werten\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-082
+    title: "Z0-P12 — Hervorgehobenen Fall öffnen"
+    statement: "Hervorgehobenen Fall öffnen: the \"Einzelfallansicht\" of that patient opens; its CRT chart contains a value above \"400\" µm."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P12 (Fälle mit kritischen Werten in den Verläufen hervorheben)", "acceptance/Z0/Z0-P12.feature: Scenario Hervorgehobenen Fall öffnen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P12.spec.ts
+        name: "[Z0-P12] Hervorgehobenen Fall öffnen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I open the metric tab \"CRT\""
+        - "Given \"Fälle mit kritischen Werten hervorheben\" is ticked"
+        - "When I click a measurement point of a highlighted curve"
+      expect: "Then the \"Einzelfallansicht\" of that patient opens And its CRT chart contains a value above \"400\" µm"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-083
+    title: "Z0-P13 — Hinweis ohne Interaktion sichtbar"
+    statement: "Hinweis ohne Interaktion sichtbar: the text \"Klicken Sie auf eine Kurve oder einen Messpunkt, um die Einzelfallansicht zu öffnen.\" is visible directly above the chart."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P13 (Sichtbarer Hinweis zur Einzelfallauswahl in den Verläufen)", "acceptance/Z0/Z0-P13.feature: Scenario Hinweis ohne Interaktion sichtbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P13.spec.ts
+        name: "[Z0-P13] Hinweis ohne Interaktion sichtbar"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "Given \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+      expect: "Then the text \"Klicken Sie auf eine Kurve oder einen Messpunkt, um die Einzelfallansicht zu öffnen.\" is visible directly above the chart"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-084
+    title: "Z0-P13 — Hinweis bei ausgeblendeten Einzelverläufen"
+    statement: "Hinweis bei ausgeblendeten Einzelverläufen: the hint reads \"Blenden Sie unter „Diagramm-Anzeige“ individuelle Kurven ein, um einzelne Fälle zu öffnen.\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P13 (Sichtbarer Hinweis zur Einzelfallauswahl in den Verläufen)", "acceptance/Z0/Z0-P13.feature: Scenario Hinweis bei ausgeblendeten Einzelverläufen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P13.spec.ts
+        name: "[Z0-P13] Hinweis bei ausgeblendeten Einzelverläufen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "Given \"Individuelle Kurven\" and \"Streupunkte\" are unticked in \"Diagramm-Anzeige\""
+      expect: "Then the hint reads \"Blenden Sie unter „Diagramm-Anzeige“ individuelle Kurven ein, um einzelne Fälle zu öffnen.\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-085
+    title: "Z0-P13 — Englische Oberfläche"
+    statement: "Englische Oberfläche: the text \"Click a curve or a measurement point to open the case view.\" is visible directly above the chart."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P13 (Sichtbarer Hinweis zur Einzelfallauswahl in den Verläufen)", "acceptance/Z0/Z0-P13.feature: Scenario Englische Oberfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P13.spec.ts
+        name: "[Z0-P13] Englische Oberfläche"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "Given the UI language is \"English\""
+        - "And \"Per-patient curves\" is ticked in \"Chart display\""
+      expect: "Then the text \"Click a curve or a measurement point to open the case view.\" is visible directly above the chart"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-086
+    title: "Z0-P19 — Pseudonyme in den Rohdaten sind Links"
+    statement: "Pseudonyme in den Rohdaten sind Links: each value in the column \"Pseudonym\" is a link."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P19 (Einzelfälle über die Rohdaten der Verläufe auswählen)", "acceptance/Z0/Z0-P19.feature: Scenario Pseudonyme in den Rohdaten sind Links", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P19.spec.ts
+        name: "[Z0-P19] Pseudonyme in den Rohdaten sind Links"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I click \"Rohdaten anzeigen\""
+      expect: "Then each value in the column \"Pseudonym\" is a link"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-087
+    title: "Z0-P19 — Einzelfallansicht aus den Rohdaten öffnen"
+    statement: "Einzelfallansicht aus den Rohdaten öffnen: the \"Einzelfallansicht\" of that case opens; its header shows the pseudonym from the column \"Pseudonym\" of that row."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P19 (Einzelfälle über die Rohdaten der Verläufe auswählen)", "acceptance/Z0/Z0-P19.feature: Scenario Einzelfallansicht aus den Rohdaten öffnen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P19.spec.ts
+        name: "[Z0-P19] Einzelfallansicht aus den Rohdaten öffnen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I click \"Rohdaten anzeigen\""
+        - "When I click the pseudonym in the first row of the raw data table"
+      expect: "Then the \"Einzelfallansicht\" of that case opens And its header shows the pseudonym from the column \"Pseudonym\" of that row"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-088
+    title: "Z0-P19 — CSV-Export bleibt unverändert"
+    statement: "CSV-Export bleibt unverändert: the exported file has the column \"Pseudonym\" as before; the column \"Pseudonym\" contains plain text without link markup such as \"http\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P19 (Einzelfälle über die Rohdaten der Verläufe auswählen)", "acceptance/Z0/Z0-P19.feature: Scenario CSV-Export bleibt unverändert", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P19.spec.ts
+        name: "[Z0-P19] CSV-Export bleibt unverändert"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I click \"Rohdaten anzeigen\""
+        - "When I click \"CSV exportieren\""
+      expect: "Then the exported file has the column \"Pseudonym\" as before And the column \"Pseudonym\" contains plain text without link markup such as \"http\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-089
+    title: "Z0-P20 — Mouseover eines Einzelverlaufs nennt Pseudonym und Aktion"
+    statement: "Mouseover eines Einzelverlaufs nennt Pseudonym und Aktion: the tooltip shows the pseudonym of that patient after \"Patient\"; the tooltip ends with \"Klicken öffnet die Einzelfallansicht\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P20 (Mouseover zeigt, dass ein Einzelfall geöffnet werden kann)", "acceptance/Z0/Z0-P20.feature: Scenario Mouseover eines Einzelverlaufs nennt Pseudonym und Aktion", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P20.spec.ts
+        name: "[Z0-P20] Mouseover eines Einzelverlaufs nennt Pseudonym und Aktion"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+        - "When I hover over a measurement point of a per-patient curve"
+      expect: "Then the tooltip shows the pseudonym of that patient after \"Patient\" And the tooltip ends with \"Klicken öffnet die Einzelfallansicht\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-090
+    title: "Z0-P20 — Zeiger zeigt Klickbarkeit"
+    statement: "Zeiger zeigt Klickbarkeit: the mouse cursor is \"pointer\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P20 (Mouseover zeigt, dass ein Einzelfall geöffnet werden kann)", "acceptance/Z0/Z0-P20.feature: Scenario Zeiger zeigt Klickbarkeit", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P20.spec.ts
+        name: "[Z0-P20] Zeiger zeigt Klickbarkeit"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+        - "When I hover over a measurement point of a per-patient curve"
+      expect: "Then the mouse cursor is \"pointer\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-091
+    title: "Z0-P20 — Englische Oberfläche"
+    statement: "Englische Oberfläche: the tooltip ends with \"Click to open the case view\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P20 (Mouseover zeigt, dass ein Einzelfall geöffnet werden kann)", "acceptance/Z0/Z0-P20.feature: Scenario Englische Oberfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P20.spec.ts
+        name: "[Z0-P20] Englische Oberfläche"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+        - "Given the UI language is \"English\""
+        - "When I hover over a measurement point of a per-patient curve"
+      expect: "Then the tooltip ends with \"Click to open the case view\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-092
+    title: "Z0-P21 — Klick auf die Linie zwischen zwei Messungen"
+    statement: "Klick auf die Linie zwischen zwei Messungen: the \"Einzelfallansicht\" of that patient opens; its header shows the pseudonym that the tooltip of that curve named after \"Patient\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P21 (Einzelverlauf durch Klick auf die Kurve öffnen)", "acceptance/Z0/Z0-P21.feature: Scenario Klick auf die Linie zwischen zwei Messungen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P21.spec.ts
+        name: "[Z0-P21] Klick auf die Linie zwischen zwei Messungen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+        - "When I click a per-patient curve halfway between two of its measurement points"
+      expect: "Then the \"Einzelfallansicht\" of that patient opens And its header shows the pseudonym that the tooltip of that curve named after \"Patient\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-093
+    title: "Z0-P21 — Kurve beim Überfahren hervorheben"
+    statement: "Kurve beim Überfahren hervorheben: that curve is drawn wider than the other per-patient curves, by at least \"1\" px; the tooltip shows the pseudonym of that patient after \"Patient\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P21 (Einzelverlauf durch Klick auf die Kurve öffnen)", "acceptance/Z0/Z0-P21.feature: Scenario Kurve beim Überfahren hervorheben", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P21.spec.ts
+        name: "[Z0-P21] Kurve beim Überfahren hervorheben"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+        - "When I hover over a per-patient curve between two measurement points"
+      expect: "Then that curve is drawn wider than the other per-patient curves, by at least \"1\" px And the tooltip shows the pseudonym of that patient after \"Patient\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-TRAJ-094
+    title: "Z0-P21 — Klick auf einen Messpunkt funktioniert weiterhin"
+    statement: "Klick auf einen Messpunkt funktioniert weiterhin: the \"Einzelfallansicht\" of that patient opens."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P21 (Einzelverlauf durch Klick auf die Kurve öffnen)", "acceptance/Z0/Z0-P21.feature: Scenario Klick auf einen Messpunkt funktioniert weiterhin", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P21.spec.ts
+        name: "[Z0-P21] Klick auf einen Messpunkt funktioniert weiterhin"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+        - "When I click a measurement point of a per-patient curve"
+      expect: "Then the \"Einzelfallansicht\" of that patient opens"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."

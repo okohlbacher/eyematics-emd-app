@@ -1,6 +1,6 @@
 # Z0 — Registry promotion proposal (cycle close)
 
-Status: **proposal, not applied** — awaits owner/study-lead approval (`/useavibe-close` step 2, rules of `/uat-triage` §5).
+Status: **decided by NF 2026-12-10 (all four as recommended), not applied** — originally awaited owner/study-lead approval (`/useavibe-close` step 2, rules of `/uat-triage` §5).
 Drafted by Claude (Opus 5.5) on 2026-12-10 from the frozen scenarios `acceptance/Z0/*.feature` of the cycle accepted
 in round 3 (1.21.2, `sha256:d63535a327fe…`, 0 findings). Generator: one entry per scenario; title = `<problem> — <scenario>`;
 statement/expect = the scenario's Then steps (behaviour, not the fix); browser steps = Background + Given/When;
@@ -42,14 +42,11 @@ title in `tests/acceptance/Z0/<ID>.spec.ts` (0 unmapped). Next free IDs computed
 | Z0-P25 | Unterschiedliche Farben für Therapiestatus und auffällige/kritische Werte | QUAL | 3 | UIR-QUAL-048 … UIR-QUAL-050 |
 | Z0-P26 | Grundgesamtheit als Standardvergleich in den aggregierten Daten | AGG | 6 | UIR-AGG-052 … UIR-AGG-057 |
 
-## Decisions for the owner
+## Decisions (NF, 2026-12-10, interactive)
 
-1. **Area assignment.** Kohortenanalyse problems are split: Verläufe-centred → TRAJ; header/Aggregiert/compare
-   (P09, P17, P22, P23, P26) → AGG; P15 (Einzelfallansicht) → CASE; P18 → NAV. P23 spans AGG/TRAJ/CASE and is kept
-   in AGG as one block — alternatively split per scenario.
-2. **Overlap with existing entries.** These entries already cite the problem (amended during Z0 sessions); the new
-   entries do not replace them. Option: keep both (scenario = acceptance contract, older entry = detailed behaviour), or
-   fold the e2e mapping into the older entry instead of a new ID.
+1. **Area assignment:** as proposed; P23 stays in AGG as one block (UIR-AGG-033…051).
+2. **Overlap:** new entries, the older entries stay unchanged (scenario = acceptance contract, older entry = detailed
+   behaviour). Older entries citing the problems, for reference:
    - P01: COH-006 · P02: COH-035, COH-041 · P03: TRAJ-001/-006/-007 · P04: TRAJ-042 · P05: TRAJ-031 · P06: TRAJ-001/-019/-020
    - P08: TRAJ-010/-024 · P09: AGG-007/-008, CASE-004 · P11: TRAJ-044 · P12: AGG-007/-008, TRAJ-010 · P13: TRAJ-043
    - P14: CASE-002, QUAL-017 · P15: CASE-037 · P16: QUAL-001/-004/-006/-008/-010/-013 · P17: AGG-004, TRAJ-042
@@ -57,10 +54,28 @@ title in `tests/acceptance/Z0/<ID>.spec.ts` (0 unmapped). Next free IDs computed
    - P23: AGG-011/-013/-015/-016, CASE-012/-013/-020/-022/-023/-034/-042/-056, DEPLOY-014, THEME-008/-016,
      TRAJ-008/-021/-022/-023/-026/-027/-029/-031/-033/-041/-045
    - P07, P10, P22, P26: no existing entry.
-3. **Statement language.** Statements quote the English Gherkin steps verbatim (with German UI strings); the registry
-   otherwise uses edited English prose. Option: editorial pass before applying.
-4. **Extra P23 tests** (`Z0-R1-F2/-F4/-F5/-F7/-F8/-F9/-F10`, `Z0-R2-F1` ×2) are round-finding regression tests, not
-   scenarios; not promoted here. Option: map them to the amended entries they fixed (e.g. AGG Alter-vs-Visus).
+3. **Wording:** statements stay verbatim from the Gherkin Then-steps.
+4. **Round-finding tests in `tests/acceptance/Z0/Z0-P23.spec.ts`:** mapped as `e2e:` to the existing entry they fixed
+   (amendment; `statement` unchanged, add `sources: "Z0 round <n> <finding> — regression test, NF 2026-12-10"`):
+
+   | Test title (`name`) | Existing entry | Basis |
+   |---|---|---|
+   | `[Z0-P23] Z0-R1-F2 Alter-vs-Visus-Punkte in der Farbe der Kohorte wie auf Verläufe` | UIR-AGG-015 | entry cites Z0-R1-F2 |
+   | `[Z0-P23] Z0-R1-F4 Kohorten-Referenz anzeigen bleibt beim Wechsel zu einem anderen Fall angehakt` | UIR-CASE-018 | entry cites Z0-R1-F4 |
+   | `[Z0-P23] Z0-R1-F5 IOD mit Kohorten-Referenz zeigt ganze Monate auf der x-Achse` | UIR-CASE-029 | by content (overlay → months since first visit) |
+   | `[Z0-P23] Z0-R1-F7 Leerzustand der Verläufe ist im Theme Dunkel lesbar` | UIR-TRAJ-017 | by content (empty states) |
+   | `[Z0-P23] Z0-R1-F8 Median hat in OD, OS und OD+OS dieselbe Farbe und ist im Theme Dunkel sichtbar` | UIR-TRAJ-041 | entry cites Z0-R1-F8 |
+   | `[Z0-P23] Z0-R1-F9 Überschrift der Verläufe mit dem Kohortennamen ist im Theme Dunkel lesbar` | UIR-TRAJ-042 | by content (header names cohort) |
+   | `[Z0-P23] Z0-R1-F10 Englischer Mouseover im Alter-vs-Visus-Diagramm ohne deutsche Einheit` | UIR-AGG-015 | by content (age vs. visus scatter) |
+   | `[Z0-P23] Z0-R2-F1 Fall außerhalb der Vergleichskohorte zeigt Alle Patienten, und diese Wahl bleibt` | UIR-CASE-012 | entry cites Z0-R2-F1 |
+   | `[Z0-P23] Z0-R2-F1 Englische Einzelfallansicht: Vergleich nur über Compare cohorts` | UIR-CASE-012 | entry cites Z0-R2-F1 |
+
+   Snippet per entry (append; create `e2e:` if absent):
+   ```yaml
+       e2e:
+         - file: tests/acceptance/Z0/Z0-P23.spec.ts
+           name: "<test title from the table>"
+   ```
 
 Not validated: applying the block to `handoff/requirements/` and running `npm run requirements -- --no-run` was denied
 to Claude (registry edits are owner-gated). Validation after approval: apply, then `npm run requirements -- --no-run`

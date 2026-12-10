@@ -342,13 +342,18 @@ requirements:
     title: "Age vs. visus scatter in the cohort colour with median line and ascending axis"
     statement: "The \"Aggregiert\" tab shows an \"Alter vs. Visus (letzter Messwert)\" scatter with one point per case in the colour of its cohort (the same colour the cohort has on \"Verläufe\"; one colour per cohort in compare mode), a monotonically ascending age x-axis and a dashed red \"Median: x.xx\" reference line (amended per Z0 round 1 Z0-R1-F2, team decision NF 2026-12-08: Z0-P23 'the same quantity uses the same colour' supersedes the fixed orange points)."
     status: implemented
-    sources: ["EMDREQ-ANL-003 / N02.10 (docs/Anforderungsabgleich.md: Umgesetzt)", "manual: docs/Benutzerhandbuch.md §5.1", "uat: v1.10 ANL-003", "code: src/pages/AnalysisPage.tsx:284-302,668-700", "acceptance: acceptance/Z0/Z0-P23.feature (Gleiche Kohortenfarben in Aggregiert und Verläufe; Einheitliches Erscheinungsbild der Diagramme)"]
+    sources: ["EMDREQ-ANL-003 / N02.10 (docs/Anforderungsabgleich.md: Umgesetzt)", "manual: docs/Benutzerhandbuch.md §5.1", "uat: v1.10 ANL-003", "code: src/pages/AnalysisPage.tsx:284-302,668-700", "acceptance: acceptance/Z0/Z0-P23.feature (Gleiche Kohortenfarben in Aggregiert und Verläufe; Einheitliches Erscheinungsbild der Diagramme)", "Z0 round 1 Z0-R1-F2 — regression test, NF 2026-12-10", "Z0 round 1 Z0-R1-F10 — regression test, NF 2026-12-10"]
     evidence:
       - "src/pages/AnalysisPage.tsx:284-294 — ageVisusScatter: latest LOINC_VISUS per case → {age, visus}, cases without visus skipped, sorted ascending by age"
       - "src/pages/AnalysisPage.tsx:296-302 — medianVisus over the scatter points"
       - "src/pages/AnalysisPage.tsx:668-700 — card t('ageVsVisus'); XAxis type=number dataKey=age name=t('age') unit=' J.' domain dataMin–dataMax; Scatter fill #f59e0b; ReferenceLine y=medianVisus stroke #dc2626 strokeDasharray='4 4' label `${t('outcomesLayerMedian')}: ${medianVisus.toFixed(2)}`"
       - "src/i18n/translations.ts:38,205,236-239,863 — age 'Alter'; visus 'Visus'; ageVsVisus 'Alter vs. Visus (letzter Messwert)'; outcomesLayerMedian 'Median'"
     tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R1-F10 Englischer Mouseover im Alter-vs-Visus-Diagramm ohne deutsche Einheit"
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Z0-R1-F2 Alter-vs-Visus-Punkte in der Farbe der Kohorte wie auf Verläufe"
     browser:
       route: "/analysis?tab=aggregate"
       steps:
@@ -483,3 +488,742 @@ requirements:
         - "Read the card title, the pie slice labels and the legend again; hover a slice."
       expect: "The card is titled \"Diagnosis Distribution\"; the legend and slice labels switch to English names (e.g. \"Diabetic Retinopathy\"); the tooltip shows the English full text with the SNOMED code and \"Cases: <N>\"."
     notes: "Added by the refute pass: locale-aware terminology resolution is specific to this chart and not covered by any other AGG item. The cited test covers only the seed map (de + en strings), not the AnalysisPage rendering."
+
+  - id: UIR-AGG-021
+    title: "Z0-P09 — Anzahl kritischer Fälle ist bedienbar"
+    statement: "Anzahl kritischer Fälle ist bedienbar: the text \"Fälle mit kritischen Werten (CRT > 400 µm)\" is part of a button."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P09 (Fälle mit kritischen Werten aus der Kohortenanalyse öffnen)", "acceptance/Z0/Z0-P09.feature: Scenario Anzahl kritischer Fälle ist bedienbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P09.spec.ts
+        name: "[Z0-P09] Anzahl kritischer Fälle ist bedienbar"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
+        - "And I open the cohort analysis for \"Testkohorte\""
+      expect: "Then the text \"Fälle mit kritischen Werten (CRT > 400 µm)\" is part of a button"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-022
+    title: "Z0-P09 — Liste der kritischen Fälle"
+    statement: "Liste der kritischen Fälle: a list \"Fälle mit kritischen Werten\" opens; the list has as many entries as the number shown before \"Fälle mit kritischen Werten (CRT > 400 µm)\"; each entry shows the pseudonym and the highest CRT value in \"µm\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P09 (Fälle mit kritischen Werten aus der Kohortenanalyse öffnen)", "acceptance/Z0/Z0-P09.feature: Scenario Liste der kritischen Fälle", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P09.spec.ts
+        name: "[Z0-P09] Liste der kritischen Fälle"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "When I click \"Fälle mit kritischen Werten (CRT > 400 µm)\""
+      expect: "Then a list \"Fälle mit kritischen Werten\" opens And the list has as many entries as the number shown before \"Fälle mit kritischen Werten (CRT > 400 µm)\" And each entry shows the pseudonym and the highest CRT value in \"µm\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-023
+    title: "Z0-P09 — Vollständige Fallansicht aus der Liste öffnen"
+    statement: "Vollständige Fallansicht aus der Liste öffnen: the \"Einzelfallansicht\" of that case opens; its header shows the pseudonym of the list entry next to \"Pseudonym\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P09 (Fälle mit kritischen Werten aus der Kohortenanalyse öffnen)", "acceptance/Z0/Z0-P09.feature: Scenario Vollständige Fallansicht aus der Liste öffnen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P09.spec.ts
+        name: "[Z0-P09] Vollständige Fallansicht aus der Liste öffnen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given the list \"Fälle mit kritischen Werten\" is open"
+        - "When I click \"Vollständige Fallansicht\" in the first entry"
+      expect: "Then the \"Einzelfallansicht\" of that case opens And its header shows the pseudonym of the list entry next to \"Pseudonym\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-024
+    title: "Z0-P09 — Zurück zur Kohortenanalyse"
+    statement: "Zurück zur Kohortenanalyse: the \"Kohortenanalyse\" shows the cohort \"Testkohorte\" again."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P09 (Fälle mit kritischen Werten aus der Kohortenanalyse öffnen)", "acceptance/Z0/Z0-P09.feature: Scenario Zurück zur Kohortenanalyse", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P09.spec.ts
+        name: "[Z0-P09] Zurück zur Kohortenanalyse"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I have opened a case from the list \"Fälle mit kritischen Werten\""
+        - "When I click \"Zurück\""
+      expect: "Then the \"Kohortenanalyse\" shows the cohort \"Testkohorte\" again"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-025
+    title: "Z0-P17 — Aktive Kohorte im Kopf beider Tabs"
+    statement: "Aktive Kohorte im Kopf beider Tabs: the \"Kohortenanalyse\" header reads \"Aktive Kohorte: Testkohorte\"; after opening the tab \"Verläufe\" the header still reads \"Aktive Kohorte: Testkohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P17 (Jederzeit erkennbar, welche Kohorte ausgewählt ist)", "acceptance/Z0/Z0-P17.feature: Scenario Aktive Kohorte im Kopf beider Tabs", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P17.spec.ts
+        name: "[Z0-P17] Aktive Kohorte im Kopf beider Tabs"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "When I open the cohort analysis for \"Testkohorte\""
+      expect: "Then the \"Kohortenanalyse\" header reads \"Aktive Kohorte: Testkohorte\" And after opening the tab \"Verläufe\" the header still reads \"Aktive Kohorte: Testkohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-026
+    title: "Z0-P17 — Gefilterte Kohorte wird ebenso benannt"
+    statement: "Gefilterte Kohorte wird ebenso benannt: the \"Kohortenanalyse\" header starts with \"Aktive Kohorte: Gefilterte Kohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P17 (Jederzeit erkennbar, welche Kohorte ausgewählt ist)", "acceptance/Z0/Z0-P17.feature: Scenario Gefilterte Kohorte wird ebenso benannt", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P17.spec.ts
+        name: "[Z0-P17] Gefilterte Kohorte wird ebenso benannt"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "Given in \"Kohortenbildung\" I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "When I open the cohort analysis for this filter"
+      expect: "Then the \"Kohortenanalyse\" header starts with \"Aktive Kohorte: Gefilterte Kohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-027
+    title: "Z0-P17 — Vergleich wird im Kopf benannt"
+    statement: "Vergleich wird im Kopf benannt: the \"Kohortenanalyse\" header reads \"Aktive Kohorte: Testkohorte · verglichen mit: Vergleichskohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P17 (Jederzeit erkennbar, welche Kohorte ausgewählt ist)", "acceptance/Z0/Z0-P17.feature: Scenario Vergleich wird im Kopf benannt", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P17.spec.ts
+        name: "[Z0-P17] Vergleich wird im Kopf benannt"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "Given I open the cohort analysis for \"Testkohorte\""
+        - "When I compare \"Testkohorte\" with \"Vergleichskohorte\""
+      expect: "Then the \"Kohortenanalyse\" header reads \"Aktive Kohorte: Testkohorte · verglichen mit: Vergleichskohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-028
+    title: "Z0-P17 — Keine Kohorte ausgewählt"
+    statement: "Keine Kohorte ausgewählt: the header reads \"Aktive Kohorte: Alle Patienten\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P17 (Jederzeit erkennbar, welche Kohorte ausgewählt ist)", "acceptance/Z0/Z0-P17.feature: Scenario Keine Kohorte ausgewählt", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P17.spec.ts
+        name: "[Z0-P17] Keine Kohorte ausgewählt"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "When I open \"Analyse\" from the navigation without choosing a cohort"
+      expect: "Then the header reads \"Aktive Kohorte: Alle Patienten\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-029
+    title: "Z0-P22 — Kohortenwahl im Kopf der Kohortenanalyse"
+    statement: "Kohortenwahl im Kopf der Kohortenanalyse: the header shows a selector \"Kohorte wählen\"; it lists \"Alle Patienten\", \"Testkohorte\" and \"Vergleichskohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P22 (Einzelne Kohorte in der Kohortenanalyse wählen und überall übernehmen)", "acceptance/Z0/Z0-P22.feature: Scenario Kohortenwahl im Kopf der Kohortenanalyse", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P22.spec.ts
+        name: "[Z0-P22] Kohortenwahl im Kopf der Kohortenanalyse"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "When I open \"Analyse\" from the navigation"
+      expect: "Then the header shows a selector \"Kohorte wählen\" And it lists \"Alle Patienten\", \"Testkohorte\" and \"Vergleichskohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-030
+    title: "Z0-P22 — Gewählte Kohorte gilt für Verläufe"
+    statement: "Gewählte Kohorte gilt für Verläufe: the \"Verläufe\" heading contains \"Testkohorte\"; the \"Verläufe\" view shows the same number of patients as the \"Kohortenanalyse\" header."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P22 (Einzelne Kohorte in der Kohortenanalyse wählen und überall übernehmen)", "acceptance/Z0/Z0-P22.feature: Scenario Gewählte Kohorte gilt für Verläufe", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P22.spec.ts
+        name: "[Z0-P22] Gewählte Kohorte gilt für Verläufe"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "Given I open \"Analyse\" from the navigation"
+        - "When I choose \"Testkohorte\" in \"Kohorte wählen\""
+        - "And I open the tab \"Verläufe\""
+      expect: "Then the \"Verläufe\" heading contains \"Testkohorte\" And the \"Verläufe\" view shows the same number of patients as the \"Kohortenanalyse\" header"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-031
+    title: "Z0-P22 — Wechsel in den Verläufen gilt auch für Aggregiert"
+    statement: "Wechsel in den Verläufen gilt auch für Aggregiert: the \"Kohortenanalyse\" header names \"Vergleichskohorte\"; the case count in the header equals the size of \"Vergleichskohorte\" shown in \"Kohortenbildung\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P22 (Einzelne Kohorte in der Kohortenanalyse wählen und überall übernehmen)", "acceptance/Z0/Z0-P22.feature: Scenario Wechsel in den Verläufen gilt auch für Aggregiert", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P22.spec.ts
+        name: "[Z0-P22] Wechsel in den Verläufen gilt auch für Aggregiert"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "Given I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "When I choose \"Vergleichskohorte\" in \"Kohorte wählen\""
+        - "And I open the tab \"Aggregiert\""
+      expect: "Then the \"Kohortenanalyse\" header names \"Vergleichskohorte\" And the case count in the header equals the size of \"Vergleichskohorte\" shown in \"Kohortenbildung\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-032
+    title: "Z0-P22 — Wechsel der Kohorte beendet einen laufenden Vergleich nicht"
+    statement: "Wechsel der Kohorte beendet einen laufenden Vergleich nicht: the legend contains \"Vergleichskohorte\" and \"Alle Patienten\"; the legend does not contain \"Testkohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P22 (Einzelne Kohorte in der Kohortenanalyse wählen und überall übernehmen)", "acceptance/Z0/Z0-P22.feature: Scenario Wechsel der Kohorte beendet einen laufenden Vergleich nicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P22.spec.ts
+        name: "[Z0-P22] Wechsel der Kohorte beendet einen laufenden Vergleich nicht"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "Given I open the cohort analysis for \"Testkohorte\""
+        - "And I open the tab \"Verläufe\""
+        - "And I compare \"Testkohorte\" with \"Alle Patienten\""
+        - "When I choose \"Vergleichskohorte\" in \"Kohorte wählen\""
+      expect: "Then the legend contains \"Vergleichskohorte\" and \"Alle Patienten\" And the legend does not contain \"Testkohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-033
+    title: "Z0-P23 — Vergleich im Tab Aggregiert starten"
+    statement: "Vergleich im Tab Aggregiert starten: a button \"Kohorten vergleichen\" is shown in the same position as on the tab \"Verläufe\"; When I click \"Kohorten vergleichen\"; the drawer \"Kohorten vergleichen\" opens with \"Testkohorte\" marked \"Basis-Kohorte (fest)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Vergleich im Tab Aggregiert starten", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Vergleich im Tab Aggregiert starten"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given the tab \"Aggregiert\" is open"
+      expect: "Then a button \"Kohorten vergleichen\" is shown in the same position as on the tab \"Verläufe\" When I click \"Kohorten vergleichen\" Then the drawer \"Kohorten vergleichen\" opens with \"Testkohorte\" marked \"Basis-Kohorte (fest)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-034
+    title: "Z0-P23 — Aggregierte Abbildungen zeigen den Vergleich"
+    statement: "Aggregierte Abbildungen zeigen den Vergleich: the legend lists \"Testkohorte\" and \"Vergleichskohorte\" with their patient counts; the diagnosis chart shows \"2\" cohorts; the age-versus-visus chart shows \"2\" series named \"Testkohorte\" and \"Vergleichskohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Aggregierte Abbildungen zeigen den Vergleich", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Aggregierte Abbildungen zeigen den Vergleich"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given the tab \"Aggregiert\" is open"
+        - "When I compare \"Testkohorte\" with \"Vergleichskohorte\""
+      expect: "Then the legend lists \"Testkohorte\" and \"Vergleichskohorte\" with their patient counts And the diagnosis chart shows \"2\" cohorts And the age-versus-visus chart shows \"2\" series named \"Testkohorte\" and \"Vergleichskohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-035
+    title: "Z0-P23 — Vergleich zurücksetzen im Tab Aggregiert"
+    statement: "Vergleich zurücksetzen im Tab Aggregiert: the legend \"Vergleichskohorte\" is not shown; the charts show only \"Testkohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Vergleich zurücksetzen im Tab Aggregiert", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Vergleich zurücksetzen im Tab Aggregiert"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given the tab \"Aggregiert\" shows the comparison of \"Testkohorte\" with \"Vergleichskohorte\""
+        - "When I click \"Einzelne Kohorte anzeigen\""
+      expect: "Then the legend \"Vergleichskohorte\" is not shown And the charts show only \"Testkohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-036
+    title: "Z0-P23 — Vergleichsauswahl gilt für beide Tabs"
+    statement: "Vergleichsauswahl gilt für beide Tabs: the view shows \"2 Kohorten verglichen\"; after returning to the tab \"Aggregiert\" the legend still lists \"Vergleichskohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Vergleichsauswahl gilt für beide Tabs", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Vergleichsauswahl gilt für beide Tabs"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given the tab \"Aggregiert\" is open"
+        - "When I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I open the tab \"Verläufe\""
+      expect: "Then the view shows \"2 Kohorten verglichen\" And after returning to the tab \"Aggregiert\" the legend still lists \"Vergleichskohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-037
+    title: "Z0-P23 — Gleiche Kohortenfarben in Aggregiert und Verläufe"
+    statement: "Gleiche Kohortenfarben in Aggregiert und Verläufe: the legend colour of \"Testkohorte\" on \"Aggregiert\" equals its legend colour on \"Verläufe\"; the legend colour of \"Vergleichskohorte\" on \"Aggregiert\" equals its legend colour on \"Verläufe\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Gleiche Kohortenfarben in Aggregiert und Verläufe", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Gleiche Kohortenfarben in Aggregiert und Verläufe"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I compare \"Testkohorte\" with \"Vergleichskohorte\""
+      expect: "Then the legend colour of \"Testkohorte\" on \"Aggregiert\" equals its legend colour on \"Verläufe\" And the legend colour of \"Vergleichskohorte\" on \"Aggregiert\" equals its legend colour on \"Verläufe\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-038
+    title: "Z0-P23 — Gleiche Achsenbeschriftung in Verläufe und Einzelfallansicht"
+    statement: "Gleiche Achsenbeschriftung in Verläufe und Einzelfallansicht: both views label the visus axis \"Visus (logMAR)\"; both views label the CRT axis \"Netzhautdicke (µm)\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Gleiche Achsenbeschriftung in Verläufe und Einzelfallansicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Gleiche Achsenbeschriftung in Verläufe und Einzelfallansicht"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I open the tab \"Verläufe\" with the metric tab \"Visus\" and the y-axis set to absolute values"
+        - "And I open the \"Einzelfallansicht\" of a case of \"Testkohorte\""
+      expect: "Then both views label the visus axis \"Visus (logMAR)\" And both views label the CRT axis \"Netzhautdicke (µm)\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-039
+    title: "Z0-P23 — Gleiche Bezeichnung des Kohorten-Medians in Verläufe und Einzelfallansicht"
+    statement: "Gleiche Bezeichnung des Kohorten-Medians in Verläufe und Einzelfallansicht: the median line is named \"Kohorten-Median CRT\" in both views."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Gleiche Bezeichnung des Kohorten-Medians in Verläufe und Einzelfallansicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Gleiche Bezeichnung des Kohorten-Medians in Verläufe und Einzelfallansicht"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I open the tab \"Verläufe\" with the metric tab \"CRT\""
+        - "And I open the \"Einzelfallansicht\" of a case of \"Testkohorte\" with \"Testkohorte\" ticked in \"Kohorten vergleichen\""
+      expect: "Then the median line is named \"Kohorten-Median CRT\" in both views"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-040
+    title: "Z0-P23 — Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfallansicht"
+    statement: "Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfallansicht: each tooltip has \"1\" heading line with the x-axis value; each value row has the form \"<Bezeichnung>: <Wert>\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfallansicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfallansicht"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "When I hover over a data point in the age-versus-visus chart on \"Aggregiert\", a median point on \"Verläufe\" and a visus point in the \"Einzelfallansicht\""
+      expect: "Then each tooltip has \"1\" heading line with the x-axis value And each value row has the form \"<Bezeichnung>: <Wert>\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-041
+    title: "Z0-P23 — Gleiche Kohortenauswahl in Aggregiert, Verläufe und Einzelfallansicht"
+    statement: "Gleiche Kohortenauswahl in Aggregiert, Verläufe und Einzelfallansicht: each is opened by a button labelled \"Kohorten vergleichen\"; each lists \"Alle Patienten\" as its first option; each option reads \"<Kohortenname> (N=<Anzahl> Patient:innen)\"; the options are sorted the same way in all \"3\" views."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Gleiche Kohortenauswahl in Aggregiert, Verläufe und Einzelfallansicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Gleiche Kohortenauswahl in Aggregiert, Verläufe und Einzelfallansicht"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "When I open the comparison selection on \"Aggregiert\", on \"Verläufe\" and in the \"Einzelfallansicht\" of a case of \"Testkohorte\""
+      expect: "Then each is opened by a button labelled \"Kohorten vergleichen\" And each lists \"Alle Patienten\" as its first option And each option reads \"<Kohortenname> (N=<Anzahl> Patient:innen)\" And the options are sorted the same way in all \"3\" views"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-042
+    title: "Z0-P23 — Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte"
+    statement: "Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte: the header shows no checkbox \"Kohorten-Referenz anzeigen\"; no chart of the case shows a legend entry starting with \"Kohorte\"; When I click \"Kohorten vergleichen\"; the same selection panel as on \"Verläufe\" opens; \"0\" cohorts are ticked; it allows at most \"1\" comparison cohort at a time; it lists only cohorts that contain this case, plus \"Alle Patienten\"; When I tick \"Testkohorte\"; the chart \"Visusverlauf und Netzhautdicke (CRT)\" shows the legend entry \"Kohorten-Median Visus\"; When I open the \"Einzelfallansicht\" of another case of \"Testkohorte\"; \"Testkohorte\" is still ticked and its reference is shown; When I untick \"Testkohorte\"; no chart of the case shows a legend entry starting with \"Kohorte\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I open the \"Einzelfallansicht\" of a case of \"Testkohorte\""
+      expect: "Then the header shows no checkbox \"Kohorten-Referenz anzeigen\" And no chart of the case shows a legend entry starting with \"Kohorte\" When I click \"Kohorten vergleichen\" Then the same selection panel as on \"Verläufe\" opens And \"0\" cohorts are ticked And it allows at most \"1\" comparison cohort at a time And it lists only cohorts that contain this case, plus \"Alle Patienten\" When I tick \"Testkohorte\" Then the chart \"Visusverlauf und Netzhautdicke (CRT)\" shows the legend entry \"Kohorten-Median Visus\" When I open the \"Einzelfallansicht\" of another case of \"Testkohorte\" Then \"Testkohorte\" is still ticked and its reference is shown When I untick \"Testkohorte\" Then no chart of the case shows a legend entry starting with \"Kohorte\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-043
+    title: "Z0-P23 — Einheitliches Erscheinungsbild der Kohortenauswahl"
+    statement: "Einheitliches Erscheinungsbild der Kohortenauswahl: panel layout, checkbox style, colour swatches, option format and order look the same in all three views; the hint reads \"Bis zu 4 Kohorten auswählen\" on \"Aggregiert\" and \"Verläufe\" and \"Genau 1 Kohorte auswählen (Kohorten, die diesen Fall enthalten)\" in the \"Einzelfallansicht\"; with the theme \"Dunkel\" the panel background is dark and every option label is clearly readable in all three views."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Einheitliches Erscheinungsbild der Kohortenauswahl", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Einheitliches Erscheinungsbild der Kohortenauswahl @visual"
+    visual: true
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "When I compare the comparison selection on \"Aggregiert\", \"Verläufe\" and in the \"Einzelfallansicht\""
+      expect: "Then panel layout, checkbox style, colour swatches, option format and order look the same in all three views And the hint reads \"Bis zu 4 Kohorten auswählen\" on \"Aggregiert\" and \"Verläufe\" and \"Genau 1 Kohorte auswählen (Kohorten, die diesen Fall enthalten)\" in the \"Einzelfallansicht\" And with the theme \"Dunkel\" the panel background is dark and every option label is clearly readable in all three views"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-044
+    title: "Z0-P23 — Verläufe bleiben bei großen Kohorten bedienbar"
+    statement: "Verläufe bleiben bei großen Kohorten bedienbar: the chart shows the new state at most \"2\" s after the click; after ticking \"Streuband (IQR)\" again the chart shows the new state at most \"2\" s after the click."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Verläufe bleiben bei großen Kohorten bedienbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Verläufe bleiben bei großen Kohorten bedienbar"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I open the cohort analysis without choosing a cohort, so that it shows \"Alle Patienten\""
+        - "And I open the tab \"Verläufe\" with the metric tab \"Visus\""
+        - "And \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+        - "When I untick \"Streuband (IQR)\" in \"Diagramm-Anzeige\""
+      expect: "Then the chart shows the new state at most \"2\" s after the click And after ticking \"Streuband (IQR)\" again the chart shows the new state at most \"2\" s after the click"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-045
+    title: "Z0-P23 — Einheitliches Erscheinungsbild der Diagramme"
+    statement: "Einheitliches Erscheinungsbild der Diagramme: card frame, title style, grid lines, axis font and tooltip box look the same in all three views; the same quantity uses the same colour in all three views; on \"Verläufe\" the median of a cohort has the same colour in the panels \"OD\", \"OS\" and \"OD+OS\"; with the theme \"Dunkel\" the median stays clearly visible on the card background (a lighter shade of the same colour is allowed)."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Einheitliches Erscheinungsbild der Diagramme", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Einheitliches Erscheinungsbild der Diagramme @visual"
+    visual: true
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "When I compare the chart cards on \"Aggregiert\", \"Verläufe\" and in the \"Einzelfallansicht\""
+      expect: "Then card frame, title style, grid lines, axis font and tooltip box look the same in all three views And the same quantity uses the same colour in all three views And on \"Verläufe\" the median of a cohort has the same colour in the panels \"OD\", \"OS\" and \"OD+OS\" And with the theme \"Dunkel\" the median stays clearly visible on the card background (a lighter shade of the same colour is allowed)"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-046
+    title: "Z0-P23 — Achsenbeschriftungen der Verläufe zeigen gerundete Werte"
+    statement: "Achsenbeschriftungen der Verläufe zeigen gerundete Werte: on both metric tabs every x-axis tick label of \"Tage seit Baseline\" is a whole number; every y-axis tick label is a multiple of \"1\", \"2\", \"2.5\" or \"5\" times a power of ten; no tick label shows more than \"2\" decimal places."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Achsenbeschriftungen der Verläufe zeigen gerundete Werte", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Achsenbeschriftungen der Verläufe zeigen gerundete Werte"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I open the tab \"Verläufe\" with the metric tab \"CRT\" and the y-metric \"Δ (µm zur Baseline)\""
+        - "And I open the metric tab \"Visus\" afterwards"
+      expect: "Then on both metric tabs every x-axis tick label of \"Tage seit Baseline\" is a whole number And every y-axis tick label is a multiple of \"1\", \"2\", \"2.5\" or \"5\" times a power of ten And no tick label shows more than \"2\" decimal places"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-047
+    title: "Z0-P23 — Kurven bleiben innerhalb der Diagrammfläche"
+    statement: "Kurven bleiben innerhalb der Diagrammfläche: no curve, point or band of any chart card is drawn outside the plot area of that card."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Kurven bleiben innerhalb der Diagrammfläche", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Kurven bleiben innerhalb der Diagrammfläche @visual"
+    visual: true
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I open the tab \"Verläufe\" with the metric tab \"CRT\""
+        - "And \"Individuelle Kurven\" is ticked in \"Diagramm-Anzeige\""
+      expect: "Then no curve, point or band of any chart card is drawn outside the plot area of that card"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-048
+    title: "Z0-P23 — Einheitliches Zahlenformat in Aggregiert, Verläufe und Einzelfallansicht"
+    statement: "Einheitliches Zahlenformat in Aggregiert, Verläufe und Einzelfallansicht: every decimal number in the tooltips and axis tick labels uses a decimal comma, e.g. \"0,5\" and not \"0.5\"; with the UI language \"English\" every decimal number uses a decimal point, e.g. \"0.5\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Einheitliches Zahlenformat in Aggregiert, Verläufe und Einzelfallansicht", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Einheitliches Zahlenformat in Aggregiert, Verläufe und Einzelfallansicht"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given the UI language is \"Deutsch\""
+        - "When I hover over a data point in the age-versus-visus chart on \"Aggregiert\", a median point on \"Verläufe\" and a visus point in the \"Einzelfallansicht\""
+      expect: "Then every decimal number in the tooltips and axis tick labels uses a decimal comma, e.g. \"0,5\" and not \"0.5\" And with the UI language \"English\" every decimal number uses a decimal point, e.g. \"0.5\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-049
+    title: "Z0-P23 — Gefilterte, nicht gespeicherte Kohorte lässt sich vergleichen"
+    statement: "Gefilterte, nicht gespeicherte Kohorte lässt sich vergleichen: the drawer \"Kohorten vergleichen\" lists the cohort named after \"Aktive Kohorte: \" in the header, starting with \"Gefilterte Kohorte\", marked \"Basis-Kohorte (fest)\"; When I close the drawer with \"Alle Patienten\" selected; the legend lists the \"Gefilterte Kohorte\" entry and \"Alle Patienten\" with their patient counts; after opening the tab \"Verläufe\" the legend still lists both cohorts."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Gefilterte, nicht gespeicherte Kohorte lässt sich vergleichen", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Gefilterte, nicht gespeicherte Kohorte lässt sich vergleichen"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given in \"Kohortenbildung\" I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "And I have opened the cohort analysis for this filter"
+        - "And the tab \"Aggregiert\" is open"
+        - "When I click \"Kohorten vergleichen\""
+      expect: "Then the drawer \"Kohorten vergleichen\" lists the cohort named after \"Aktive Kohorte: \" in the header, starting with \"Gefilterte Kohorte\", marked \"Basis-Kohorte (fest)\" When I close the drawer with \"Alle Patienten\" selected Then the legend lists the \"Gefilterte Kohorte\" entry and \"Alle Patienten\" with their patient counts And after opening the tab \"Verläufe\" the legend still lists both cohorts"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-050
+    title: "Z0-P23 — Gefilterte Kohorte steht in beiden Auswahlen direkt nach Alle Patienten"
+    statement: "Gefilterte Kohorte steht in beiden Auswahlen direkt nach Alle Patienten: the drawer \"Kohorten vergleichen\" lists \"Alle Patienten\" first and the \"Gefilterte Kohorte\" entry second, before \"Alterskohorte\", \"Testkohorte\" and \"Vergleichskohorte\"; the selector \"Kohorte wählen\" lists the entries in the same order; with the UI language \"English\" both lists show \"All patients\" first and the \"Filtered cohort\" entry second; When I close the drawer with \"Alle Patienten\" selected; I choose \"Testkohorte\" in \"Kohorte wählen\"; I choose the \"Gefilterte Kohorte\" entry in \"Kohorte wählen\"; the header reads \"Aktive Kohorte: \" followed by the \"Gefilterte Kohorte\" entry; the legend lists the \"Gefilterte Kohorte\" entry and \"Alle Patienten\" with their patient counts."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Gefilterte Kohorte steht in beiden Auswahlen direkt nach Alle Patienten", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Gefilterte Kohorte steht in beiden Auswahlen direkt nach Alle Patienten"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given a saved cohort \"Alterskohorte\" also exists"
+        - "And in \"Kohortenbildung\" I have entered \"70\" in the \"Alter\" field \"Min\""
+        - "And I have opened the cohort analysis for this filter"
+        - "And the tab \"Aggregiert\" is open"
+        - "When I click \"Kohorten vergleichen\""
+      expect: "Then the drawer \"Kohorten vergleichen\" lists \"Alle Patienten\" first and the \"Gefilterte Kohorte\" entry second, before \"Alterskohorte\", \"Testkohorte\" and \"Vergleichskohorte\" And the selector \"Kohorte wählen\" lists the entries in the same order And with the UI language \"English\" both lists show \"All patients\" first and the \"Filtered cohort\" entry second When I close the drawer with \"Alle Patienten\" selected And I choose \"Testkohorte\" in \"Kohorte wählen\" And I choose the \"Gefilterte Kohorte\" entry in \"Kohorte wählen\" Then the header reads \"Aktive Kohorte: \" followed by the \"Gefilterte Kohorte\" entry And the legend lists the \"Gefilterte Kohorte\" entry and \"Alle Patienten\" with their patient counts"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-051
+    title: "Z0-P23 — Zeitachsentitel steht unterhalb des Zeitbereichsreglers"
+    statement: "Zeitachsentitel steht unterhalb des Zeitbereichsreglers: in every chart card the x-axis title \"Tag\" lies completely below the time range slider; the x-axis title \"Tag\" overlaps neither the time range slider, nor the x-axis tick labels, nor the legend; the x-axis title \"Tag\" is drawn in full inside its chart card; the same holds for the x-axis title \"Behandlung #\" after choosing \"Anzahl Behandlungen\" in \"Diagramm-Anzeige\"; the same holds when I compare \"Testkohorte\" with \"Alle Patienten\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P23 (Kohortenvergleich im Tab Aggregiert und einheitliche Abbildungen)", "acceptance/Z0/Z0-P23.feature: Scenario Zeitachsentitel steht unterhalb des Zeitbereichsreglers", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P23.spec.ts
+        name: "[Z0-P23] Zeitachsentitel steht unterhalb des Zeitbereichsreglers"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And saved cohorts \"Testkohorte\" and \"Vergleichskohorte\" exist"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "Given I open the tab \"Verläufe\" with the metric tab \"Visus\""
+      expect: "Then in every chart card the x-axis title \"Tag\" lies completely below the time range slider And the x-axis title \"Tag\" overlaps neither the time range slider, nor the x-axis tick labels, nor the legend And the x-axis title \"Tag\" is drawn in full inside its chart card And the same holds for the x-axis title \"Behandlung #\" after choosing \"Anzahl Behandlungen\" in \"Diagramm-Anzeige\" And the same holds when I compare \"Testkohorte\" with \"Alle Patienten\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-052
+    title: "Z0-P26 — Grundgesamtheit als erste Vergleichsoption"
+    statement: "Grundgesamtheit als erste Vergleichsoption: the drawer lists \"Alle Patienten\" as its first comparison option; the option \"Alle Patienten\" is selected."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P26 (Grundgesamtheit als Standardvergleich in den aggregierten Daten)", "acceptance/Z0/Z0-P26.feature: Scenario Grundgesamtheit als erste Vergleichsoption", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P26.spec.ts
+        name: "[Z0-P26] Grundgesamtheit als erste Vergleichsoption"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And the tab \"Aggregiert\" is open"
+        - "When I click \"Kohorten vergleichen\""
+      expect: "Then the drawer lists \"Alle Patienten\" as its first comparison option And the option \"Alle Patienten\" is selected"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-053
+    title: "Z0-P26 — Vergleich mit der Grundgesamtheit"
+    statement: "Vergleich mit der Grundgesamtheit: the legend lists \"Testkohorte\" and \"Alle Patienten\" with their patient counts; the diagnosis chart shows \"2\" cohorts."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P26 (Grundgesamtheit als Standardvergleich in den aggregierten Daten)", "acceptance/Z0/Z0-P26.feature: Scenario Vergleich mit der Grundgesamtheit", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P26.spec.ts
+        name: "[Z0-P26] Vergleich mit der Grundgesamtheit"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And the tab \"Aggregiert\" is open"
+        - "When I click \"Kohorten vergleichen\""
+        - "And I close the drawer"
+      expect: "Then the legend lists \"Testkohorte\" and \"Alle Patienten\" with their patient counts And the diagnosis chart shows \"2\" cohorts"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-054
+    title: "Z0-P26 — Grundgesamtheit im Vergleich nutzt die Fälle aller berechtigten Standorte"
+    statement: "Grundgesamtheit im Vergleich nutzt die Fälle aller berechtigten Standorte: the patient count of \"Alle Patienten\" equals the patient count shown for \"Alle Patienten\" in the \"Einzelfallansicht\" selector \"Vergleichskohorte wählen\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P26 (Grundgesamtheit als Standardvergleich in den aggregierten Daten)", "acceptance/Z0/Z0-P26.feature: Scenario Grundgesamtheit im Vergleich nutzt die Fälle aller berechtigten Standorte", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P26.spec.ts
+        name: "[Z0-P26] Grundgesamtheit im Vergleich nutzt die Fälle aller berechtigten Standorte"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And the tab \"Aggregiert\" is open"
+        - "When I compare \"Testkohorte\" with \"Alle Patienten\""
+      expect: "Then the patient count of \"Alle Patienten\" equals the patient count shown for \"Alle Patienten\" in the \"Einzelfallansicht\" selector \"Vergleichskohorte wählen\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-055
+    title: "Z0-P26 — Basis-Kohorte bleibt im Vergleich mit der Grundgesamtheit sichtbar"
+    statement: "Basis-Kohorte bleibt im Vergleich mit der Grundgesamtheit sichtbar: in the age-versus-visus chart the points of \"Testkohorte\" are drawn on top of the points of \"Alle Patienten\"; the points of \"Testkohorte\" are visible in the colour of \"Testkohorte\" in the legend."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P26 (Grundgesamtheit als Standardvergleich in den aggregierten Daten)", "acceptance/Z0/Z0-P26.feature: Scenario Basis-Kohorte bleibt im Vergleich mit der Grundgesamtheit sichtbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P26.spec.ts
+        name: "[Z0-P26] Basis-Kohorte bleibt im Vergleich mit der Grundgesamtheit sichtbar"
+    visual: true
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And the tab \"Aggregiert\" is open"
+        - "When I compare \"Testkohorte\" with \"Alle Patienten\""
+      expect: "Then in the age-versus-visus chart the points of \"Testkohorte\" are drawn on top of the points of \"Alle Patienten\" And the points of \"Testkohorte\" are visible in the colour of \"Testkohorte\" in the legend"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-056
+    title: "Z0-P26 — Basis-Kohorte bleibt nach Wechsel der Vergleichskohorte sichtbar"
+    statement: "Basis-Kohorte bleibt nach Wechsel der Vergleichskohorte sichtbar: in the chart \"Alter vs. Visus nach Kohorte\" the series \"Testkohorte\" is drawn on top of the series \"Alle Patienten\"."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P26 (Grundgesamtheit als Standardvergleich in den aggregierten Daten)", "acceptance/Z0/Z0-P26.feature: Scenario Basis-Kohorte bleibt nach Wechsel der Vergleichskohorte sichtbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P26.spec.ts
+        name: "[Z0-P26] Basis-Kohorte bleibt nach Wechsel der Vergleichskohorte sichtbar"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And the tab \"Aggregiert\" is open"
+        - "Given a saved cohort \"Vergleichskohorte\" exists"
+        - "When I compare \"Testkohorte\" with \"Vergleichskohorte\""
+        - "And I tick \"Alle Patienten\" in the comparison panel"
+        - "And I untick \"Vergleichskohorte\" in the comparison panel"
+      expect: "Then in the chart \"Alter vs. Visus nach Kohorte\" the series \"Testkohorte\" is drawn on top of the series \"Alle Patienten\""
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+
+  - id: UIR-AGG-057
+    title: "Z0-P26 — Punkte mehrerer Kohorten bleiben im Vergleich sichtbar"
+    statement: "Punkte mehrerer Kohorten bleiben im Vergleich sichtbar: in the chart \"Alter vs. Visus nach Kohorte\" each point of \"Testkohorte\" lies inside a larger point of \"Alle Patienten\" at the same position; the visible ring of that larger point has the colour of \"Alle Patienten\" in the legend."
+    status: implemented
+    sources: ["UseAVibe Z0 Z0-P26 (Grundgesamtheit als Standardvergleich in den aggregierten Daten)", "acceptance/Z0/Z0-P26.feature: Scenario Punkte mehrerer Kohorten bleiben im Vergleich sichtbar", "accepted Z0 round 3 (1.21.2)"]
+    tests: []
+    e2e:
+      - file: tests/acceptance/Z0/Z0-P26.spec.ts
+        name: "[Z0-P26] Punkte mehrerer Kohorten bleiben im Vergleich sichtbar"
+    browser:
+      route: "/analysis"
+      steps:
+        - "Given I am logged in as \"klinikleitung\""
+        - "And a saved cohort \"Testkohorte\" exists"
+        - "And I open the cohort analysis for \"Testkohorte\""
+        - "And the tab \"Aggregiert\" is open"
+        - "When I compare \"Testkohorte\" with \"Alle Patienten\""
+      expect: "Then in the chart \"Alter vs. Visus nach Kohorte\" each point of \"Testkohorte\" lies inside a larger point of \"Alle Patienten\" at the same position And the visible ring of that larger point has the colour of \"Alle Patienten\" in the legend"
+    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
