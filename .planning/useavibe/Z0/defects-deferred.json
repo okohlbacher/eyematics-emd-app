@@ -22,5 +22,11 @@
     "reason": "Nr. 2 TOTP-Deaktivierung mit falschem Code: zurückgestellt (Testleitung 2026-12-10)",
     "by": "NF",
     "at": "2026-12-10T09:04:13Z"
+  },
+  {
+    "id": "Z0-R2-D3",
+    "reason": "Nr. 3 Protokoll-Labels 'Sonstige Aktion': zurückgestellt (Testleitung 2026-12-10)",
+    "by": "NF",
+    "at": "2026-12-10T09:04:13Z"
   }
 ]
