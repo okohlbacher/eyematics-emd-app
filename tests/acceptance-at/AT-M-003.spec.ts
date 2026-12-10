@@ -7,6 +7,7 @@
 import type { Locator, Page } from '@playwright/test';
 
 import { expect, test } from '../acceptance/fixtures';
+import { waitForStableRects } from './helpers';
 
 const DARK_BG_MAX = 0.15;
 const LIGHT_TEXT_MIN = 0.3;
@@ -126,6 +127,9 @@ test('[AT-M-003] Keine hellen Flächen in der Fallansicht', async ({ page, login
   for (let i = 0; i < n; i++) {
     const wrapper = charts.nth(i);
     await wrapper.scrollIntoViewIfNeeded();
+    await expect(wrapper.locator('svg.recharts-surface').first(), `chart ${i}: chart surface`).toBeVisible();
+    await waitForStableRects(wrapper.locator('svg.recharts-surface').first());
+    await waitForStableRects(wrapper.locator('.recharts-scatter-symbol, .recharts-bar-rectangle, .recharts-dot, .recharts-line-dot, .recharts-line-dots circle')); // Recharts mark animation finished
     const box = await wrapper.locator('svg.recharts-surface').first().boundingBox();
     expect(box, `chart ${i}: bounding box`).not.toBeNull();
     const marks = await wrapper
@@ -144,9 +148,15 @@ test('[AT-M-003] Keine hellen Flächen in der Fallansicht', async ({ page, login
     for (const pt of points) {
       if (tooltipSeen && cursorSeen) break;
       await page.mouse.move(pt.x, pt.y);
-      await page.waitForTimeout(150);
       const tip = wrapper.locator('.recharts-tooltip-wrapper > *');
-      if ((await tip.count()) > 0 && (await tip.first().isVisible())) {
+      const tipShown = async () => (await tip.count()) > 0 && (await tip.first().isVisible());
+      // Wait (bounded) for what is still missing: the tooltip box or the hover cursor; no fixed wait.
+      await expect
+        .poll(async () => (!tooltipSeen && (await tipShown()))
+          || (!cursorSeen && (await wrapper.locator('.recharts-tooltip-cursor').count()) > 0), { timeout: 1_000 })
+        .toBe(true)
+        .catch(() => undefined);
+      if (await tipShown()) {
         tooltipSeen = true;
         await expectDarkWithLightText(tip.first(), `chart ${i}: tooltip box`);
       }

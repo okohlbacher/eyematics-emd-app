@@ -25,7 +25,9 @@
 import type { APIRequestContext, Locator, Page } from '@playwright/test';
 
 import { extractPatientCases } from '../../../shared/patientCases';
-import { apiToken, bearer, cohortCount, filterGroup, localBundles } from '../../acceptance-at/helpers';
+import {
+  apiToken, bearer, cohortCount, filterGroup, hoverUntilTooltip, localBundles, waitForStableRects,
+} from '../../acceptance-at/helpers';
 import { expect, test } from '../fixtures';
 
 const COHORTS = {
@@ -202,11 +204,17 @@ async function expectTooltipFormat(page: Page, heading: RegExp): Promise<Locator
 }
 
 async function hoverPlotCentre(chart: Locator): Promise<void> {
+  const page = chart.page();
   const grid = chart.locator('.recharts-cartesian-grid').first();
   await expect(grid).toBeVisible();
-  const box = (await grid.boundingBox())!;
-  await chart.page().mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.5);
-  await chart.page().mouse.move(box.x + box.width * 0.35, box.y + box.height * 0.5);
+  await waitForStableRects(chart.locator('.recharts-cartesian-grid, .recharts-line-curve, .recharts-area-area'));
+  await expect(async () => {
+    const box = (await grid.boundingBox())!;
+    await page.mouse.move(0, 0);
+    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.5);
+    await page.mouse.move(box.x + box.width * 0.35, box.y + box.height * 0.5);
+    await expect(page.getByTestId('chart-tooltip').filter({ visible: true }).first()).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 10_000 });
 }
 
 // --- Round-1 findings (Z0-R1-F1, F2, F4, F5, F7, F8, F9, F10; PLAN Q55–Q58) -------------------------------------------
@@ -412,7 +420,7 @@ test('[Z0-P23] Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfall
   const ageVisus = aggregatePanel(page).getByTestId('age-visus-chart');
   const point = ageVisus.locator('.recharts-scatter-symbol').first();
   await expect(point).toBeVisible();
-  await point.hover({ force: true });
+  await hoverUntilTooltip(page, point, ageVisus.locator('.recharts-scatter-symbol'));
   // x axis = age.
   await expectTooltipFormat(page, /^Alter: \d+ J\.$/);
 
@@ -426,9 +434,10 @@ test('[Z0-P23] Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfall
 
   await openCaseOfTestkohorte(page);
   // A visus point = a dot of the measured Visus curve (case-view Visus colour).
-  const visusPoint = page.getByTestId('visus-crt-chart').locator('circle[r="4"][fill="#10b981"]').first();
+  const visusPoints = page.getByTestId('visus-crt-chart').locator('circle[r="4"][fill="#10b981"]');
+  const visusPoint = visusPoints.first();
   await expect(visusPoint).toBeVisible();
-  await visusPoint.hover({ force: true });
+  await hoverUntilTooltip(page, visusPoint, visusPoints);
   // x axis = calendar date (the cohort reference is off).
   await expectTooltipFormat(page, /^\d{1,2}\.\d{1,2}\.\d{4}$/);
 });
@@ -847,10 +856,10 @@ test('[Z0-P23] Einheitliches Zahlenformat in Aggregiert, Verläufe und Einzelfal
 
   const hoverAgeVisus = async () => {
     const chart = aggregatePanel(page).getByTestId('age-visus-chart');
-    const point = chart.locator('.recharts-scatter-symbol').first();
+    const symbols = chart.locator('.recharts-scatter-symbol');
+    const point = symbols.first();
     await expect(point).toBeVisible();
-    await page.mouse.move(0, 0);
-    await point.hover({ force: true });
+    await hoverUntilTooltip(page, point, symbols); // after the mark animation (re-runs after a language switch)
     return chart;
   };
   await openTab(page, 'Aggregiert');
@@ -877,8 +886,7 @@ test('[Z0-P23] Einheitliches Zahlenformat in Aggregiert, Verläufe und Einzelfal
   const hoverVisusPoint = async () => {
     const p = caseChart.locator('circle[r="4"][fill="#10b981"]').first();
     await expect(p).toBeVisible();
-    await page.mouse.move(0, 0);
-    await p.hover({ force: true });
+    await hoverUntilTooltip(page, p, caseChart.locator('circle[r="4"][fill="#10b981"]'));
   };
   await hoverVisusPoint();
   expectDecimalSeparator(
@@ -1270,8 +1278,7 @@ test('[Z0-P23] Z0-R1-F10 Englischer Mouseover im Alter-vs-Visus-Diagramm ohne de
   await switchLanguage(page, 'English');
   const point = aggregatePanel(page).getByTestId('age-visus-chart').locator('.recharts-scatter-symbol').first();
   await expect(point).toBeVisible();
-  await page.mouse.move(0, 0);
-  await point.hover({ force: true });
+  await hoverUntilTooltip(page, point, aggregatePanel(page).getByTestId('age-visus-chart').locator('.recharts-scatter-symbol'));
   await expectTooltipFormat(page, /^Age: \d+ yr$/);
   const ticks = await tickLabels(aggregatePanel(page).getByTestId('age-visus-chart'), 'x');
   for (const l of ticks) expect(l, `English age tick "${l}" has no German unit`).not.toMatch(/J\./);

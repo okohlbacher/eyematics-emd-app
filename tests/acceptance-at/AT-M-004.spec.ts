@@ -9,6 +9,7 @@
 import type { Locator, Page } from '@playwright/test';
 
 import { expect, test } from '../acceptance/fixtures';
+import { waitForStableRects } from './helpers';
 
 test.describe.configure({ timeout: 120_000 });
 
@@ -155,6 +156,8 @@ async function expectDarkChart(page: Page, wrapper: Locator, what: string) {
   expect(ticks.length, `${what}: tick labels`).toBeGreaterThan(0);
   for (const tk of ticks) expect(tk.lum, `${what}: tick label ${tk.c} is light`).toBeGreaterThanOrEqual(LIGHT_TEXT_MIN);
 
+  await waitForStableRects(surface);
+  await waitForStableRects(wrapper.locator('.recharts-bar-rectangle')); // Recharts bar animation finished
   const box = await surface.boundingBox();
   expect(box, `${what}: bounding box`).not.toBeNull();
   const marks = await wrapper.locator('.recharts-bar-rectangle').evaluateAll((els) => els
@@ -169,9 +172,12 @@ async function expectDarkChart(page: Page, wrapper: Locator, what: string) {
   let tooltipSeen = false;
   for (const pt of points) {
     await page.mouse.move(pt.x, pt.y);
-    await page.waitForTimeout(150);
     const tip = wrapper.locator('.recharts-tooltip-wrapper > *');
-    if ((await tip.count()) > 0 && (await tip.first().isVisible())) {
+    const shown = await expect
+      .poll(async () => (await tip.count()) > 0 && (await tip.first().isVisible()), { timeout: 1_000 })
+      .toBe(true)
+      .then(() => true, () => false);
+    if (shown) {
       tooltipSeen = true;
       await expectDarkWithLightText(tip.first(), `${what}: tooltip box`);
       for (const line of await tip.first().locator('div').all()) {

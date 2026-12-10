@@ -84,3 +84,32 @@ export async function saveCohort(page: Page, name: string): Promise<void> {
   await page.getByRole('button', { name: 'Kohorte speichern' }).click();
   await expect(page.locator('#cohort-name-input')).toHaveValue('');
 }
+
+/** Waits until the bounding boxes of all matches stop moving (Recharts animates marks on mount and on re-render). */
+export async function waitForStableRects(target: Locator): Promise<void> {
+  let prev = '';
+  await expect.poll(async () => {
+    const cur = JSON.stringify(await target.evaluateAll((els) => els.map((e) => {
+      const r = e.getBoundingClientRect();
+      return [r.x, r.y, r.width, r.height];
+    })));
+    const stable = cur === prev;
+    prev = cur;
+    return stable;
+  }, { intervals: [150], timeout: 10_000 }).toBe(true);
+}
+
+/**
+ * Hovers `target` (a Recharts mark) until the shared chart tooltip box (data-testid "chart-tooltip") is visible:
+ * waits for the target and for the end of the mark animation of `marks` first, then re-hovers from outside the chart
+ * until the tooltip shows (no fixed waits).
+ */
+export async function hoverUntilTooltip(page: Page, target: Locator, marks: Locator = target): Promise<void> {
+  await expect(target).toBeVisible();
+  await waitForStableRects(marks);
+  await expect(async () => {
+    await page.mouse.move(0, 0);
+    await target.hover({ force: true });
+    await expect(page.getByTestId('chart-tooltip').filter({ visible: true }).first()).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 10_000 });
+}
