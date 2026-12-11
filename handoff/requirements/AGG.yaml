@@ -307,11 +307,7 @@ requirements:
       - "src/services/terminology.ts:38-56 — seed fullText e.g. 'Altersbedingte Makuladegeneration (267718000)'; unresolved codes fall back to the raw code"
       - "src/i18n/translations.ts:225-227 — diagnosisDistribution, diagnosisHoverHint, diagnosisLegendAriaLabel"
     tests: []
-    e2e:
-      - file: tests/acceptance-at/AT-M-015.spec.ts
-        name: "[AT-M-015] Einzelansicht zeigt Balken statt Kreis"
-      - file: tests/acceptance-at/AT-M-015.spec.ts
-        name: "[AT-M-015] Tooltip mit vollem Namen und Fallzahl"
+    e2e: []
     browser:
       route: "/analysis?tab=aggregate"
       steps:
@@ -416,9 +412,7 @@ requirements:
         - "Open /analysis?cohorts=<id1>,<id2>&tab=aggregate."
         - "Inspect the legend row at the top of the tab panel and the two cards below."
       expect: "The button sits at the rightmost header position as on Verläufe; after choosing two cohorts the legend lists both with colour squares; all five charts show one series per cohort in the Verläufe cohort colours (dark palette in dark mode)."
-    e2e:
-      - file: tests/acceptance-at/AT-M-015.spec.ts
-        name: "[AT-M-015] Vergleichsansicht zeigt Balken statt Kreisen"
+    e2e: []
     notes: "Amended 2026-12-11 (AT-M-015, not yet implemented): the per-cohort diagnosis pies become grouped horizontal bars. Rewritten for Z0-P23. Capped at 4 cohorts, unknown ids dropped, ?cohort= primary prepended if missing. Centre chips also narrow each compared cohort. The legend count is cases.length (equal to patients, one case per patient; observed in P23)."
   - id: UIR-AGG-017
     title: "Aggregiert and Verläufe share the same cohort"
@@ -504,9 +498,7 @@ requirements:
     tests:
       - file: tests/terminology.test.ts
         name: "SNOMED 312903003 — DME (label + fullText, de + en)"
-    e2e:
-      - file: tests/acceptance-at/AT-M-015.spec.ts
-        name: "[AT-M-015] Sprache folgt der Oberfläche"
+    e2e: []
     browser:
       route: "/analysis?tab=aggregate"
       steps:
