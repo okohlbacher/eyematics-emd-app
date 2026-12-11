@@ -142,5 +142,11 @@
     "reason": "AT-KOH-001-02 passed in rounds 2 and 3 (T1); AT-M-013 withdrawn",
     "by": "NF",
     "at": "2026-12-10T15:14:32Z"
+  },
+  {
+    "id": "Z0-R4-D1",
+    "reason": "Nr. 1 Login-Sperre nach 5 Fehlversuchen: zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D1)",
+    "by": "NF",
+    "at": "2026-12-11T18:37:44Z"
   }
 ]
