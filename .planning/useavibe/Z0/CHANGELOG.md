@@ -1,6 +1,6 @@
 # Changelog Z0 (generated from commit trailers — do not edit)
 
-Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-10T09:03:36Z
+Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-11T12:36:47Z
 
 ## Z0-P01
 
@@ -186,3 +186,42 @@ Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-10T09:03:
 - Acceptance rounds with findings (round numbers): 2
 
 ## Defect track (not study work: not in PL07/PL09; non-method changes, ZA02)
+
+- AT-M-001: commits f77015b304 · source Z0-R3-D5
+- AT-M-002: commits 1da9419f41 · source Z0-R3-D6
+- AT-M-003: commits 1b82979c10 · source Z0-R3-D8
+- AT-M-004: commits e9fd4e5d16 · source Z0-R3-D9
+- AT-M-005: commits 480691e78e · source Z0-R3-D10
+- AT-M-006: commits 9b869108c3 · source Z0-R3-D11
+- AT-M-007: commits ea8083a5e8 · source Z0-R3-D12
+- AT-M-008: commits e9e58bb202 · source Z0-R3-D13
+- AT-M-009: commits a7d9b0b5dd · source Z0-R3-D16
+- AT-M-010: commits 98dc30a684 · source Z0-R3-D17
+- AT-M-011: commits 1fdfe01458 · source Z0-R3-D19
+- AT-M-014: commits c95660dcf9 · source Z0-R3-D10
+- AT-M-016: commits f962c55e2b · source —
+- AT-M-015: commits 7f45f4fccd · source —
+- Z0-R2-D1: deferred — Nr. 1 Login-Sperre nach 5 Fehlversuchen: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D1: deferred — Nr. 1 Login-Sperre nach 5 Fehlversuchen: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R2-D2: deferred — Nr. 2 TOTP-Deaktivierung mit falschem Code: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D2: deferred — Nr. 2 TOTP-Deaktivierung mit falschem Code: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R2-D3: deferred — Nr. 3 Protokoll-Labels 'Sonstige Aktion': zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D3: deferred — Nr. 3 Protokoll-Labels 'Sonstige Aktion': zurückgestellt (Testleitung 2026-12-10)
+- Z0-R2-D4: deferred — Nr. 4 Abmelden beendet Server-Sitzung nicht: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D4: deferred — Nr. 4 Abmelden beendet Server-Sitzung nicht: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R1-D3: deferred — Nr. 7 Issue-Export Screenshots: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R2-D9: deferred — Nr. 7 Issue-Export Screenshots: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D7: deferred — Nr. 7 Issue-Export Screenshots: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R2-D5: deferred — Nr. 14 Visus-Annotation alter Schwellentext: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D14: deferred — Nr. 14 Visus-Annotation alter Schwellentext: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R2-D18: deferred — Nr. 15 'Alle sichtbaren als bestätigt' ohne Wert: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D15: deferred — Nr. 15 'Alle sichtbaren als bestätigt' ohne Wert: zurückgestellt (Testleitung 2026-12-10)
+- Z0-R1-D10: deferred — Nr. 18 Zeitraum-/IOD-Filter: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10)
+- Z0-R2-D14: deferred — Nr. 18 Zeitraum-/IOD-Filter: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D18: deferred — Nr. 18 Zeitraum-/IOD-Filter: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10)
+- Z0-R1-D12: deferred — Nr. 20 Sub-Kohorten-Hierarchie: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10)
+- Z0-R2-D16: deferred — Nr. 20 Sub-Kohorten-Hierarchie: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10)
+- Z0-R3-D20: deferred — Nr. 20 Sub-Kohorten-Hierarchie: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10)
+- Z0-R1-D1: deferred — Nr. 21 OTP-Schritt (nur R1): zurückgestellt (Testleitung 2026-12-10)
+- Z0-R1-D8: deferred — AT-FALL-004-01 passed in rounds 2 and 3 (T1); 'Visus Ø' is the cohort mean by Z0-P23 Q31 (UIR-CASE registry); AT-M-012 withdrawn
+- Z0-R1-D9: deferred — AT-KOH-001-02 passed in rounds 2 and 3 (T1); AT-M-013 withdrawn
