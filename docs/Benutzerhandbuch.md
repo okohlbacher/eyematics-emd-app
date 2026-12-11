@@ -130,14 +130,16 @@ Navigieren Sie über die Seitenleiste zu **Analyse** oder über den Button in de
 | Diagramm | Beschreibung |
 |----------|--------------|
 | **Zentrumsverteilung** | Balkendiagramm: Anzahl Fälle pro Zentrum |
-| **Diagnoseverteilung** | Kuchendiagramm mit Diagnoseanteilen. Fahren Sie mit der Maus über die Kuchenstücke, um die vollständige Diagnosebezeichnung (inkl. SNOMED-Code) zu sehen. |
+| **Diagnoseverteilung** | Horizontales Balkendiagramm: ein Balken je Diagnose, Diagnosenamen an der Achse; daneben eine Legende mit Kurzname, Anzahl und vollständigem Namen. Fahren Sie mit der Maus über einen Balken, um die vollständige Diagnosebezeichnung (inkl. Code) und „Fälle: N" zu sehen. In der Vergleichsansicht („Kohorten vergleichen") zeigt das Diagramm je Diagnose einen Balken pro Kohorte in der Kohortenfarbe; der Tooltip nennt den vollständigen Namen und je Kohorte „<Kohorte> – Fälle: N". |
 | **Visus-Trend** | Liniendiagramm: Mittlerer Visus im Zeitverlauf (Quartale) |
 | **CRT-Verteilung** | Histogramm: Verteilung der CRT-Werte in Bereiche |
 | **Alter vs. Visus** | Streudiagramm: Zusammenhang zwischen Patientenalter und letztem Visuswert |
 
 ### 5.2 Kritische Werte
 
-Unterhalb des Titels wird die Anzahl der Fälle mit kritischen Werten (CRT > 400 µm) angezeigt.
+Unterhalb des Titels zeigt der rote Button **„N Fälle mit kritischen Werten"** die Anzahl der kritischen Fälle der Kohorte. Ein Fall ist kritisch, wenn mindestens eine Messung einen CRT über, einen Visus unter oder einen IOD über dem jeweiligen Schwellenwert aus **Einstellungen → Klinische Schwellenwerte** hat (jede Metrik allein genügt).
+
+Ein Klick auf den Button öffnet die Liste **„Fälle mit kritischen Werten"**. Jeder Eintrag nennt das Pseudonym und die Aufschlüsselung je Metrik (z. B. „2× CRT > 400 µm", „1× IOD > 21 mmHg"; nur Metriken mit mindestens einer Überschreitung) sowie den Button **„Vollständige Fallansicht"**. Die Liste ist nach der Anzahl kritischer Messungen absteigend sortiert, bei Gleichstand nach Pseudonym.
 
 ---
 
@@ -382,7 +384,7 @@ Der EMD unterstützt Deutsch und Englisch. Die Sprache kann über das Sprachmen�
 
 | Aktion | Tipp |
 |--------|------|
-| Diagnose-Details | Fahren Sie mit der Maus über ICD-10 Codes oder Kuchenstücke im Diagnosediagramm |
+| Diagnose-Details | Fahren Sie mit der Maus über ICD-10 Codes oder die Balken im Diagramm „Diagnoseverteilung" |
 | OCT-Navigation | Klicken Sie auf das Kamera-Icon in der Timeline, um zur OCT-Aufnahme zu springen |
 | Datum hervorheben | Klicken Sie auf ein Visus-/CRT-Icon in der Timeline, um das Datum im Diagramm zu markieren |
 | Daten filtern | Nutzen Sie mehrere Filter gleichzeitig für präzisere Kohorten |
