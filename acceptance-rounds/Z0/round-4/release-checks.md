@@ -52,5 +52,8 @@ Container and volume: removed by the operator afterwards (step c, 13:59:34; see 
 
 ## Deploy smoke check (O-19)
 
-Not yet run for round 4 — after deploying `EMD-accept` (DEPLOYMENT.md step 4):
-`node scripts/useavibe/deploy-smoke.mjs <acceptance URL> --version 1.21.3 --out acceptance-rounds/Z0/round-4/deploy-smoke.md`.
+Run by the operator from the workstation against the acceptance instance `https://emd-dev.ukaachen.de`
+(2026-12-11T13:06:38Z, `--version 1.21.3`): **10/10 passed** (UIR-DEPLOY-004, -006, -007, -008, -010, -013, -015,
+-016, -017, -021). Report: `deploy-smoke.md` (this directory). HTTP-observable parts only; the "still manual" column,
+UIR-DEPLOY-011 (cookies), the host-level entries (018–020, 022–024) and the visual entries (009, 014) stay in the
+checklist. The running digest (DEPLOYMENT.md step 3) is not covered by this check.
