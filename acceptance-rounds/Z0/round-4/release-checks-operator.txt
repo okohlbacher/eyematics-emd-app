@@ -1,0 +1,24 @@
+== step a: start 1.21.2 (sha256:d63535a327fe00b5bcecb7a56cdddbbed8d9323f12a251bf2a9948a5f1ada81c) on fresh volume emd-release-vol, 127.0.0.1:3312
+a6ea73d7080b3666d9641ab0458ce5fefac678e0e3639bfe89d85f5437f55de5
+2026-12-11 13:55:35 CET healthz {"status":"ok","version":"1.21.2"}
+== step b: replace by 1.21.3 (sha256:770512b08196b1aba729ac25102f61d9c11490b14877ccbc7d01ca71a054a529) on the same volume
+emd-release
+emd-release
+0d875af04c3c42180b1e3251e6126a0b0cc9ea134c719697d40ed49b83ebe3f3
+2026-12-11 13:58:09 CET healthz {"status":"ok","version":"1.21.3"}
+-- docker ps
+emd-release ghcr.io/okohlbacher/eyematics-emd-app Up Less than a second (health: starting)
+-- UIR-DEPLOY-021 step 2: image label
+13:58:09 label=1.21.3
+-- UIR-DEPLOY-001 steps 1-2 (anonymous, no GHCR login)
+token-ok
+200 sha256:770512b08196b1aba729ac25102f61d9c11490b14877ccbc7d01ca71a054a529
+{"mediaType":"application/vnd.oci.image.index.v1+json","platforms":[{"architecture":"amd64","os":"linux"},{"architecture":"arm64","os":"linux"}]}
+-- channel check (O-37)
+1.21.3 200 sha256:770512b08196b1aba729ac25102f61d9c11490b14877ccbc7d01ca71a054a529
+dev 200 sha256:770512b08196b1aba729ac25102f61d9c11490b14877ccbc7d01ca71a054a529
+latest 200 sha256:06f1c85606d58e5c93503187d995807ef84f40bd1716b756fd8ee9bbdebd5631
+== step c: clean up
+emd-release
+emd-release-vol
+2026-12-11 13:59:34 CET removed
