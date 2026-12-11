@@ -218,12 +218,12 @@ requirements:
     notes: "<n> is the panel's own patient count (patients with a measurement for that eye), not the cohort size."
   - id: UIR-TRAJ-010
     title: "Settings drawer offers axis, Y-mode, layer and grid controls"
-    statement: "The settings drawer (Visus/CRT) offers X-axis radios \"Tage seit Baseline\"/\"Anzahl Behandlungen\", Y radios absolute/Δ/Δ %, checkboxes for the four layers, a checkbox \"Fälle mit kritischen Werten hervorheben\" (default off; draws every measurement of each critical case as a red line with points and a legend entry \"Fälle mit kritischen Werten\", also in compare mode; kept for the session, reset by \"Zurücksetzen\"; Z0-P12, Q11) and a grid slider 20–300; with X \"Anzahl Behandlungen\" the slider is disabled and a hint says the grid is fixed to whole treatment counts (Z0-P08, Q8)."
+    statement: "The settings drawer (Visus/CRT) offers X-axis radios \"Tage seit Baseline\"/\"Anzahl Behandlungen\", Y radios absolute/Δ/Δ %, checkboxes for the four layers, a checkbox \"Fälle mit kritischen Werten hervorheben\" (default off; draws every measurement of each critical case — CRT, Visus or IOD beyond its threshold, the same definition and count as \"N Fälle mit kritischen Werten\", UIR-AGG-007, AT-M-016 — as a red line with points and a legend entry \"Fälle mit kritischen Werten\", also in compare mode; kept for the session, reset by \"Zurücksetzen\"; Z0-P12, Q11) and a grid slider 20–300; with X \"Anzahl Behandlungen\" the slider is disabled and a hint says the grid is fixed to whole treatment counts (Z0-P08, Q8)."
     status: implemented
     sources: ["spec: EMDREQ-ANL-002 / N02.08", "code: src/components/outcomes/OutcomesSettingsDrawer.tsx:124-239"]
     evidence:
       - "src/components/outcomes/OutcomesSettingsDrawer.tsx:124-154 — X-axis radios with aria-labels; 157-173 Y radios absolute/delta/delta_percent (CRT-specific labels via yMetricKey 40-50); 176-204 four layer checkboxes; 223-239 range min 20 max 300 step 10 with '{n} Stützstellen'; 235-236 disabled in treatments mode, aria-describedby outcomes-grid-hint; 239-242 hint outcomesGridFixedTreatments instead of the caption"
-      - "src/components/outcomes/OutcomesSettingsDrawer.tsx:208-221 — checkbox outcomesHighlightCritical; OutcomesView.tsx:60-67 critical pseudonyms via shared/criticalCases.ts with CRITICAL_CRT_THRESHOLD() (UIR-AGG-008); trajectoryTraces.ts:59-68 criticalSeriesOf; OutcomesPanel.tsx:185,643,655 CRITICAL_HIGHLIGHT colour, stroke and point radius (palette.ts)"
+      - "src/components/outcomes/OutcomesSettingsDrawer.tsx:208-221 — checkbox outcomesHighlightCritical; OutcomesView.tsx:60-67 critical pseudonyms via shared/criticalCases.ts with CRITICAL_CRT_THRESHOLD() (UIR-AGG-008; CRT only until the AT-M-016 fix); trajectoryTraces.ts:59-68 criticalSeriesOf; OutcomesPanel.tsx:185,643,655 CRITICAL_HIGHLIGHT colour, stroke and point radius (palette.ts)"
       - "src/i18n/translations.ts:888-889 — DE 'Fälle mit kritischen Werten hervorheben', legend 'Fälle mit kritischen Werten'"
       - "shared/cohortTrajectory.ts:198 — buildGrid(…, axisMode): treatments → every integer from ceil(min) to floor(max), gridPoints ignored (client and server)"
       - "src/i18n/translations.ts:887 — DE 'Bei „Anzahl Behandlungen“ ist das Raster auf ganze Behandlungszahlen festgelegt.'"
@@ -243,7 +243,10 @@ requirements:
         - "Select \"Δ % (prozentuale Änderung)\"."
         - "Drag the slider fully left, then fully right."
       expect: "Sections \"X-Achse\" (radios \"Tage seit Baseline\", \"Anzahl Behandlungen\"), \"Y-Metrik\" (\"Absolut (logMAR)\", \"Δ (Differenz zur Baseline)\", \"Δ % (prozentuale Änderung)\"), \"Anzeigeebenen\" (checkboxes \"Median\", \"Individuelle Kurven\", \"Streupunkte\", \"Streuband (IQR)\"), \"Interpolationsraster\" slider. Step 3: panel y-axis title becomes 'Visus-Veränderung zum Ausgangswert (%)'. Step 4: caption reads '20 Stützstellen' then '300 Stützstellen'."
-    notes: "The grid slider range and the Y radios are not covered by any test. On the CRT metric the Y radios read 'Absolut (µm)', 'Δ (µm zur Baseline)', 'Δ % (prozentuale Änderung)'."
+    e2e:
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Hervorhebung in Verläufe nutzt dieselbe Definition"
+    notes: "Amended 2026-12-11 (AT-M-016, not yet implemented): the highlight follows the CRT/Visus/IOD definition. The grid slider range and the Y radios are not covered by any test. On the CRT metric the Y radios read 'Absolut (µm)', 'Δ (µm zur Baseline)', 'Δ % (prozentuale Änderung)'."
   - id: UIR-TRAJ-011
     title: "Settings drawer focuses first radio on open and closes on Escape"
     statement: "The settings drawer moves focus to the first X-axis radio when opened and closes on Escape."
@@ -1800,13 +1803,15 @@ requirements:
 
   - id: UIR-TRAJ-081
     title: "Z0-P12 — Kritische Fälle werden hervorgehoben"
-    statement: "Kritische Fälle werden hervorgehoben: the chart shows as many highlighted per-patient curves as the number before \"Fälle mit kritischen Werten (CRT > 400 µm)\"; the legend contains \"Fälle mit kritischen Werten\"."
+    statement: "Kritische Fälle werden hervorgehoben: the chart shows as many highlighted per-patient curves as the number before \"Fälle mit kritischen Werten\" (since AT-M-016: critical by CRT, Visus or IOD, label without \"(CRT > 400 µm)\"); the legend contains \"Fälle mit kritischen Werten\"."
     status: implemented
-    sources: ["UseAVibe Z0 Z0-P12 (Fälle mit kritischen Werten in den Verläufen hervorheben)", "acceptance/Z0/Z0-P12.feature: Scenario Kritische Fälle werden hervorgehoben", "accepted Z0 round 3 (1.21.2)"]
+    sources: ["UseAVibe Z0 Z0-P12 (Fälle mit kritischen Werten in den Verläufen hervorheben)", "acceptance/Z0/Z0-P12.feature: Scenario Kritische Fälle werden hervorgehoben", "accepted Z0 round 3 (1.21.2)", "UseAVibe Z0 AT-M-016: same definition and count as the header button, test lead NF 2026-12-11"]
     tests: []
     e2e:
       - file: tests/acceptance/Z0/Z0-P12.spec.ts
         name: "[Z0-P12] Kritische Fälle werden hervorgehoben"
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Hervorhebung in Verläufe nutzt dieselbe Definition"
     browser:
       route: "/analysis"
       steps:
@@ -1816,14 +1821,14 @@ requirements:
         - "And I open the tab \"Verläufe\""
         - "And I open the metric tab \"CRT\""
         - "When I tick \"Fälle mit kritischen Werten hervorheben\" in \"Diagramm-Anzeige\""
-      expect: "Then the chart shows as many highlighted per-patient curves as the number before \"Fälle mit kritischen Werten (CRT > 400 µm)\" And the legend contains \"Fälle mit kritischen Werten\""
-    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+      expect: "Then the chart shows as many highlighted per-patient curves as the number before \"Fälle mit kritischen Werten\" And the legend contains \"Fälle mit kritischen Werten\" And the curve of \"EM-UKA-0002\" (critical only by IOD) is highlighted"
+    notes: "Amended 2026-12-11 (AT-M-016, not yet implemented): the frozen Z0-P12 scenario quotes \"(CRT > 400 µm)\"; the Z0-P12 e2e test reads the count from that exact label and goes red with AT-M-016 (operator decision, see AT-M-016 header). Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
 
   - id: UIR-TRAJ-082
     title: "Z0-P12 — Hervorgehobenen Fall öffnen"
-    statement: "Hervorgehobenen Fall öffnen: the \"Einzelfallansicht\" of that patient opens; its CRT chart contains a value above \"400\" µm."
+    statement: "Hervorgehobenen Fall öffnen: the \"Einzelfallansicht\" of that patient opens; the case has at least one measurement with CRT > 400 µm, Visus < 0.1 or IOD > 21 mmHg (default thresholds; since AT-M-016 not necessarily a CRT value above 400 µm)."
     status: implemented
-    sources: ["UseAVibe Z0 Z0-P12 (Fälle mit kritischen Werten in den Verläufen hervorheben)", "acceptance/Z0/Z0-P12.feature: Scenario Hervorgehobenen Fall öffnen", "accepted Z0 round 3 (1.21.2)"]
+    sources: ["UseAVibe Z0 Z0-P12 (Fälle mit kritischen Werten in den Verläufen hervorheben)", "acceptance/Z0/Z0-P12.feature: Scenario Hervorgehobenen Fall öffnen", "accepted Z0 round 3 (1.21.2)", "UseAVibe Z0 AT-M-016: critical by CRT, Visus or IOD, test lead NF 2026-12-11"]
     tests: []
     e2e:
       - file: tests/acceptance/Z0/Z0-P12.spec.ts
@@ -1838,8 +1843,8 @@ requirements:
         - "And I open the metric tab \"CRT\""
         - "Given \"Fälle mit kritischen Werten hervorheben\" is ticked"
         - "When I click a measurement point of a highlighted curve"
-      expect: "Then the \"Einzelfallansicht\" of that patient opens And its CRT chart contains a value above \"400\" µm"
-    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+      expect: "Then the \"Einzelfallansicht\" of that patient opens And the case has a measurement with CRT > 400 µm, Visus < 0.1 or IOD > 21 mmHg"
+    notes: "Amended 2026-12-11 (AT-M-016, not yet implemented): the frozen Z0-P12 scenario requires a CRT above 400 µm; the Z0-P12 e2e test opens the first uncovered highlighted point and asserts CRT > 400 µm, so it goes red when that case is critical only by Visus or IOD (operator decision, see AT-M-016 header). Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
 
   - id: UIR-TRAJ-083
     title: "Z0-P13 — Hinweis ohne Interaktion sichtbar"

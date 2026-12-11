@@ -150,9 +150,9 @@ requirements:
     notes: "German label is \"Fälle in der aktuellen Kohorte\" (EN: \"cases in current cohort\"). The cited tests assert the leading number via /^2 / and /^1 / text matches."
   - id: UIR-AGG-007
     title: "Header critical-value count opens the list of critical cases"
-    statement: "The Analyse header shows, after the case count, a red button \"N Fälle mit kritischen Werten (CRT > <Schwelle> µm)\" when at least one case of the current cohort has any CRT measurement above the critical threshold; it opens the dialog \"Fälle mit kritischen Werten\" listing those cases (pseudonym, \"Höchster CRT: <n> µm\", sorted descending) with a button \"Vollständige Fallansicht\" each; \"Zurück\" in the case view returns to the same analysis. In compare mode there is one count per cohort (\"<Kohorte>: N …\"), each opening its own cohort's list (Z0-P09, Q9, Q28, Q36)."
+    statement: "A case is critical when at least one of its measurements has CRT above, Visus below or IOD above the threshold saved under \"Klinische Schwellenwerte\" (each metric alone suffices; UIR-AGG-008). The Analyse header shows, after the case count, a red button \"N Fälle mit kritischen Werten\" (no metric in the label) when the current cohort has at least one critical case; it opens the dialog \"Fälle mit kritischen Werten\" listing those cases, each with its pseudonym, the per-metric breakdown in the form of the case-view badge (\"<n>× CRT > <Schwelle> µm\", \"<n>× Visus < <Schwelle>\", \"<n>× IOD > <Schwelle> mmHg\", only parts with n > 0) and a button \"Vollständige Fallansicht\"; entries are sorted by the total number of critical measurements descending, then by pseudonym ascending; \"Zurück\" in the case view returns to the same analysis. In compare mode there is one count per cohort (\"<Kohorte>: N …\"), each opening its own cohort's list (Z0-P09, Q9, Q28, Q36; AT-M-016)."
     status: implemented
-    sources: ["EMDREQ-ANL-004 / N02.14 (docs/Anforderungsabgleich.md: Umgesetzt)", "manual: docs/Benutzerhandbuch.md §5.2", "Z0-P09 (Q9, Q28, Q35, Q36, Q37)", "code: src/pages/AnalysisPage.tsx:341-362,478-499"]
+    sources: ["EMDREQ-ANL-004 / N02.14 (docs/Anforderungsabgleich.md: Umgesetzt)", "manual: docs/Benutzerhandbuch.md §5.2", "Z0-P09 (Q9, Q28, Q35, Q36, Q37)", "UseAVibe Z0 AT-M-016: critical = CRT, Visus or IOD; replaces the CRT-only definition, label suffix \"(CRT > <Schwelle> µm)\" and \"Höchster CRT\", test lead NF 2026-12-11", "code: src/pages/AnalysisPage.tsx:375-398,518-535"]
     evidence:
       - "src/pages/AnalysisPage.tsx:341-362 — crtThreshold = thresholds.criticalCrtUm (UIR-AGG-008); criticalLists: one per cohort in compare mode, else one for the centred cohort, via shared/criticalCases.ts criticalCasesOf (any CRT > threshold, highest CRT descending)"
       - "src/pages/AnalysisPage.tsx:478-499 — one red button per non-empty list (aria-haspopup dialog), '<Kohorte>: ' prefix in compare mode; CriticalCasesDialog for the opened list"
@@ -166,20 +166,31 @@ requirements:
         name: "[Z0-P09] compare mode: one count per cohort, each opening the list of its own cohort"
       - file: tests/acceptance/Z0/Z0-P09.test.tsx
         name: "[Z0-P09] \"Vollständige Fallansicht\" opens the case view of the entry"
+    e2e:
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Zähler nennt keine einzelne Metrik"
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Fall nur über IOD kritisch"
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Aufschlüsselung und Sortierung der Liste"
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Fallansicht öffnen und zurück"
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Vergleichsmodus mit Zähler und Liste je Kohorte"
     browser:
       route: "/analysis"
       steps:
-        - "Log in as admin and open \"Analyse\" (all centres, no filter)."
-        - "Click the red \"<N> Fälle mit kritischen Werten (CRT > 400 µm)\" button under the \"Kohortenanalyse\" heading."
-        - "Click \"Vollständige Fallansicht\" on the first entry, then \"Zurück\"."
+        - "Log in as admin and open \"Analyse\" (all centres, no filter); \"Klinische Schwellenwerte\" at 400 µm / 0.1 / 21 mmHg."
+        - "Click the red \"<N> Fälle mit kritischen Werten\" button under the \"Kohortenanalyse\" heading."
+        - "Find the entry \"EM-UKA-0002\"; click \"Vollständige Fallansicht\" on it, then \"Zurück\"."
         - "Activate a cohort comparison and re-read the header."
-      expect: "Step 2: a dialog \"Fälle mit kritischen Werten\" lists N entries, the first with the highest \"Höchster CRT\"; Escape closes it and focus returns to the button. Step 3: the case view header shows \"Pseudonym\" above that entry's pseudonym; \"Zurück\" returns to the same analysis URL. Step 4: one red count per cohort, each prefixed with the cohort name and opening that cohort's list."
-    notes: "criticalCasesOf checks ANY CRT observation of a case, whereas the Kohortenbildung CRT range filter checks only the LATEST CRT, so a cohort filtered to latest CRT ≤ 300 µm may still show a red count. The same predicate drives the Verläufe highlight (UIR-TRAJ-010, Z0-P12). Mapping these Z0-P09 tests protects them from later sessions."
+      expect: "Step 2: a dialog \"Fälle mit kritischen Werten\" lists N entries; each shows the pseudonym and its breakdown (e.g. \"2× CRT > 400 µm\"), the first has the most critical measurements; no \"Höchster CRT\"; Escape closes it and focus returns to the button. Step 3: \"EM-UKA-0002\" shows only \"1× IOD > 21 mmHg\"; the case view header shows \"Pseudonym\" above \"EM-UKA-0002\"; \"Zurück\" returns to the same analysis URL. Step 4: one red count per cohort, each prefixed with the cohort name and opening that cohort's list."
+    notes: "Amended 2026-12-11 (AT-M-016, not yet implemented): before, criticalCasesOf counted CRT only and the list showed \"Höchster CRT\". With the demo data (public/data) and default thresholds 233 of 245 cases are critical (CRT-only definition: 158), 65 of them only by IOD (e.g. EM-UKA-0002). The Z0-P09 unit tests above assert the old label and \"Höchster CRT\" values; how they are superseded is an operator decision (see AT-M-016 header). Evidence lines describe the pre-AT-M-016 code and are to be re-pointed after the fix. The predicate checks ANY observation of a case, whereas the Kohortenbildung CRT range filter checks only the LATEST CRT. The same predicate drives the Verläufe highlight (UIR-TRAJ-010). The case-view badge (UIR-CASE-009) is shown only for critical CRT or Visus, so an IOD-only case has no badge there."
   - id: UIR-AGG-008
-    title: "Critical count uses the CRT threshold from Einstellungen"
-    statement: "The Analyse critical-value count, its label, its case list and the Verläufe highlight of critical cases use the CRT threshold saved under \"Klinische Schwellenwerte\" in Einstellungen (thresholds.criticalCrtUm), so lowering the threshold increases the count after a reload."
+    title: "Critical count uses the CRT, Visus and IOD thresholds from Einstellungen"
+    statement: "The Analyse critical-value count, its case list with the per-metric breakdown and the Verläufe highlight of critical cases use the thresholds saved under \"Klinische Schwellenwerte\" in Einstellungen (thresholds.criticalCrtUm, thresholds.criticalVisus, thresholds.criticalIopMmHg), so lowering the CRT or IOD threshold or raising the Visus threshold increases the count after a reload, and the reverse decreases it (AT-M-016)."
     status: implemented
-    sources: ["EMDREQ-ANL-004 / N02.14 (docs/Anforderungsabgleich.md: Umgesetzt — claims configurable thresholds)", "uat: v1.12 CFG-03 / Q-40-1 (no per-cohort snapshot by design)", "manual: docs/Benutzerhandbuch.md §5.2", "Z0-P09 correction (Q37, NF 2026-11-20)"]
+    sources: ["EMDREQ-ANL-004 / N02.14 (docs/Anforderungsabgleich.md: Umgesetzt — claims configurable thresholds)", "uat: v1.12 CFG-03 / Q-40-1 (no per-cohort snapshot by design)", "manual: docs/Benutzerhandbuch.md §5.2", "Z0-P09 correction (Q37, NF 2026-11-20)", "UseAVibe Z0 AT-M-016: Visus and IOD thresholds added, test lead NF 2026-12-11"]
     evidence:
       - "src/pages/AnalysisPage.tsx:345 — crtThreshold = getSettings().thresholds?.criticalCrtUm ?? THRESHOLD_DEFAULTS.criticalCrtUm (same source and default as CRITICAL_CRT_THRESHOLD(); read directly because tests/AnalysisPage.test.tsx mocks config/clinicalThresholds without it); used for count, label and list (352, 359, 489)"
       - "src/components/outcomes/OutcomesView.tsx:62 — Verläufe highlight (Z0-P12) uses CRITICAL_CRT_THRESHOLD()"
@@ -189,15 +200,19 @@ requirements:
     tests:
       - file: tests/acceptance/Z0/Z0-P09.test.tsx
         name: "[Z0-P09] threshold from settings; count and list cover only the cohort, highest CRT descending"
+    e2e:
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Schwelle aus den Einstellungen"
     browser:
       route: "/analysis"
       steps:
-        - "Log in as admin, open \"Analyse\" and note the red \"N Fälle mit kritischen Werten (CRT > 400 µm)\" count."
+        - "Log in as admin, open \"Analyse\" and note the red \"N Fälle mit kritischen Werten\" count."
         - "Open \"Einstellungen\", scroll to the card \"Klinische Schwellenwerte\", set \"CRT kritischer Schwellenwert (µm)\" to 250 and click the \"Speichern\" button at the bottom of THAT card; a green banner \"Einstellungen gespeichert\" appears at the top of the page."
         - "Reload the browser, open \"Analyse\" again and read the red count and its label; open Verläufe → \"Diagramm-Anzeige\", tick \"Fälle mit kritischen Werten hervorheben\"."
         - "Restore the threshold to 400 afterwards."
-      expect: "After step 3 the count increases and the label reads \"(CRT > 250 µm)\"; more cases are highlighted red in Verläufe."
-    notes: "Implemented by Z0-P09 (9581308) with the correction e997044 (Q37): the first P09/P12 commits read crtImplausibleThresholdUm by a planning error. The unit test mocks criticalCrtUm 350 and crtImplausibleThresholdUm 400 and asserts 350. The Verläufe highlight has no test with differing thresholds (code reading only)."
+        - "Set \"IOD kritischer Schwellenwert (mmHg)\" to 30, save, reload and open the list \"Fälle mit kritischen Werten\"; restore 21 afterwards."
+      expect: "After step 3 the count does not decrease and the list entries read \"… CRT > 250 µm\"; at least as many cases are highlighted red in Verläufe. After step 5 the count is smaller, \"EM-UKA-0002\" is missing and no entry shows \"IOD >\"."
+    notes: "Amended 2026-12-11 (AT-M-016, not yet implemented): the label no longer carries the CRT threshold; Visus and IOD thresholds also count. With the AT-M-016 definition lowering the CRT threshold need not increase the count, because most demo cases are already critical by IOD. Implemented by Z0-P09 (9581308) with the correction e997044 (Q37): the first P09/P12 commits read crtImplausibleThresholdUm by a planning error. The unit test mocks criticalCrtUm 350 and crtImplausibleThresholdUm 400 and asserts 350. The Verläufe highlight has no test with differing thresholds (code reading only)."
   - id: UIR-AGG-009
     title: "Centre multi-select chips narrow count and charts"
     statement: "The Analyse page shows a centre chip row headed \"Zentrum\" (only when the cohort spans >1 centre) that narrows the case count and all charts, with a count badge and a \"Zurücksetzen\" link."
@@ -281,10 +296,10 @@ requirements:
       expect: "Six bars labelled UKA, UKC, UKG, UKL, UKM, UKT; each tooltip shows \"Fälle: <N>\" (shared tooltip box, Z0-P23 C15); the sum of all N equals the header case count."
     notes: "Bars are labelled with centre shorthands; since Z0-P23 the shared tooltip box renders \"Fälle: N\" (C15). tests/AnalysisPage.test.tsx stubs all recharts components, so the chart is not asserted."
   - id: UIR-AGG-012
-    title: "Diagnosis distribution pie with legend and full-text tooltip"
-    statement: "The \"Aggregiert\" tab shows a \"Diagnoseverteilung\" pie with a scrollable legend list; hovering a slice shows \"Fälle: N\" and the full diagnosis name including the SNOMED code."
+    title: "Diagnosis distribution horizontal bar chart with legend and full-text tooltip"
+    statement: "The \"Aggregiert\" tab shows \"Diagnoseverteilung\" as a horizontal bar chart (one bar per diagnosis, no pie) whose bar labels show the diagnosis names completely, with a scrollable legend list; hovering a bar shows \"Fälle: N\" and the full diagnosis name including the code (e.g. \"Altersbedingte Makuladegeneration (267718000)\"); the hint under the title does not refer to pie slices (AT-M-015)."
     status: implemented
-    sources: ["EMDREQ-ANL-003 / N02.10 (docs/Anforderungsabgleich.md: Umgesetzt)", "manual: docs/Benutzerhandbuch.md §5.1", "code: src/pages/AnalysisPage.tsx:238-256,563-617"]
+    sources: ["EMDREQ-ANL-003 / N02.10 (docs/Anforderungsabgleich.md: Umgesetzt)", "manual: docs/Benutzerhandbuch.md §5.1", "UseAVibe Z0 AT-M-015: bar chart replaces the pie (clipped and overlapping labels, release pre-check round 16), test lead NF 2026-12-11", "code: src/pages/AnalysisPage.tsx:363,760-815"]
     evidence:
       - "src/pages/AnalysisPage.tsx:238-256 — diagDist with label via getCachedDisplay and fullText via getCachedFullText, sorted by count"
       - "src/pages/AnalysisPage.tsx:563-591 — PieChart with custom Tooltip rendering d.fullText and `${t('cases')}: ${d.value}`"
@@ -292,14 +307,20 @@ requirements:
       - "src/services/terminology.ts:38-56 — seed fullText e.g. 'Altersbedingte Makuladegeneration (267718000)'; unresolved codes fall back to the raw code"
       - "src/i18n/translations.ts:225-227 — diagnosisDistribution, diagnosisHoverHint, diagnosisLegendAriaLabel"
     tests: []
+    e2e:
+      - file: tests/acceptance-at/AT-M-015.spec.ts
+        name: "[AT-M-015] Einzelansicht zeigt Balken statt Kreis"
+      - file: tests/acceptance-at/AT-M-015.spec.ts
+        name: "[AT-M-015] Tooltip mit vollem Namen und Fallzahl"
     browser:
       route: "/analysis?tab=aggregate"
       steps:
-        - "Open /analysis as admin and locate the card \"Diagnoseverteilung\" with the hint \"Fahren Sie mit der Maus über die Kuchenstücke …\"."
-        - "Hover the largest pie slice and read the tooltip."
-        - "Inspect the list to the right of the pie (aria-label \"Diagnoselegende mit Abkürzungen und vollständigen Namen\") and scroll it if it overflows."
-      expect: "The tooltip shows two lines, e.g. \"Altersbedingte Makuladegeneration (267718000)\" and \"Fälle: <N>\"; the legend lists each diagnosis as \"<Kurzname> (<N>)\" plus its full text in a 250px-high scrollable box."
-    notes: "Full text with SNOMED code comes from the terminology seed map or the server lookup; an unresolved code shows the bare code. Not asserted by tests (recharts stubbed)."
+        - "Open /analysis as admin (window 1280 × 800) and locate the card \"Diagnoseverteilung\"."
+        - "Read the bar labels and the hint under the title."
+        - "Hover the longest bar and read the tooltip."
+        - "Inspect the list to the right of the chart (aria-label \"Diagnoselegende mit Abkürzungen und vollständigen Namen\") and scroll it if it overflows."
+      expect: "One horizontal bar per diagnosis, no pie; every bar label (e.g. \"Diabetische Retinopathie\") is completely visible, not cut off and not overlapping; the hint does not mention \"Kuchenstücke\"; the tooltip shows two lines, e.g. \"Altersbedingte Makuladegeneration (267718000)\" and \"Fälle: <N>\"; the legend lists each diagnosis as \"<Kurzname> (<N>)\" plus its full text in a 250px-high scrollable box."
+    notes: "Amended 2026-12-11 (AT-M-015, not yet implemented): replaces the pie (clipped and overlapping slice labels, pre-existing in 1.20.3). Evidence lines describe the pie and are to be re-pointed after the fix. N counts Condition resources per label (diagnosisDistributionOf), not distinct cases. Full text with code comes from the terminology seed map or the server lookup; an unresolved code shows the bare code."
   - id: UIR-AGG-013
     title: "Mean visus per quarter line chart"
     statement: "The \"Aggregiert\" tab shows a \"Visus im zeitlichen Verlauf (Mittelwert)\" line chart with quarter labels on the x-axis and a \"Quartal:\" tooltip prefix; it is a cohort mean, not per-patient trajectories."
@@ -365,14 +386,14 @@ requirements:
     notes: "One point per case (cases without a visus observation are skipped). Not asserted by tests (recharts stubbed). Amended 2026-12-08 (Z0-R1-F2): point colour follows the cohort colour instead of fixed orange #f59e0b. Evidence lines predate the Z0-P23 Recharts/compare changes (Scatter fill #f59e0b, line numbers) and are to be re-pointed after the Z0-P23 follow-up fix."
   - id: UIR-AGG-016
     title: "Comparison on Aggregiert: button, drawer and every chart per cohort"
-    statement: "The \"Aggregiert\" tab has the \"Kohorten vergleichen\" button and drawer of Verläufe (shared ?cohorts= selection); with ≥2 cohorts (max 4) it shows a cohort legend \"<Name> (N=<n> Patient:innen)\" and every chart per cohort: centre and CRT as grouped bars, diagnosis as one pie per cohort, visus trend as one line per cohort, age vs. visus as one scatter per cohort (Z0-P23, Q17)."
+    statement: "The \"Aggregiert\" tab has the \"Kohorten vergleichen\" button and drawer of Verläufe (shared ?cohorts= selection); with ≥2 cohorts (max 4) it shows a cohort legend \"<Name> (N=<n> Patient:innen)\" and every chart per cohort: centre and CRT as grouped bars, diagnosis as grouped horizontal bars (one bar per diagnosis and cohort in the cohort colour, tooltip with the full name and \"Fälle: N\" per cohort, AT-M-015), visus trend as one line per cohort, age vs. visus as one scatter per cohort (Z0-P23, Q17)."
     status: implemented
     sources: ["EMDREQ-ANL-003 / N02.11b (docs/Anforderungsabgleich.md: Umgesetzt)", "uat: v1.12 ANL-011", "code: src/pages/AnalysisPage.tsx:156-186,402-540"]
     evidence:
       - "src/pages/AnalysisPage.tsx:159-170 — crossCohortIds: split, keep known ids, prepend ?cohort= if missing, cap at 4"
       - "src/pages/AnalysisPage.tsx:173-186 — crossCohorts with COHORT_PALETTES colour, name, patientCount, cases"
       - "src/pages/AnalysisPage.tsx:402-430 — rendered when isCrossMode && centeredCrossCohorts.length >= 2; <ul aria-label=t('analysisCompareLegendAriaLabel')> with name and (count)"
-      - "src/pages/AnalysisPage.tsx:432-491 — data-testid compare-diagnosis: one pie per cohort under t('analysisCompareDiagnosisTitle')"
+      - "src/pages/AnalysisPage.tsx:658-690 — data-testid compare-diagnosis: one pie per cohort under t('analysisCompareDiagnosisTitle') (pre-AT-M-015; to be re-pointed after the fix)"
       - "src/pages/AnalysisPage.tsx:493-540 — data-testid compare-age-visus: one ScatterChart with a Scatter series per cohort"
       - "src/i18n/translations.ts:1000-1002 — 'Diagnoseverteilung nach Kohorte'; 'Alter vs. Visus nach Kohorte'; legend aria-label 'Kohortenlegende (Farbe → Name)'"
     tests:
@@ -395,7 +416,10 @@ requirements:
         - "Open /analysis?cohorts=<id1>,<id2>&tab=aggregate."
         - "Inspect the legend row at the top of the tab panel and the two cards below."
       expect: "The button sits at the rightmost header position as on Verläufe; after choosing two cohorts the legend lists both with colour squares; all five charts show one series per cohort in the Verläufe cohort colours (dark palette in dark mode)."
-    notes: "Rewritten for Z0-P23. Capped at 4 cohorts, unknown ids dropped, ?cohort= primary prepended if missing. Centre chips also narrow each compared cohort. The legend count is cases.length (equal to patients, one case per patient; observed in P23)."
+    e2e:
+      - file: tests/acceptance-at/AT-M-015.spec.ts
+        name: "[AT-M-015] Vergleichsansicht zeigt Balken statt Kreisen"
+    notes: "Amended 2026-12-11 (AT-M-015, not yet implemented): the per-cohort diagnosis pies become grouped horizontal bars. Rewritten for Z0-P23. Capped at 4 cohorts, unknown ids dropped, ?cohort= primary prepended if missing. Centre chips also narrow each compared cohort. The legend count is cases.length (equal to patients, one case per patient; observed in P23)."
   - id: UIR-AGG-017
     title: "Aggregiert and Verläufe share the same cohort"
     statement: "The \"Aggregiert\" and \"Verläufe\" tabs always operate on the same selected cohort: the trajectory patient count matches the Aggregiert case count after switching tabs."
@@ -438,7 +462,7 @@ requirements:
         - "Open /analysis as admin in light mode and note grid/tick colours in \"Verteilung über Zentren\"."
         - "In the sidebar footer click the theme trigger (title \"Design\", shows the current mode name) and choose \"Dunkel\" from the menu."
         - "Re-inspect the grid lines, axis tick labels and the legend \"Mittlerer Visus\" in the visus trend card."
-        - "Hover a bar in \"Verteilung über Zentren\" and a pie slice in \"Diagnoseverteilung\"."
+        - "Hover a bar in \"Verteilung über Zentren\" and a bar in \"Diagnoseverteilung\"."
       expect: "On the dark background the grid is dark grey (#374151), tick labels light grey (#9ca3af), the legend text light; tooltips have a dark (#1f2937) background with light text; the custom pie tooltip uses dark:bg-gray-800 with light text."
     notes: "The cited test covers only the rechartsTheme token map that AnalysisPage consumes (plus dark smoke renders of IntervalHistogram/ResponderView); no test renders AnalysisPage under a dark ThemeProvider. The theme control is a menu button titled \"Design\" (themeMenuLabel), not a button titled \"Zum dunklen Modus wechseln\"."
   - id: UIR-AGG-019
@@ -469,9 +493,9 @@ requirements:
     notes: "The label is the saved-search name only when ?cohort= resolves; a ?filters= cohort is recorded with label \"Analyse\" and id 'analysis', so all filter-based visits dedupe into one entry. No test asserts that AnalysisPage itself calls record (tests/AnalysisPage.test.tsx mocks useRecentActivity as a no-op); the cited tests cover the store dedupe and the Startseite row navigation."
   - id: UIR-AGG-020
     title: "Diagnosis labels follow the UI language"
-    statement: "The \"Diagnoseverteilung\" pie labels, legend and tooltip follow the UI language: after switching to English via the sidebar \"English\" button the diagnosis names and full texts are shown in English."
+    statement: "The \"Diagnoseverteilung\" bar labels, legend and tooltip (single and compare view) follow the UI language: after switching to English via the sidebar \"English\" button the diagnosis names, full texts and \"Cases: N\" are shown in English (AT-M-015)."
     status: implemented
-    sources: ["code: src/pages/AnalysisPage.tsx:238-256; src/services/terminology.ts:38-56", "manual: docs/Benutzerhandbuch.md §13"]
+    sources: ["code: src/pages/AnalysisPage.tsx:238-256; src/services/terminology.ts:38-56", "manual: docs/Benutzerhandbuch.md §13", "UseAVibe Z0 AT-M-015 (bar chart), test lead NF 2026-12-11"]
     evidence:
       - "src/pages/AnalysisPage.tsx:238-256 — diagDist calls getCachedDisplay(system, code, locale) and getCachedFullText(system, code, locale); memo depends on locale"
       - "src/services/terminology.ts:38-56 — seed map holds de/en label and fullText per code (e.g. 'Diabetische Retinopathie' / 'Diabetic Retinopathy')"
@@ -480,42 +504,49 @@ requirements:
     tests:
       - file: tests/terminology.test.ts
         name: "SNOMED 312903003 — DME (label + fullText, de + en)"
+    e2e:
+      - file: tests/acceptance-at/AT-M-015.spec.ts
+        name: "[AT-M-015] Sprache folgt der Oberfläche"
     browser:
       route: "/analysis?tab=aggregate"
       steps:
-        - "Open /analysis as admin (German UI) and read the legend of \"Diagnoseverteilung\" (e.g. \"Diabetische Retinopathie\", full text \"Diabetische Retinopathie (312898008)\")."
+        - "Open /analysis as admin (German UI) and read the bar labels of \"Diagnoseverteilung\" (e.g. \"Diabetische Retinopathie\", full text \"Diabetische Retinopathie (312898008)\")."
         - "Click \"English\" in the sidebar footer."
-        - "Read the card title, the pie slice labels and the legend again; hover a slice."
-      expect: "The card is titled \"Diagnosis Distribution\"; the legend and slice labels switch to English names (e.g. \"Diabetic Retinopathy\"); the tooltip shows the English full text with the SNOMED code and \"Cases: <N>\"."
-    notes: "Added by the refute pass: locale-aware terminology resolution is specific to this chart and not covered by any other AGG item. The cited test covers only the seed map (de + en strings), not the AnalysisPage rendering."
+        - "Read the card title, the bar labels and the legend again; hover the longest bar."
+      expect: "The card is titled \"Diagnosis Distribution\"; the legend and bar labels switch to English names (e.g. \"Diabetic Retinopathy\"); the tooltip shows \"Age-related macular degeneration (267718000)\" and \"Cases: <N>\"."
+    notes: "Amended 2026-12-11 (AT-M-015): pie → bar chart; wording only, behaviour unchanged. Added by the refute pass: locale-aware terminology resolution is specific to this chart and not covered by any other AGG item. The cited test covers only the seed map (de + en strings), not the AnalysisPage rendering."
 
   - id: UIR-AGG-021
     title: "Z0-P09 — Anzahl kritischer Fälle ist bedienbar"
-    statement: "Anzahl kritischer Fälle ist bedienbar: the text \"Fälle mit kritischen Werten (CRT > 400 µm)\" is part of a button."
+    statement: "Anzahl kritischer Fälle ist bedienbar: the text \"Fälle mit kritischen Werten\" is part of a button \"N Fälle mit kritischen Werten\" (since AT-M-016 without \"(CRT > 400 µm)\")."
     status: implemented
-    sources: ["UseAVibe Z0 Z0-P09 (Fälle mit kritischen Werten aus der Kohortenanalyse öffnen)", "acceptance/Z0/Z0-P09.feature: Scenario Anzahl kritischer Fälle ist bedienbar", "accepted Z0 round 3 (1.21.2)"]
+    sources: ["UseAVibe Z0 Z0-P09 (Fälle mit kritischen Werten aus der Kohortenanalyse öffnen)", "acceptance/Z0/Z0-P09.feature: Scenario Anzahl kritischer Fälle ist bedienbar", "accepted Z0 round 3 (1.21.2)", "UseAVibe Z0 AT-M-016: label without metric, test lead NF 2026-12-11"]
     tests: []
     e2e:
       - file: tests/acceptance/Z0/Z0-P09.spec.ts
         name: "[Z0-P09] Anzahl kritischer Fälle ist bedienbar"
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Zähler nennt keine einzelne Metrik"
     browser:
       route: "/analysis"
       steps:
         - "Given I am logged in as \"klinikleitung\""
         - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
         - "And I open the cohort analysis for \"Testkohorte\""
-      expect: "Then the text \"Fälle mit kritischen Werten (CRT > 400 µm)\" is part of a button"
-    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+      expect: "Then the text \"Fälle mit kritischen Werten\" is part of a button"
+    notes: "Amended 2026-12-11 (AT-M-016, not yet implemented): the frozen Z0-P09 scenario quotes \"(CRT > 400 µm)\"; the Z0-P09 e2e test matches the old label exactly and goes red with AT-M-016 (operator decision, see AT-M-016 header). Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
 
   - id: UIR-AGG-022
     title: "Z0-P09 — Liste der kritischen Fälle"
-    statement: "Liste der kritischen Fälle: a list \"Fälle mit kritischen Werten\" opens; the list has as many entries as the number shown before \"Fälle mit kritischen Werten (CRT > 400 µm)\"; each entry shows the pseudonym and the highest CRT value in \"µm\"."
+    statement: "Liste der kritischen Fälle: a list \"Fälle mit kritischen Werten\" opens; the list has as many entries as the number shown before \"Fälle mit kritischen Werten\"; each entry shows the pseudonym and its breakdown of critical measurements (e.g. \"2× CRT > 400 µm\", \"1× IOD > 21 mmHg\"), sorted by their total descending, then by pseudonym (since AT-M-016 instead of the highest CRT value)."
     status: implemented
-    sources: ["UseAVibe Z0 Z0-P09 (Fälle mit kritischen Werten aus der Kohortenanalyse öffnen)", "acceptance/Z0/Z0-P09.feature: Scenario Liste der kritischen Fälle", "accepted Z0 round 3 (1.21.2)"]
+    sources: ["UseAVibe Z0 Z0-P09 (Fälle mit kritischen Werten aus der Kohortenanalyse öffnen)", "acceptance/Z0/Z0-P09.feature: Scenario Liste der kritischen Fälle", "accepted Z0 round 3 (1.21.2)", "UseAVibe Z0 AT-M-016: breakdown instead of highest CRT, test lead NF 2026-12-11"]
     tests: []
     e2e:
       - file: tests/acceptance/Z0/Z0-P09.spec.ts
         name: "[Z0-P09] Liste der kritischen Fälle"
+      - file: tests/acceptance-at/AT-M-016.spec.ts
+        name: "[AT-M-016] Aufschlüsselung und Sortierung der Liste"
     browser:
       route: "/analysis"
       steps:
@@ -523,8 +554,8 @@ requirements:
         - "And a saved cohort \"Testkohorte\" exists that contains at least \"1\" case with a CRT above \"400\" µm"
         - "And I open the cohort analysis for \"Testkohorte\""
         - "When I click \"Fälle mit kritischen Werten (CRT > 400 µm)\""
-      expect: "Then a list \"Fälle mit kritischen Werten\" opens And the list has as many entries as the number shown before \"Fälle mit kritischen Werten (CRT > 400 µm)\" And each entry shows the pseudonym and the highest CRT value in \"µm\""
-    notes: "Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
+      expect: "Then a list \"Fälle mit kritischen Werten\" opens And the list has as many entries as the number shown before \"Fälle mit kritischen Werten\" And each entry shows the pseudonym and its breakdown of critical measurements"
+    notes: "Amended 2026-12-11 (AT-M-016, not yet implemented): the frozen Z0-P09 scenario quotes \"(CRT > 400 µm)\" and \"the highest CRT value\"; the Z0-P09 e2e test asserts a CRT > 400 µm per entry and goes red for IOD-only or Visus-only entries (operator decision, see AT-M-016 header). Promoted at cycle close Z0 (2026-12-10) from the frozen acceptance scenario; proposal, pending owner approval."
 
   - id: UIR-AGG-023
     title: "Z0-P09 — Vollständige Fallansicht aus der Liste öffnen"
