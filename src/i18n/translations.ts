@@ -243,7 +243,7 @@ const translations = {
   criticalCasesIopCount: { de: '{0}× IOD > {threshold} mmHg', en: '{0}× IOP > {threshold} mmHg' },
   centerDistribution: { de: 'Verteilung über Zentren', en: 'Distribution across Centers' },
   diagnosisDistribution: { de: 'Diagnoseverteilung', en: 'Diagnosis Distribution' },
-  diagnosisHoverHint: { de: 'Fahren Sie mit der Maus über die Kuchenstücke, um die vollständige Diagnose anzuzeigen.', en: 'Hover over the pie segments to see the full diagnosis name.' },
+  diagnosisHoverHint: { de: 'Fahren Sie mit der Maus über einen Balken, um die vollständige Diagnose und die Fallzahl anzuzeigen.', en: 'Hover over a bar to see the full diagnosis name and the number of cases.' },
   diagnosisLegendAriaLabel: { de: 'Diagnoselegende mit Abkürzungen und vollständigen Namen', en: 'Diagnosis legend with abbreviations and full names' },
   visusTrend: {
     de: 'Visus im zeitlichen Verlauf (Mittelwert)',

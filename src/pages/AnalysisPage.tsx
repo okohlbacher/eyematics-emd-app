@@ -7,7 +7,7 @@
  * Phase 42 / ANL-011: cross-cohort comparison in the Aggregated tab.
  * When ?cohorts=id1,id2[,...] is present and at least 2 known savedSearch ids resolve,
  * the Aggregated tab switches to a comparison layout:
- *   - Per-cohort diagnosis distribution (small-multiple pies, one per cohort)
+ *   - Per-cohort diagnosis distribution (grouped horizontal bars, one bar per diagnosis and cohort; AT-M-015)
  *   - Per-cohort age-vs-Visus scatter (one ScatterChart, one Scatter series per cohort)
  * Both use COHORT_PALETTES[idx] for color consistency with the Trajectories compare plots.
  * Single-cohort mode is unchanged.
@@ -22,8 +22,6 @@ import {
   Legend,
   Line,
   LineChart,
-  Pie,
-  PieChart,
   ReferenceLine,
   ResponsiveContainer,
   Scatter,
@@ -48,6 +46,7 @@ import {
 } from '../components/charts/chartStyle';
 import ChartTooltipBox from '../components/charts/ChartTooltipBox';
 import CompareCohortsButton from '../components/charts/CompareCohortsButton';
+import { useMaxTextWidthPx } from '../components/charts/measureText';
 import { CenterMultiSelect } from '../components/common/CenterMultiSelect';
 import CohortCompareDrawer from '../components/outcomes/CohortCompareDrawer';
 import { compareHandlers } from '../components/outcomes/compareSelection';
@@ -85,6 +84,18 @@ interface TooltipProps {
   label?: unknown;
   payload?: ReadonlyArray<{ name?: unknown; value?: unknown; color?: string; dataKey?: unknown; payload?: unknown }>;
 }
+
+/** AT-M-015: one diagnosis row of the compare bar chart — case counts per compared cohort id. */
+interface CompareDiagnosisRow {
+  name: string;
+  fullText: string;
+  counts: Record<string, number>;
+}
+
+/** AT-M-015: height (px) of a horizontal bar chart with `rows` categories of `rowHeight` px each, at least 250. */
+const barChartHeight = (rows: number, rowHeight: number) => Math.max(250, rows * rowHeight + 40);
+/** AT-M-015: room (px) beside the widest label for the tick line and its margin, plus a safety pad. */
+const CATEGORY_AXIS_PAD = 16;
 
 // Z0-P22: "Kohorte wählen" values that are not saved-cohort ids.
 const ALL_PATIENTS_OPTION = '';
@@ -361,6 +372,27 @@ export default function AnalysisPage() {
 
   const centerDist = useMemo(() => centerDistributionOf(centeredCohort), [centeredCohort]);
   const diagDist = useMemo(() => diagnosisDistributionOf(centeredCohort, locale), [centeredCohort, locale]);
+  // AT-M-015: one row per diagnosis of any compared cohort; a cohort without that diagnosis counts 0 (its bar is empty,
+  // the tooltip still names it). Rows sorted by the total over all cohorts, descending.
+  const compareDiagnosis = useMemo(() => {
+    const rows = new Map<string, CompareDiagnosisRow>();
+    for (const c of centeredCrossCohorts) {
+      for (const d of diagnosisDistributionOf(c.cases, locale)) {
+        const row = rows.get(d.name) ?? { name: d.name, fullText: d.fullText, counts: {} };
+        row.counts[c.cohortId] = d.value;
+        rows.set(d.name, row);
+      }
+    }
+    const total = (r: CompareDiagnosisRow) => Object.values(r.counts).reduce((a, b) => a + b, 0);
+    return [...rows.values()]
+      .map((r) => ({ ...r, counts: Object.fromEntries(centeredCrossCohorts.map((c) => [c.cohortId, r.counts[c.cohortId] ?? 0])) }))
+      .sort((a, b) => total(b) - total(a));
+  }, [centeredCrossCohorts, locale]);
+  // AT-M-015: y-axis width = widest diagnosis name, so names stay on one line and are not clipped (re-measured when the
+  // names change, e.g. on a language switch).
+  const diagAxisWidth = useMaxTextWidthPx(diagDist.map((d) => d.name), AXIS_TICK_FONT_SIZE) + CATEGORY_AXIS_PAD;
+  const compareDiagAxisWidth =
+    useMaxTextWidthPx(compareDiagnosis.map((d) => d.name), AXIS_TICK_FONT_SIZE) + CATEGORY_AXIS_PAD;
   const visusTrend = useMemo(() => visusTrendOf(centeredCohort), [centeredCohort]);
   const crtDistribution = useMemo(() => crtDistributionOf(centeredCohort), [centeredCohort]);
   const ageVisusScatter = useMemo(() => ageVisusOf(centeredCohort), [centeredCohort]);
@@ -471,6 +503,21 @@ export default function AnalysisPage() {
     const d = props.payload?.[0]?.payload as DiagnosisSlice | undefined;
     if (!props.active || !d) return null;
     return <ChartTooltipBox heading={d.fullText} rows={[{ key: 'n', label: t('cases'), value: String(d.value) }]} />;
+  };
+  const compareDiagnosisTooltip = (props: TooltipProps) => {
+    const row = props.payload?.[0]?.payload as CompareDiagnosisRow | undefined;
+    if (!props.active || !row) return null;
+    return (
+      <ChartTooltipBox
+        heading={row.fullText}
+        rows={centeredCrossCohorts.map((c) => ({
+          key: c.cohortId,
+          label: `${c.cohortName} – ${t('cases')}`,
+          value: String(row.counts[c.cohortId] ?? 0),
+          color: c.color,
+        }))}
+      />
+    );
   };
   const ageVisusTooltip = (props: TooltipProps) => {
     const pt = props.payload?.[0]?.payload as { age: number; visus: number } | undefined;
@@ -664,40 +711,31 @@ export default function AnalysisPage() {
                 </ResponsiveContainer>
               </div>
 
-              {/* Diagnosis distribution — one pie per cohort */}
+              {/* Diagnosis distribution — AT-M-015: grouped horizontal bars, one bar per diagnosis and cohort */}
               <div data-testid="compare-diagnosis" className={CHART_CARD_CLASS}>
                 <h3 className={`${CHART_TITLE_CLASS} mb-4`}>{t('analysisCompareDiagnosisTitle')}</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  {centeredCrossCohorts.map((cohort) => {
-                    const cohortDiagDist = diagnosisDistributionOf(cohort.cases, locale);
-                    return (
-                      <div key={cohort.cohortId} data-cohort-series={cohort.cohortName}>
-                        <h4 className="text-sm font-semibold mb-2" style={{ color: cohort.color }}>
-                          {cohort.cohortName}
-                        </h4>
-                        <ResponsiveContainer width="100%" height={220}>
-                          <PieChart>
-                            <Pie
-                              data={cohortDiagDist}
-                              dataKey="value"
-                              nameKey="name"
-                              cx="50%"
-                              cy="50%"
-                              outerRadius={80}
-                              stroke="none"
-                              label={({ name, value }) => `${name}: ${value}`}
-                            >
-                              {cohortDiagDist.map((_, i) => (
-                                <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                              ))}
-                            </Pie>
-                            <Tooltip content={diagnosisTooltip} />
-                          </PieChart>
-                        </ResponsiveContainer>
-                      </div>
-                    );
-                  })}
-                </div>
+                <ResponsiveContainer
+                  width="100%"
+                  height={barChartHeight(compareDiagnosis.length, centeredCrossCohorts.length * 10 + 14)}
+                >
+                  <BarChart data={compareDiagnosis} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} horizontal={false} />
+                    <XAxis type="number" allowDecimals={false} tickFormatter={fmtTick} tick={axisTick} stroke={ct.axisTick} />
+                    <YAxis type="category" dataKey="name" width={compareDiagAxisWidth} interval={0} tick={axisTick} stroke={ct.axisTick} />
+                    <Tooltip content={compareDiagnosisTooltip} cursor={{ fill: ct.grid, fillOpacity: 0.3 }} />
+                    {centeredCrossCohorts.map((c) => (
+                      <Bar key={c.cohortId} dataKey={(r: CompareDiagnosisRow) => r.counts[c.cohortId]} name={c.cohortName} fill={c.color} radius={[0, 4, 4, 0]} />
+                    ))}
+                  </BarChart>
+                </ResponsiveContainer>
+                <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 mt-2 text-xs text-gray-700 dark:text-gray-300">
+                  {centeredCrossCohorts.map((c) => (
+                    <li key={c.cohortId} data-cohort-series={c.cohortName} className="flex items-center gap-1.5">
+                      <span aria-hidden="true" className="inline-block w-3 h-3 shrink-0 rounded-sm" style={{ backgroundColor: c.color }} />
+                      {c.cohortName}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               {/* Temporal visus trend — one line per cohort */}
@@ -777,24 +815,19 @@ export default function AnalysisPage() {
               <p className="text-xs text-gray-400 dark:text-gray-500 mb-2">{t('diagnosisHoverHint')}</p>
               <div className="flex gap-3 items-stretch">
                 <div className="flex-1 min-w-0">
-                  <ResponsiveContainer width="100%" height={250}>
-                    <PieChart>
-                      <Pie
-                        data={diagDist}
-                        dataKey="value"
-                        nameKey="name"
-                        cx="50%"
-                        cy="50%"
-                        outerRadius={90}
-                        stroke="none"
-                        label={({ name, value }) => `${name}: ${value}`}
-                      >
-                        {diagDist.map((_, i) => (
-                          <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
+                  {/* AT-M-015: horizontal bars, labels on the y-axis sized to the widest name (no wrap, no clipping). */}
+                  <ResponsiveContainer width="100%" height={barChartHeight(diagDist.length, 28)}>
+                    <BarChart data={diagDist} layout="vertical">
+                      <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} horizontal={false} />
+                      <XAxis type="number" allowDecimals={false} tickFormatter={fmtTick} tick={axisTick} stroke={ct.axisTick} />
+                      <YAxis type="category" dataKey="name" width={diagAxisWidth} interval={0} tick={axisTick} stroke={ct.axisTick} />
+                      <Tooltip content={diagnosisTooltip} cursor={{ fill: ct.grid, fillOpacity: 0.3 }} />
+                      <Bar dataKey="value" name={t('cases')} radius={[0, 4, 4, 0]}>
+                        {diagDist.map((d, i) => (
+                          <Cell key={d.name} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                         ))}
-                      </Pie>
-                      <Tooltip content={diagnosisTooltip} />
-                    </PieChart>
+                      </Bar>
+                    </BarChart>
                   </ResponsiveContainer>
                 </div>
                 <ul
