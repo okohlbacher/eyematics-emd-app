@@ -436,3 +436,4 @@
 {"id":"AT-M-014","ts":"2026-12-10T16:30:19.139Z","session_id":"72adf6cd-3be1-42a0-8f87-dcce61baeefc","head":"229d0c9186debcb1b385919370e7381f861f335d","result":"recheck","attempt":1,"fingerprint":"03c42e905b9eea346aa319f41bbf47597465a75a14f3b8badc6047b11d81ea64"}
 {"id":"AT-M-014","ts":"2026-12-10T16:31:06.721Z","head":"229d0c9186debcb1b385919370e7381f861f335d","result":"review","verdict":"pass"}
 {"id":"AT-M-014","ts":"2026-12-10T16:31:26.719Z","session_id":"72adf6cd-3be1-42a0-8f87-dcce61baeefc","head":"229d0c9186debcb1b385919370e7381f861f335d","result":"recheck","attempt":1,"fingerprint":"03c42e905b9eea346aa319f41bbf47597465a75a14f3b8badc6047b11d81ea64"}
+{"id":"AT-M-015","ts":"2026-12-11T08:57:38.524Z","session_id":"6aee5ec1-25f1-4a28-aa53-d69c1f39a2fa","head":"70a57fd6f27b09655e81c3aecda7f94f590c8091","result":"blocked","attempt":0}
