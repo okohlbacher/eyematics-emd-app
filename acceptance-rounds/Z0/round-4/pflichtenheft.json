@@ -1,0 +1,528 @@
+{
+  "status": {
+    "EMDREQ-ANL-001": {
+      "status": "blocked by K05",
+      "moscow": "Must",
+      "at": [
+        "AT-ANL-001-01",
+        "AT-ANL-001-02"
+      ],
+      "uir": []
+    },
+    "EMDREQ-ANL-002": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-ANL-002-01",
+        "AT-ANL-002-02"
+      ],
+      "uir": [
+        "UIR-TRAJ-001",
+        "UIR-TRAJ-003",
+        "UIR-TRAJ-010",
+        "UIR-TRAJ-015",
+        "UIR-TRAJ-018",
+        "UIR-TRAJ-031",
+        "UIR-TRAJ-033"
+      ]
+    },
+    "EMDREQ-ANL-003": {
+      "status": "blocked by K17",
+      "moscow": "Must",
+      "at": [
+        "AT-ANL-003-01",
+        "AT-ANL-003-02"
+      ],
+      "uir": []
+    },
+    "EMDREQ-ANL-004": {
+      "status": "blocked by K06",
+      "moscow": "Must",
+      "at": [
+        "AT-ANL-004-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-DAT-001": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-DAT-001-01"
+      ],
+      "uir": [
+        "UIR-LAND-001",
+        "UIR-LAND-003",
+        "UIR-LAND-020"
+      ]
+    },
+    "EMDREQ-DAT-002": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-DAT-002-01"
+      ],
+      "uir": [
+        "UIR-LAND-011",
+        "UIR-LAND-021"
+      ]
+    },
+    "EMDREQ-DAT-003": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-DAT-003-01",
+        "AT-DAT-003-02"
+      ],
+      "uir": [
+        "UIR-LAND-005",
+        "UIR-LAND-006",
+        "UIR-LAND-007",
+        "UIR-LAND-008",
+        "UIR-LAND-013"
+      ]
+    },
+    "EMDREQ-DAT-004": {
+      "status": "not automatically covered",
+      "moscow": "Must",
+      "at": [
+        "AT-DAT-004-01",
+        "AT-DAT-004-02"
+      ],
+      "uir": [
+        "UIR-LAND-014"
+      ]
+    },
+    "EMDREQ-FALL-001": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-FALL-001-01"
+      ],
+      "uir": [
+        "UIR-CASE-001",
+        "UIR-CASE-002",
+        "UIR-CASE-003"
+      ]
+    },
+    "EMDREQ-FALL-002": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-FALL-002-01"
+      ],
+      "uir": [
+        "UIR-CASE-004",
+        "UIR-CASE-005"
+      ]
+    },
+    "EMDREQ-FALL-003": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-FALL-003-01"
+      ],
+      "uir": [
+        "UIR-CASE-015",
+        "UIR-CASE-020",
+        "UIR-CASE-021",
+        "UIR-CASE-036",
+        "UIR-CASE-057"
+      ]
+    },
+    "EMDREQ-FALL-004": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-FALL-004-01"
+      ],
+      "uir": [
+        "UIR-CASE-007",
+        "UIR-CASE-037",
+        "UIR-CASE-040",
+        "UIR-CASE-042",
+        "UIR-CASE-044",
+        "UIR-CASE-046",
+        "UIR-CASE-047",
+        "UIR-CASE-048",
+        "UIR-CASE-049",
+        "UIR-CASE-051",
+        "UIR-CASE-052"
+      ]
+    },
+    "EMDREQ-FALL-005": {
+      "status": "blocked by K06",
+      "moscow": "Should",
+      "at": [
+        "AT-FALL-005-01"
+      ],
+      "uir": [
+        "UIR-CASE-008",
+        "UIR-CASE-009",
+        "UIR-CASE-010",
+        "UIR-CASE-050"
+      ]
+    },
+    "EMDREQ-FALL-006": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-FALL-006-01"
+      ],
+      "uir": [
+        "UIR-CASE-012",
+        "UIR-CASE-013",
+        "UIR-CASE-030",
+        "UIR-CASE-041",
+        "UIR-CASE-056"
+      ]
+    },
+    "EMDREQ-KOH-001": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-KOH-001-01",
+        "AT-KOH-001-02"
+      ],
+      "uir": [
+        "UIR-COH-002",
+        "UIR-COH-019",
+        "UIR-COH-020",
+        "UIR-COH-021"
+      ]
+    },
+    "EMDREQ-KOH-002": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-KOH-002-01",
+        "AT-KOH-002-02",
+        "AT-KOH-002-03"
+      ],
+      "uir": [
+        "UIR-COH-003",
+        "UIR-COH-004",
+        "UIR-COH-005",
+        "UIR-COH-006",
+        "UIR-COH-007",
+        "UIR-COH-008",
+        "UIR-COH-009",
+        "UIR-COH-011",
+        "UIR-COH-013"
+      ]
+    },
+    "EMDREQ-KOH-003": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-KOH-003-01",
+        "AT-KOH-003-02",
+        "AT-KOH-003-03"
+      ],
+      "uir": [
+        "UIR-COH-010",
+        "UIR-COH-023",
+        "UIR-COH-024",
+        "UIR-COH-039",
+        "UIR-COH-041"
+      ]
+    },
+    "EMDREQ-KOH-004": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-KOH-004-01",
+        "AT-KOH-004-02"
+      ],
+      "uir": [
+        "UIR-COH-028",
+        "UIR-COH-029"
+      ]
+    },
+    "EMDREQ-KOH-005": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-KOH-005-01"
+      ],
+      "uir": [
+        "UIR-COH-033",
+        "UIR-COH-034",
+        "UIR-COH-036"
+      ]
+    },
+    "EMDREQ-KOH-006": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-KOH-006-01"
+      ],
+      "uir": [
+        "UIR-COH-035",
+        "UIR-COH-037"
+      ]
+    },
+    "EMDREQ-KOH-007": {
+      "status": "not automatically covered",
+      "moscow": "Could",
+      "at": [
+        "AT-KOH-007-01"
+      ],
+      "uir": [
+        "UIR-COH-026"
+      ]
+    },
+    "EMDREQ-PROT-001": {
+      "status": "blocked by K13",
+      "moscow": "Must",
+      "at": [
+        "AT-PROT-001-01",
+        "AT-PROT-001-02"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-001": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-001-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-002": {
+      "status": "not automatically covered",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-002-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-003": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-003-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-004": {
+      "status": "blocked by K06",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-004-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-005": {
+      "status": "blocked by K08",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-005-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-006": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-006-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-007": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-007-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-008": {
+      "status": "blocked by K09",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-008-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-QUAL-009": {
+      "status": "blocked by K10",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-009-01"
+      ],
+      "uir": [
+        "UIR-SET-003",
+        "UIR-SET-013",
+        "UIR-SET-014"
+      ]
+    },
+    "EMDREQ-QUAL-010": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-QUAL-010-01"
+      ],
+      "uir": [
+        "UIR-COH-015",
+        "UIR-LAND-018",
+        "UIR-LAND-019"
+      ]
+    },
+    "EMDREQ-QUAL-011": {
+      "status": "not automatically covered",
+      "moscow": "Should",
+      "at": [
+        "AT-QUAL-011-01"
+      ],
+      "uir": []
+    },
+    "EMDREQ-USM-001": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-USM-001-01",
+        "AT-USM-001-02",
+        "AT-USM-001-03"
+      ],
+      "uir": [
+        "UIR-ADMIN-008",
+        "UIR-ADMIN-010",
+        "UIR-ADMIN-011",
+        "UIR-ADMIN-012",
+        "UIR-ADMIN-013",
+        "UIR-ADMIN-015",
+        "UIR-ADMIN-022",
+        "UIR-ADMIN-024"
+      ]
+    },
+    "EMDREQ-USM-002": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-USM-002-01",
+        "AT-USM-002-02"
+      ],
+      "uir": [
+        "UIR-ADMIN-028"
+      ]
+    },
+    "EMDREQ-USM-003": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-USM-003-01",
+        "AT-USM-003-02"
+      ],
+      "uir": [
+        "UIR-ADMIN-016"
+      ]
+    },
+    "EMDREQ-USM-004": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-USM-004-01",
+        "AT-USM-004-02",
+        "AT-USM-004-03"
+      ],
+      "uir": [
+        "UIR-ADMIN-009",
+        "UIR-ADMIN-018",
+        "UIR-ADMIN-019",
+        "UIR-COH-001",
+        "UIR-NAV-004",
+        "UIR-NAV-005",
+        "UIR-NAV-006",
+        "UIR-NAV-007",
+        "UIR-NAV-015"
+      ]
+    },
+    "EMDREQ-USM-005": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-USM-005-01",
+        "AT-USM-005-02",
+        "AT-USM-005-03"
+      ],
+      "uir": [
+        "UIR-AUTH-002",
+        "UIR-AUTH-003",
+        "UIR-AUTH-012",
+        "UIR-AUTH-013",
+        "UIR-AUTH-015",
+        "UIR-SET-006"
+      ]
+    },
+    "EMDREQ-USM-006": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-USM-006-01",
+        "AT-USM-006-02"
+      ],
+      "uir": [
+        "UIR-AUTH-008",
+        "UIR-AUTH-009",
+        "UIR-AUTH-010",
+        "UIR-AUTH-014"
+      ]
+    },
+    "EMDREQ-USM-007": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-USM-007-01"
+      ],
+      "uir": [
+        "UIR-AUTH-016"
+      ]
+    },
+    "EMDREQ-USM-008": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-USM-008-01",
+        "AT-USM-008-02",
+        "AT-USM-008-03"
+      ],
+      "uir": [
+        "UIR-AUTH-020",
+        "UIR-AUTH-021",
+        "UIR-AUTH-022",
+        "UIR-SET-011"
+      ]
+    },
+    "SYS-RB-001": {
+      "status": "pass",
+      "moscow": "Must",
+      "at": [
+        "AT-SYS-RB-001-01",
+        "AT-SYS-RB-001-02"
+      ],
+      "uir": []
+    },
+    "SYS-RB-002": {
+      "status": "not automatically covered",
+      "moscow": "Must",
+      "at": [
+        "AT-SYS-RB-002-01"
+      ],
+      "uir": []
+    },
+    "SYS-RB-003": {
+      "status": "not automatically covered",
+      "moscow": "Must",
+      "at": [
+        "AT-SYS-RB-003-01"
+      ],
+      "uir": []
+    }
+  },
+  "residual_risk": [
+    "EMDREQ-QUAL-002",
+    "SYS-RB-002",
+    "SYS-RB-003"
+  ],
+  "evidence": true
+}
