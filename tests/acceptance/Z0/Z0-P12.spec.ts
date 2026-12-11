@@ -6,7 +6,12 @@
 // - "a highlighted per-patient curve" = one `[data-critical="true"]` series (DOM hook, PLAN §5) in the Verläufe chart.
 //   "the chart" = the CRT card "OD + OS" (`outcomes-panel-combined`): it holds one series per case, so it is the only
 //   chart in which the count per case and the number of curves can agree (OD/OS lack the cases without that eye).
-// - "the number before 'Fälle mit kritischen Werten (CRT > 400 µm)'" = the leading integer of the header button (Z0-P09).
+// - "the number before 'Fälle mit kritischen Werten (CRT > 400 µm)'" = the leading integer of the header button (Z0-P09);
+//   since AT-M-016 (operator amendment NF 2026-12-11) the label is "<n> Fälle mit kritischen Werten" and counts cases
+//   critical by CRT, Visus or IOD; the highlight uses the same definition.
+// - "a highlighted curve" in "Hervorgehobenen Fall öffnen" = one whose case is critical by CRT (synthetic bundles):
+//   since AT-M-016 highlighted curves also belong to cases critical only by Visus or IOD, for which the scenario's
+//   "CRT chart contains a value above 400 µm" does not hold.
 // - "the legend contains …" = a `.legendtext` entry with exactly that text in that chart's legend.
 // - "a measurement point of a highlighted curve" = an uncovered `circle` of a highlighted series; "that patient" = the
 //   series' pseudonym (`data-patient-id`), which the case view's level-1 heading shows.
@@ -26,7 +31,7 @@ const COHORT = 'Testkohorte';
 const THRESHOLD = 400;
 const OPTION = 'Fälle mit kritischen Werten hervorheben';
 const LEGEND = 'Fälle mit kritischen Werten';
-const COUNT_TEXT = 'Fälle mit kritischen Werten (CRT > 400 µm)';
+const COUNT_TEXT = 'Fälle mit kritischen Werten'; // AT-M-016: no "(CRT > 400 µm)" suffix
 /** A measured CRT dot of the case view's Visus/CRT chart (CRT_COLOR, VisusCrtChart.tsx). */
 const CRT_DOT = 'circle[r="4"][fill="#8b5cf6"]';
 
@@ -134,8 +139,13 @@ test('[Z0-P12] Hervorgehobenen Fall öffnen', async ({ page }) => {
   await expect(highlighted(page).first()).toBeAttached({ timeout: 30_000 });
   await combinedCard(page).scrollIntoViewIfNeeded();
 
-  const hit = await combinedCard(page).evaluate((card) => {
+  // AT-M-016: click a highlighted curve of a case that is critical by CRT (see header).
+  const crtCritical = syntheticCases()
+    .filter((c) => maxCrt(c) > THRESHOLD)
+    .map((c) => c.pseudonym);
+  const hit = await combinedCard(page).evaluate((card, crtPseudonyms) => {
     for (const group of Array.from(card.querySelectorAll('[data-critical="true"]'))) {
+      if (!crtPseudonyms.includes(group.getAttribute('data-patient-id') ?? '')) continue;
       for (const dot of Array.from(group.querySelectorAll('circle'))) {
         const r = dot.getBoundingClientRect();
         if (r.width === 0) continue;
@@ -146,7 +156,7 @@ test('[Z0-P12] Hervorgehobenen Fall öffnen', async ({ page }) => {
       }
     }
     return null;
-  });
+  }, crtCritical);
   expect(hit, 'an uncovered measurement point of a highlighted curve').not.toBeNull();
   expect(hit!.pseudonym).toBeTruthy();
 

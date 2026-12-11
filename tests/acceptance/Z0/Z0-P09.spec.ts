@@ -2,15 +2,18 @@
 // Synthetic data only.
 // "Testkohorte" = saved cohort with age >= 70 (as in Z0-P22); the precondition "at least 1 case with a CRT above
 // 400 µm" is checked against the synthetic bundles (public/data) with a one-year margin on the age bound.
-// "the number shown before …" = the leading integer of the button's text "<n> Fälle mit kritischen Werten (…)".
+// "the number shown before …" = the leading integer of the button's text "<n> Fälle mit kritischen Werten".
 // "a list 'Fälle mit kritischen Werten' opens" = a dialog with that accessible name holding one listitem per case.
-// "the pseudonym" of an entry = a pseudonym of the synthetic bundles; "the highest CRT value in µm" = "<n> µm" equal
-// to the rounded maximum CRT of a case with that pseudonym (PLAN Z0-P09, Q28: sorted by that value, descending).
+// "the pseudonym" of an entry = a pseudonym of a critical case of the synthetic bundles.
+// AT-M-016 (operator amendment NF 2026-12-11) supersedes "(CRT > 400 µm)" in the label and "the highest CRT value":
+// a case is critical with CRT > 400 µm, Visus < 0.1 or IOD > 21 mmHg (default thresholds); each entry shows the
+// breakdown "<n>× CRT > 400 µm", "<n>× Visus < 0.1", "<n>× IOD > 21 mmHg" (parts with n > 0), which must equal
+// the counts of a synthetic case with that pseudonym; entries sorted by the total, descending, then by pseudonym.
 // "Einzelfallansicht of that case" = route /case/<id> with the patient header; "next to 'Pseudonym'" = a caption
 // "Pseudonym" in the same container as the level-1 heading that holds the bare pseudonym (Q35 a).
 import type { APIRequestContext, Locator, Page } from '@playwright/test';
 
-import { LOINC_CRT } from '../../../shared/fhirCodes';
+import { LOINC_CRT, LOINC_IOP, LOINC_VISUS } from '../../../shared/fhirCodes';
 import { getObservationsByCode } from '../../../shared/fhirQueries';
 import { extractPatientCases, getAge } from '../../../shared/patientCases';
 import { apiToken, bearer, localBundles } from '../../acceptance-at/helpers';
@@ -19,21 +22,45 @@ import { expect, test } from '../fixtures';
 const COHORT = 'Testkohorte';
 const FILTERS = { ageRange: [70, null] };
 const THRESHOLD = 400;
-const BUTTON_TEXT = 'Fälle mit kritischen Werten (CRT > 400 µm)';
+const VISUS_THRESHOLD = 0.1;
+const IOP_THRESHOLD = 21;
+const BUTTON_TEXT = 'Fälle mit kritischen Werten';
 const LIST_NAME = 'Fälle mit kritischen Werten';
 
-/** Rounded highest CRT per pseudonym (all cases of the pseudonym) in the synthetic bundles. */
-function maxCrtByPseudonym(): Map<string, number[]> {
+interface Breakdown {
+  crt: number;
+  visus: number;
+  iop: number;
+}
+
+/** AT-M-016: number of critical CRT, Visus and IOD measurements per critical case, keyed by pseudonym. */
+function criticalByPseudonym(): Map<string, Breakdown[]> {
   const cases = extractPatientCases(localBundles() as unknown as Parameters<typeof extractPatientCases>[0]);
-  const out = new Map<string, number[]>();
-  for (const c of cases) {
-    const values = getObservationsByCode(c.observations, LOINC_CRT)
+  const values = (c: (typeof cases)[number], code: string): number[] =>
+    getObservationsByCode(c.observations, code)
       .map((o) => o.valueQuantity?.value)
       .filter((v): v is number => typeof v === 'number');
-    if (values.length === 0) continue;
-    out.set(c.pseudonym, [...(out.get(c.pseudonym) ?? []), Math.round(Math.max(...values))]);
+  const out = new Map<string, Breakdown[]>();
+  for (const c of cases) {
+    const b: Breakdown = {
+      crt: values(c, LOINC_CRT).filter((v) => v > THRESHOLD).length,
+      visus: values(c, LOINC_VISUS).filter((v) => v < VISUS_THRESHOLD).length,
+      iop: values(c, LOINC_IOP).filter((v) => v > IOP_THRESHOLD).length,
+    };
+    if (b.crt + b.visus + b.iop === 0) continue;
+    out.set(c.pseudonym, [...(out.get(c.pseudonym) ?? []), b]);
   }
   return out;
+}
+
+/** The breakdown an entry shows; a missing part counts 0. */
+function breakdownOf(text: string): Breakdown {
+  const count = (re: RegExp): number => Number(re.exec(text)?.[1] ?? 0);
+  return {
+    crt: count(new RegExp(`(\\d+)× CRT > ${THRESHOLD} µm`)),
+    visus: count(new RegExp(`(\\d+)× Visus < ${String(VISUS_THRESHOLD).replace('.', '[.,]')}(?![\\d])`)),
+    iop: count(new RegExp(`(\\d+)× IOD > ${IOP_THRESHOLD} mmHg`)),
+  };
 }
 
 async function seedCohort(request: APIRequestContext): Promise<void> {
@@ -99,25 +126,26 @@ test('[Z0-P09] Liste der kritischen Fälle', async ({ page }) => {
   const entries = dialog.getByRole('listitem');
   await expect(entries).toHaveCount(shown);
 
-  const known = maxCrtByPseudonym();
-  const values: number[] = [];
+  // AT-M-016: entries show the breakdown of critical measurements instead of the highest CRT.
+  const known = criticalByPseudonym();
+  const totals: { pseudonym: string; total: number }[] = [];
   for (const text of await entries.allInnerTexts()) {
     const pseudonym = [...known.keys()].find((p) => text.includes(p));
-    expect(pseudonym, `entry "${text}" shows a pseudonym`).toBeDefined();
-    const m = /(\d+) µm/.exec(text);
-    expect(m, `entry "${text}" shows a CRT in µm`).not.toBeNull();
-    const crt = Number(m![1]);
-    expect(crt).toBeGreaterThan(THRESHOLD);
-    expect(known.get(pseudonym!), `entry "${text}" shows the highest CRT of its case`).toContain(crt);
-    values.push(crt);
+    expect(pseudonym, `entry "${text}" shows the pseudonym of a critical case`).toBeDefined();
+    const parts = breakdownOf(text);
+    const total = parts.crt + parts.visus + parts.iop;
+    expect(total, `entry "${text}" shows a breakdown of critical measurements`).toBeGreaterThan(0);
+    expect(known.get(pseudonym!), `entry "${text}" shows the breakdown of its case`).toContainEqual(parts);
+    totals.push({ pseudonym: pseudonym!, total });
   }
-  expect(values, 'entries sorted by highest CRT, descending (Q28)').toEqual([...values].sort((a, b) => b - a));
+  const sorted = [...totals].sort((a, b) => b.total - a.total || a.pseudonym.localeCompare(b.pseudonym));
+  expect(totals, 'entries sorted by critical measurements, descending, then pseudonym (AT-M-016)').toEqual(sorted);
 });
 
 test('[Z0-P09] Vollständige Fallansicht aus der Liste öffnen', async ({ page }) => {
   const dialog = await openCriticalList(page);
   const first = dialog.getByRole('listitem').first();
-  const known = [...maxCrtByPseudonym().keys()];
+  const known = [...criticalByPseudonym().keys()];
   const entryText = await first.innerText();
   const pseudonym = known.find((p) => entryText.includes(p));
   expect(pseudonym).toBeDefined();

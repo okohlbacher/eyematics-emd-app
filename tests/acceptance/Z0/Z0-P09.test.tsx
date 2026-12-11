@@ -3,6 +3,9 @@
 // - The threshold comes from settings (`thresholds.criticalCrtUm` via CRITICAL_CRT_THRESHOLD(), Q37), here mocked to 350
 //   while the cohort-builder limit `crtImplausibleThresholdUm` is 400; count, label and list follow 350.
 // - Count and list contain only cases of the cohort, with their highest CRT, sorted descending.
+//   AT-M-016 (operator amendment NF 2026-12-11): the button label carries no metric, and each entry shows its
+//   breakdown "<n>× CRT > <threshold> µm" instead of the highest CRT, sorted by the number of critical
+//   measurements, then pseudonym (A1: 420 and 380 > 350 → 2×; A2: 1×; B1: 2×; same order as before).
 // - Compare mode: one count per cohort; each count opens the list of its own cohort.
 // Mock set mirrors tests/AnalysisPage.test.tsx (no jest-dom).
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
@@ -109,7 +112,7 @@ afterEach(() => {
 
 const { default: AnalysisPage } = await import('../../../src/pages/AnalysisPage');
 
-const label = `Fälle mit kritischen Werten (CRT > ${THRESHOLD} µm)`;
+const label = 'Fälle mit kritischen Werten'; // AT-M-016: no "(CRT > … µm)" suffix
 
 function entries(): string[] {
   const dialog = screen.getByRole('dialog', { name: 'Fälle mit kritischen Werten' });
@@ -126,9 +129,9 @@ describe('Z0-P09 plan decisions', () => {
     const list = entries();
     expect(list).toHaveLength(2);
     expect(list[0]).toContain('EM-A1');
-    expect(list[0]).toContain('420 µm');
+    expect(list[0]).toContain(`2× CRT > ${THRESHOLD} µm`); // AT-M-016: was '420 µm' (highest CRT)
     expect(list[1]).toContain('EM-A2');
-    expect(list[1]).toContain('360 µm');
+    expect(list[1]).toContain(`1× CRT > ${THRESHOLD} µm`); // AT-M-016: was '360 µm' (highest CRT)
     expect(list.join(' ')).not.toContain('EM-B1');
   });
 
@@ -147,7 +150,7 @@ describe('Z0-P09 plan decisions', () => {
     const listB = entries();
     expect(listB).toHaveLength(1);
     expect(listB[0]).toContain('EM-B1');
-    expect(listB[0]).toContain('500 µm');
+    expect(listB[0]).toContain(`2× CRT > ${THRESHOLD} µm`); // AT-M-016: was '500 µm' (highest CRT)
     fireEvent.click(screen.getByRole('button', { name: 'Schließen' }));
     expect(screen.queryByRole('dialog')).toBeNull();
 
