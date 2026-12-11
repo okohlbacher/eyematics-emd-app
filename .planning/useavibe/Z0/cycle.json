@@ -50,5 +50,8 @@
   "accepted_version": "1.21.2",
   "accepted_digest": "sha256:d63535a327fe00b5bcecb7a56cdddbbed8d9323f12a251bf2a9948a5f1ada81c",
   "rounds": 3,
-  "closed_head": "572c069c0243c72f3576f8512f0004f69af0f3e4"
+  "closed_head": "572c069c0243c72f3576f8512f0004f69af0f3e4",
+  "defects_closed": "2026-12-11T18:37:57Z",
+  "tested_version": "1.21.3",
+  "tested_digest": "sha256:770512b08196b1aba729ac25102f61d9c11490b14877ccbc7d01ca71a054a529"
 }

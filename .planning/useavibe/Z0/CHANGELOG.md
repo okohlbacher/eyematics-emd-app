@@ -1,6 +1,6 @@
 # Changelog Z0 (generated from commit trailers — do not edit)
 
-Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-11T12:36:47Z
+Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-11T18:37:58Z
 
 ## Z0-P01
 
@@ -225,3 +225,14 @@ Cycle base `ab886dc2e8` · version at open 1.20.3 · generated 2026-12-11T12:36:
 - Z0-R1-D1: deferred — Nr. 21 OTP-Schritt (nur R1): zurückgestellt (Testleitung 2026-12-10)
 - Z0-R1-D8: deferred — AT-FALL-004-01 passed in rounds 2 and 3 (T1); 'Visus Ø' is the cohort mean by Z0-P23 Q31 (UIR-CASE registry); AT-M-012 withdrawn
 - Z0-R1-D9: deferred — AT-KOH-001-02 passed in rounds 2 and 3 (T1); AT-M-013 withdrawn
+- Z0-R4-D1: deferred — Nr. 1 Login-Sperre nach 5 Fehlversuchen: zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D1)
+- Z0-R4-D2: deferred — Nr. 2 TOTP-Deaktivierung mit falschem Code: zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D2)
+- Z0-R4-D3: deferred — Nr. 3 Protokoll-Labels 'Sonstige Aktion': zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D3)
+- Z0-R4-D4: deferred — Nr. 4 Abmelden beendet Server-Sitzung nicht: zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D4)
+- Z0-R4-D5: deferred — Nr. 7 Issue-Export Screenshots: zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D7)
+- Z0-R4-D6: deferred — Nr. 14 Visus-Annotation alter Schwellentext: zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D14)
+- Z0-R4-D7: deferred — Nr. 15 'Alle sichtbaren als bestätigt' ohne Wert: zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D15)
+- Z0-R4-D8: deferred — Abgelehnter Token-Refresh leitet erst beim nächsten vollständigen Seitenaufruf auf /login: zurückgestellt (Testleitung 2026-12-11)
+- Z0-R4-D9: deferred — Median-Beschriftung 'Alter vs. Visus' mit Dezimalpunkt in DE: geringfügig, zurückgestellt (Testleitung 2026-12-11)
+- Z0-R4-D10: deferred — Nr. 18 Zeitraum-/IOD-Filter: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D18)
+- Z0-R4-D11: deferred — Nr. 20 Sub-Kohorten-Hierarchie: Feature-Anforderung, zurückgestellt (Testleitung 2026-12-10; Wiederholung in Runde 4 von Z0-R3-D20)
