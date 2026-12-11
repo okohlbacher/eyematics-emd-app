@@ -1,23 +1,26 @@
 /**
  * Z0-P09: dialog "Fälle mit kritischen Werten" — the cases a cohort's critical-value count refers to, each with its
- * highest CRT (descending, Q28) and a button that opens the case view.
+ * breakdown of critical CRT, Visus and IOD measurements (AT-M-016; sorted by their total, descending) and a button
+ * that opens the case view.
  * Modal scaffold, focus trap and Escape mirror CohortSplitDialog.tsx / AdvancedFilterDialog.tsx.
  */
 import { X } from 'lucide-react';
-import { useCallback, useEffect, useRef } from 'react';
+import { Fragment, useCallback, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import type { CriticalCase } from '../../../shared/criticalCases';
+import type { CriticalCase, CriticalThresholds } from '../../../shared/criticalCases';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface CriticalCasesDialogProps {
   /** Cohort name shown under the title (compare mode: one list per cohort, Q36). */
   cohortName: string;
   cases: CriticalCase[];
+  /** Thresholds the breakdown names (AT-M-016). */
+  thresholds: CriticalThresholds;
   onClose: () => void;
 }
 
-export default function CriticalCasesDialog({ cohortName, cases, onClose }: CriticalCasesDialogProps) {
+export default function CriticalCasesDialog({ cohortName, cases, thresholds, onClose }: CriticalCasesDialogProps) {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -85,9 +88,23 @@ export default function CriticalCasesDialog({ cohortName, cases, onClose }: Crit
             <li key={c.id} className="flex items-center justify-between gap-3 py-2">
               <span className="text-sm text-gray-900 dark:text-gray-100">
                 <span className="font-medium">{c.pseudonym}</span>
-                <span className="ml-3 text-red-600 dark:text-red-400">
-                  {t('criticalCasesMaxCrt')}: {Math.round(c.maxCrt)} µm
-                </span>
+                {(
+                  [
+                    ['criticalCasesCrtCount', c.crt, thresholds.crt],
+                    ['criticalCasesVisusCount', c.visus, thresholds.visus],
+                    ['criticalCasesIopCount', c.iop, thresholds.iop],
+                  ] as const
+                )
+                  .filter(([, n]) => n > 0)
+                  .map(([key, n, threshold]) => (
+                    // A text space separates pseudonym and parts: a margin alone runs them together in the text (screen readers, copy).
+                    <Fragment key={key}>
+                      {' '}
+                      <span className="ml-2 text-red-600 dark:text-red-400">
+                        {t(key).replace('{0}', String(n)).replace('{threshold}', String(threshold))}
+                      </span>
+                    </Fragment>
+                  ))}
               </span>
               <button
                 type="button"

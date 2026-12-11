@@ -234,13 +234,13 @@ const translations = {
   analysisTabTrajectories: { de: 'Verläufe', en: 'Trajectories' },
   casesInCohort: { de: 'Fälle in der aktuellen Kohorte', en: 'cases in current cohort' },
   analysisPatientCount: { de: '{count} Patient:innen', en: '{count} patients' },
-  casesWithCritical: {
-    de: 'Fälle mit kritischen Werten (CRT > {threshold} µm)',
-    en: 'cases with critical values (CRT > {threshold} µm)',
-  },
-  // Z0-P09: list behind the critical-value count.
+  // AT-M-016: critical by CRT, Visus or IOD — the label names no single metric.
+  casesWithCritical: { de: 'Fälle mit kritischen Werten', en: 'cases with critical values' },
+  // Z0-P09: list behind the critical-value count; AT-M-016: per-metric breakdown in the form of the case-view badge.
   criticalCasesTitle: { de: 'Fälle mit kritischen Werten', en: 'Cases with critical values' },
-  criticalCasesMaxCrt: { de: 'Höchster CRT', en: 'Highest CRT' },
+  criticalCasesCrtCount: { de: '{0}× CRT > {threshold} µm', en: '{0}× CRT > {threshold} µm' },
+  criticalCasesVisusCount: { de: '{0}× Visus < {threshold}', en: '{0}× visual acuity < {threshold}' },
+  criticalCasesIopCount: { de: '{0}× IOD > {threshold} mmHg', en: '{0}× IOP > {threshold} mmHg' },
   centerDistribution: { de: 'Verteilung über Zentren', en: 'Distribution across Centers' },
   diagnosisDistribution: { de: 'Diagnoseverteilung', en: 'Diagnosis Distribution' },
   diagnosisHoverHint: { de: 'Fahren Sie mit der Maus über die Kuchenstücke, um die vollständige Diagnose anzuzeigen.', en: 'Hover over the pie segments to see the full diagnosis name.' },

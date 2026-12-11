@@ -372,27 +372,35 @@ export default function AnalysisPage() {
     return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
   }, [ageVisusScatter]);
 
-  // Z0-P09 (Q28/Q36/Q37): cases with a CRT above the critical threshold (thresholds.criticalCrtUm), one list per cohort in compare mode
-  // (each count opens the list of its own cohort); without comparison one list for the active cohort.
-  // Same source and default as CRITICAL_CRT_THRESHOLD() (Q37), read here directly: the accessor module is
-  // mocked without it in tests/AnalysisPage.test.tsx.
-  const crtThreshold = getSettings().thresholds?.criticalCrtUm ?? THRESHOLD_DEFAULTS.criticalCrtUm;
+  // Z0-P09 (Q28/Q36/Q37) / AT-M-016: cases with a CRT, Visus or IOD value beyond its critical threshold
+  // ("Klinische Schwellenwerte"), one list per cohort in compare mode (each count opens the list of its own cohort);
+  // without comparison one list for the active cohort.
+  // Same source and defaults as CRITICAL_*_THRESHOLD() (Q37), read here directly: the accessor module is
+  // mocked without them in tests/AnalysisPage.test.tsx.
+  const savedThresholds = getSettings().thresholds;
+  const crtThreshold = savedThresholds?.criticalCrtUm ?? THRESHOLD_DEFAULTS.criticalCrtUm;
+  const visusThreshold = savedThresholds?.criticalVisus ?? THRESHOLD_DEFAULTS.criticalVisus;
+  const iopThreshold = savedThresholds?.criticalIopMmHg ?? THRESHOLD_DEFAULTS.criticalIopMmHg;
+  const criticalThresholds = useMemo(
+    () => ({ crt: crtThreshold, visus: visusThreshold, iop: iopThreshold }),
+    [crtThreshold, visusThreshold, iopThreshold],
+  );
   const criticalLists = useMemo(() => {
     if (centeredCrossCohorts.length >= 2) {
       return centeredCrossCohorts.map((c) => ({
         key: c.cohortId,
         cohortName: c.cohortName,
         compare: true,
-        cases: criticalCasesOf(c.cases, crtThreshold),
+        cases: criticalCasesOf(c.cases, criticalThresholds),
       }));
     }
     return [{
       key: '',
       cohortName: displayCohortName ?? t('overlayCohortAllPatients'),
       compare: false,
-      cases: criticalCasesOf(centeredCohort, crtThreshold),
+      cases: criticalCasesOf(centeredCohort, criticalThresholds),
     }];
-  }, [centeredCrossCohorts, centeredCohort, crtThreshold, displayCohortName, t]);
+  }, [centeredCrossCohorts, centeredCohort, criticalThresholds, displayCohortName, t]);
   const [openCriticalKey, setOpenCriticalKey] = useState<string | null>(null);
   const openCriticalList = criticalLists.find((l) => l.key === openCriticalKey) ?? null;
   const closeCriticalList = useCallback(() => setOpenCriticalKey(null), []);
@@ -524,7 +532,7 @@ export default function AnalysisPage() {
               className="ml-3 text-red-600 dark:text-red-400 font-medium underline decoration-dotted underline-offset-2 hover:decoration-solid focus-visible:outline-2 focus-visible:outline-blue-600"
             >
               {l.compare && `${l.cohortName}: `}
-              {l.cases.length} {t('casesWithCritical').replace('{threshold}', String(crtThreshold))}
+              {l.cases.length} {t('casesWithCritical')}
             </button>
           ))}
         </p>
@@ -532,6 +540,7 @@ export default function AnalysisPage() {
           <CriticalCasesDialog
             cohortName={openCriticalList.cohortName}
             cases={openCriticalList.cases}
+            thresholds={criticalThresholds}
             onClose={closeCriticalList}
           />
         )}

@@ -23,7 +23,11 @@ import { HelpCircle, Settings } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
 import { criticalCasesOf } from '../../../shared/criticalCases';
-import { CRITICAL_CRT_THRESHOLD } from '../../config/clinicalThresholds';
+import {
+  CRITICAL_CRT_THRESHOLD,
+  CRITICAL_IOP_THRESHOLD,
+  CRITICAL_VISUS_THRESHOLD,
+} from '../../config/clinicalThresholds';
 import type { TranslationKey } from '../../i18n/translations';
 import CompareCohortsButton from '../charts/CompareCohortsButton';
 import CohortCompareDrawer from './CohortCompareDrawer';
@@ -62,12 +66,16 @@ export default function OutcomesView(
 
   // Z0-P12: pseudonyms of the cases with critical values (the predicate and threshold of the header count, Z0-P09),
   // over the shown cohort and, in compare mode, every compared cohort; null while the option is off.
+  // AT-M-016: critical by CRT, Visus or IOD, as in the header count.
   const crtThreshold = CRITICAL_CRT_THRESHOLD();
+  const visusThreshold = CRITICAL_VISUS_THRESHOLD();
+  const iopThreshold = CRITICAL_IOP_THRESHOLD();
   const criticalIds = useMemo<ReadonlySet<string> | null>(() => {
     if (!s.highlightCritical) return null;
     const cases = s.isCrossMode ? a.crossCohortCaseSeries.flatMap((c) => c.cases) : (s.cohort?.cases ?? []);
-    return new Set(criticalCasesOf(cases, crtThreshold).map((c) => c.pseudonym));
-  }, [s.highlightCritical, s.isCrossMode, a.crossCohortCaseSeries, s.cohort, crtThreshold]);
+    const thresholds = { crt: crtThreshold, visus: visusThreshold, iop: iopThreshold };
+    return new Set(criticalCasesOf(cases, thresholds).map((c) => c.pseudonym));
+  }, [s.highlightCritical, s.isCrossMode, a.crossCohortCaseSeries, s.cohort, crtThreshold, visusThreshold, iopThreshold]);
 
   // I2 (v1.14-p4): client-path loading/status. The server path already shows a
   // role="status" indicator while the fetch is in flight; the default 1000-patient
