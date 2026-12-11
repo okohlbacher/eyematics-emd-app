@@ -36,9 +36,9 @@ results:
   #   And the message "Visus muss im Bereich 0–1 liegen" is not shown
   #   And the displayed number of "Fälle" equals the noted number
   - item: AT-M-001/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-001/S2 — Analyse und Zurück behalten Filterwerte und Fallzahl
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I open "Kohortenbildung"
@@ -55,9 +55,9 @@ results:
   #   And the message "Visus muss im Bereich 0–1 liegen" is not shown
   #   And the displayed number of "Fälle" equals the noted number
   - item: AT-M-001/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-002/S1 — Tooltip zeigt den Diagnosebegriff statt des Codes
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I open "Kohortenbildung"
@@ -66,9 +66,9 @@ results:
   #   Then a native tooltip shows the full diagnosis term of that row
   #   And the tooltip does not show the code "267718000"
   - item: AT-M-002/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass (full term shown; code in parentheses allowed by the test-lead clarification of 2026-12-10 (AT-M-002.spec.ts))"
   # AT-M-002/S2 — Zeilenklick öffnet den Fall mit demselben Pseudonym
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I open "Kohortenbildung"
@@ -77,9 +77,9 @@ results:
   #   Then the case view "/case/pat-uka-001" opens
   #   And it shows the pseudonym "EM-UKA-0001"
   - item: AT-M-002/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-003/S1 — Pills und Badges der Fallansicht sind dunkel
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I choose "Design" → "Dunkel"
@@ -89,9 +89,9 @@ results:
   #   And the medication pill "Aflibercept" has a dark background with light text
   #   And the injection number circles have a dark background with light text
   - item: AT-M-003/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-003/S2 — Keine hellen Flächen in der Fallansicht
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I choose "Design" → "Dunkel"
@@ -100,9 +100,9 @@ results:
   #   And the chart hover cursor is not light
   #   And no element of the case view keeps a white or light background
   - item: AT-M-003/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-004/S1 — Filter-Chip und Status-Pills der Falldetails sind dunkel
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And I choose "Design" → "Dunkel"
@@ -112,9 +112,9 @@ results:
   #   And the status pills "Offen" have a dark background with light text
   #   And no element of the case detail keeps a white or light background
   - item: AT-M-004/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-004/S2 — Dokumentationsqualität bleibt dunkel
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And I choose "Design" → "Dunkel"
@@ -124,9 +124,9 @@ results:
   #   Then cards, filter bar, chart grid, ticks, tooltip and "Zentrumsdetails" have a dark background with light
   #       text
   - item: AT-M-004/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-005/S1 — Visus heißt in der englischen Oberfläche Visual acuity
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in
@@ -136,9 +136,9 @@ results:
   #   Then no label, heading, axis title or chart title contains "Visus"
   #   And the visual acuity labels read "Visual acuity"
   - item: AT-M-005/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-005/S2 — Weitermachen-Einträge sind übersetzt
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in
@@ -147,9 +147,9 @@ results:
   #   When I click "English"
   #   Then no entry of the continue list shows the sub-label "Analyse" or "Datenqualität"
   - item: AT-M-005/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-006/S1 — Klick auf CRT wählt die Metrik
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I open "Analyse" → "Verläufe"
@@ -157,9 +157,9 @@ results:
   #   Then the URL contains "metric=crt"
   #   And the tab "CRT" is selected
   - item: AT-M-006/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-006/S2 — Pfeil rechts und links wechseln Auswahl und Fokus
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I open "Analyse" → "Verläufe"
@@ -171,9 +171,9 @@ results:
   #   Then the tab "CRT" is selected and has keyboard focus
   #   And the URL contains "metric=crt"
   - item: AT-M-006/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-007/S1 — Nur die geklickte Zeile wird bestätigt
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -184,9 +184,9 @@ results:
   #   And the other row "Visual acuity" "2024-03-20" still shows "Offen"
   #   And the case shows "Fortschritt: 1 / 24 beurteilt"
   - item: AT-M-007/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-008/S1 — Ohne Filter bleiben Übersicht und Standorte konsistent
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And I open "Dokumentationsqualität"
@@ -194,9 +194,9 @@ results:
   #   And the card "Vollzähligkeit" lies between the lowest and the highest value of the column "Vollzähligkeit" of
   #       the site table
   - item: AT-M-008/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-008/S2 — Unter Zeitfilter folgt die Übersicht derselben Definition
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And I open "Dokumentationsqualität"
@@ -205,9 +205,9 @@ results:
   #       the site table
   #   And the card "Vollzähligkeit" does not show "100 %" while every site shows less
   - item: AT-M-008/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-009/S1 — Verbleibende Kohorte wird als Einzelkohorte angezeigt
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And the saved cohorts "DR" with 19 patients and "AMD-Test" exist
@@ -218,9 +218,9 @@ results:
   #   And the view shows the cohort "DR" with "19" patients
   #   And the view does not show "Alle Patienten"
   - item: AT-M-009/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-010/S1 — Drawer Einstellungen ist dunkel und lesbar
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I choose "Design" → "Dunkel"
@@ -229,9 +229,9 @@ results:
   #   Then the drawer "Einstellungen" has a dark background
   #   And the labels "X-Achse", "Y-Metrik" and "Anzeigeebenen" are light text on that dark background and readable
   - item: AT-M-010/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-011/S1 — Text im Visus-Feld zeigt eine Validierungsmeldung
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I open "Kohortenbildung"
@@ -241,9 +241,9 @@ results:
   #   And the "Visus" field "Min" is marked invalid
   #   And the displayed number of "Fälle" equals the noted number
   - item: AT-M-011/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-011/S2 — Min größer als Max bleibt abgewiesen
   #   (Background, all scenarios) Given I am logged in
   #   (Background, all scenarios) And I open "Kohortenbildung"
@@ -252,9 +252,9 @@ results:
   #   Then the message "Untergrenze darf die Obergrenze nicht überschreiten" is shown
   #   And the displayed number of "Fälle" equals the noted number
   - item: AT-M-011/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-014/S1 — Datenqualität und Dokumentationsqualität ohne Visus
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in as "admin"
@@ -264,9 +264,9 @@ results:
   #       ranges table, without reloading
   #   Then no label, heading, table header or message contains "Visus"
   - item: AT-M-014/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-014/S2 — Weitermachen-Hauptlabel ist übersetzt
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in as "admin"
@@ -275,9 +275,9 @@ results:
   #   When I click "English"
   #   Then no entry of the continue list shows the label "Analyse"
   - item: AT-M-014/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-016/S1 — Zähler nennt keine einzelne Metrik
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And the interface is German
@@ -287,9 +287,9 @@ results:
   #   Then a red button "N Fälle mit kritischen Werten" is shown
   #   And the button text does not contain "CRT > 400 µm"
   - item: AT-M-016/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-016/S2 — Fall nur über IOD kritisch
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And the interface is German
@@ -301,9 +301,9 @@ results:
   #   And it contains an entry "EM-UKA-0002" showing "1× IOD > 21 mmHg"
   #   And that entry shows neither "CRT > 400 µm" nor "Visus < 0.1"
   - item: AT-M-016/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-016/S3 — Aufschlüsselung und Sortierung der Liste
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And the interface is German
@@ -317,9 +317,9 @@ results:
   #   And no entry shows "Höchster CRT"
   #   And the entries are sorted by the sum of their "<n>×" values descending, equal sums by pseudonym ascending
   - item: AT-M-016/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-016/S4 — Fallansicht öffnen und zurück
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And the interface is German
@@ -333,9 +333,9 @@ results:
   #   Then "Kohortenanalyse" is shown with the same URL as before
   #   And the button "N Fälle mit kritischen Werten" shows the same N as before
   - item: AT-M-016/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-016/S5 — Schwelle aus den Einstellungen
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And the interface is German
@@ -348,9 +348,9 @@ results:
   #   And no entry shows "IOD >"
   #   And the button "N Fälle mit kritischen Werten" shows a smaller N than with 21
   - item: AT-M-016/S5
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-016/S6 — Vergleichsmodus mit Zähler und Liste je Kohorte
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And the interface is German
@@ -365,9 +365,9 @@ results:
   #   Then the dialog "Fälle mit kritischen Werten" shows "DR" and as many entries as that N
   #   And every entry is a case of the cohort "DR"
   - item: AT-M-016/S6
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-016/S7 — Hervorhebung in Verläufe nutzt dieselbe Definition
   #   (Background, all scenarios) Given I am logged in as "admin"
   #   (Background, all scenarios) And the interface is German
@@ -381,9 +381,9 @@ results:
   #   And the curve of "EM-UKA-0002" is highlighted
   #   And the legend contains "Fälle mit kritischen Werten"
   - item: AT-M-016/S7
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-015/S1 — Einzelansicht zeigt Balken statt Kreis
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in as "admin"
@@ -393,9 +393,9 @@ results:
   #   And the bar labels include "Diabetische Retinopathie" in full
   #   And the hint under "Diagnoseverteilung" does not contain "Kuchenstücke"
   - item: AT-M-015/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-015/S2 — Tooltip mit vollem Namen und Fallzahl
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in as "admin"
@@ -405,9 +405,9 @@ results:
   #   Then the tooltip shows "Altersbedingte Makuladegeneration (267718000)"
   #   And the tooltip shows "Fälle: N" where N is the length of that bar on the axis
   - item: AT-M-015/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-015/S3 — Vergleichsansicht zeigt Balken statt Kreisen
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in as "admin"
@@ -422,9 +422,9 @@ results:
   #   Then the tooltip shows "Diabetische Retinopathie (312898008)"
   #   And the tooltip shows "AMD-Test" and "DR", each with "Fälle: N"
   - item: AT-M-015/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-015/S4 — Sprache folgt der Oberfläche
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in as "admin"
@@ -437,9 +437,9 @@ results:
   #   When I hover the longest bar in "Diagnosis Distribution"
   #   Then the tooltip shows "Age-related macular degeneration (267718000)" and "Cases: N"
   - item: AT-M-015/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-M-015/S5 — Diagnosenamen sind vollständig lesbar
   #   (Background, all scenarios) Given the stored locale "emd-locale" is cleared
   #   (Background, all scenarios) And I am logged in as "admin"
@@ -451,9 +451,9 @@ results:
   #   Then every diagnosis label is completely visible, not cut off at the card edge and not overlapping another
   #       label or bar
   - item: AT-M-015/S5
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass (labels fully visible, no cut or overlap at 1280 px (layout width simulated); narrow single-view plot area noted, outside the scenario)"
   # ===== Regression: earlier-cycle scenarios on changed files
   # Z0-P01/S1 — Untergrenze trägt keine Obergrenze ein
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
@@ -462,9 +462,9 @@ results:
   #   Then the "Alter" field "Max" is empty
   #   And the "Alter" field "Max" does not contain "120"
   - item: Z0-P01/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P01/S2 — Nur Untergrenze filtert ab der Untergrenze
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Kohortenbildung"
@@ -473,9 +473,9 @@ results:
   #   Then every case in the result list has an age of at least "70"
   #   And no validation message is shown at the "Alter" field
   - item: Z0-P01/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P01/S3 — Eigene Obergrenze ohne vorheriges Löschen eingeben
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Kohortenbildung"
@@ -484,9 +484,9 @@ results:
   #   Then the "Alter" field "Max" contains "85"
   #   And every case in the result list has an age between "70" and "85"
   - item: Z0-P01/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P01/S4 — Nur Obergrenze filtert bis zur Obergrenze
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Kohortenbildung"
@@ -494,9 +494,9 @@ results:
   #   Then the "Alter" field "Min" is empty
   #   And every case in the result list has an age of at most "60"
   - item: Z0-P01/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P02/S1 — Schaltfläche der gespeicherten Suchen erklärt sich selbst
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists with the "Alter" filter "Min" "70"
@@ -504,9 +504,9 @@ results:
   #   When I hover over the button "Gespeicherte Suchen"
   #   Then a tooltip reads "Gespeicherte Kohorten anzeigen und laden"
   - item: Z0-P02/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P02/S2 — Lade-Schaltfläche nennt Aktion und Kohorte
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists with the "Alter" filter "Min" "70"
@@ -516,9 +516,9 @@ results:
   #   And hovering that button shows the tooltip "Kohorte „Testkohorte“ laden"
   #   And no button in the row "Testkohorte" is labelled only "Ausführen"
   - item: Z0-P02/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P02/S3 — Laden ersetzt die aktuellen Filter durch die gespeicherten
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists with the "Alter" filter "Min" "70"
@@ -529,9 +529,9 @@ results:
   #   Then the "Alter" field "Min" contains "70"
   #   And the page shows the loaded cohort name "Testkohorte"
   - item: Z0-P02/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P02/S4 — Englische Oberfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists with the "Alter" filter "Min" "70"
@@ -540,9 +540,9 @@ results:
   #   When I hover over the button "Saved Searches"
   #   Then a tooltip reads "Show and load saved cohorts"
   - item: Z0-P02/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P04/S1 — Gefilterte, nicht gespeicherte Kohorte erscheint in Verläufe
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   Given in "Kohortenbildung" I have entered "70" in the "Alter" field "Min"
@@ -553,9 +553,9 @@ results:
   #   And the "Verläufe" view shows the same number of cases as "Fälle in der aktuellen Kohorte"
   #   And the text "Keine Patient:innen in dieser Kohorte" is not shown
   - item: Z0-P04/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P04/S2 — Gespeicherte Kohorte erscheint in Verläufe
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   Given a saved cohort "Testkohorte" exists
@@ -564,9 +564,9 @@ results:
   #   Then the "Verläufe" heading contains "Testkohorte"
   #   And the "Verläufe" view shows the same number of cases as "Fälle in der aktuellen Kohorte"
   - item: Z0-P04/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P04/S3 — Kohorte bleibt beim Wechsel zwischen Aggregiert und Verläufe erhalten
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   Given in "Kohortenbildung" I have entered "70" in the "Alter" field "Min"
@@ -577,9 +577,9 @@ results:
   #   Then the "Kohortenanalyse" header still shows "Gefilterte Kohorte"
   #   And the "Verläufe" view shows the same number of cases as "Fälle in der aktuellen Kohorte"
   - item: Z0-P04/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P04/S4 — Verläufe-Überschrift nennt die aktive Kohorte wie der Kopf
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   Given a saved cohort "Testkohorte" exists
@@ -591,9 +591,9 @@ results:
   #   And the texts "Gespeicherte Kohorte" and "Ad-hoc-Filter" are not shown
   #   And with the UI language "English" the "Verläufe" heading reads "Testkohorte" and does not contain "Outcomes"
   - item: Z0-P04/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P04/S5 — Verläufe-Überschrift einer gefilterten Kohorte und ohne Kohorte
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   Given in "Kohortenbildung" I have entered "70" in the "Alter" field "Min"
@@ -605,9 +605,9 @@ results:
   #   And I open the tab "Verläufe"
   #   Then the "Verläufe" heading reads "Alle Patienten"
   - item: Z0-P04/S5
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P04/S6 — Unverändert geladene gespeicherte Kohorte behält ihren Namen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   Given a saved cohort "Testkohorte" exists
@@ -618,9 +618,9 @@ results:
   #   When in "Kohortenbildung" I load "Testkohorte", change one of its filters and click "Kohorte analysieren"
   #   Then the "Kohortenanalyse" header starts with "Aktive Kohorte: Gefilterte Kohorte"
   - item: Z0-P04/S6
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P17/S1 — Aktive Kohorte im Kopf beider Tabs
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -628,9 +628,9 @@ results:
   #   Then the "Kohortenanalyse" header reads "Aktive Kohorte: Testkohorte"
   #   And after opening the tab "Verläufe" the header still reads "Aktive Kohorte: Testkohorte"
   - item: Z0-P17/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P17/S2 — Gefilterte Kohorte wird ebenso benannt
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -638,9 +638,9 @@ results:
   #   When I open the cohort analysis for this filter
   #   Then the "Kohortenanalyse" header starts with "Aktive Kohorte: Gefilterte Kohorte"
   - item: Z0-P17/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P17/S3 — Vergleich wird im Kopf benannt
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -648,18 +648,18 @@ results:
   #   When I compare "Testkohorte" with "Vergleichskohorte"
   #   Then the "Kohortenanalyse" header reads "Aktive Kohorte: Testkohorte · verglichen mit: Vergleichskohorte"
   - item: Z0-P17/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P17/S4 — Keine Kohorte ausgewählt
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
   #   When I open "Analyse" from the navigation without choosing a cohort
   #   Then the header reads "Aktive Kohorte: Alle Patienten"
   - item: Z0-P17/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P05/S1 — Grundgesamtheit ist ohne eigene Kohortenbildung wählbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -669,9 +669,9 @@ results:
   #   Then the drawer "Kohorten vergleichen" lists "Alle Patienten" as its first comparison option
   #   And the option "Alle Patienten" shows the number of patients of all accessible cases
   - item: Z0-P05/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P05/S2 — Grundgesamtheit ist beim ersten Öffnen vorausgewählt
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -682,9 +682,9 @@ results:
   #   And the view shows "2 Kohorten verglichen"
   #   And the legend contains "Testkohorte" and "Alle Patienten"
   - item: Z0-P05/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P05/S3 — Grundgesamtheit lässt sich wieder abwählen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -695,9 +695,9 @@ results:
   #   Then the option "Alle Patienten" is not selected
   #   And the text "2 Kohorten verglichen" is not shown
   - item: Z0-P05/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P05/S4 — Gleiche Bezeichnung wie in der Einzelfallansicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -707,9 +707,9 @@ results:
   #   When I click "Compare cohorts"
   #   Then the drawer lists "All patients" as its first comparison option
   - item: Z0-P05/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P22/S1 — Kohortenwahl im Kopf der Kohortenanalyse
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -717,9 +717,9 @@ results:
   #   Then the header shows a selector "Kohorte wählen"
   #   And it lists "Alle Patienten", "Testkohorte" and "Vergleichskohorte"
   - item: Z0-P22/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P22/S2 — Gewählte Kohorte gilt für Verläufe
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -729,9 +729,9 @@ results:
   #   Then the "Verläufe" heading contains "Testkohorte"
   #   And the "Verläufe" view shows the same number of patients as the "Kohortenanalyse" header
   - item: Z0-P22/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P22/S3 — Wechsel in den Verläufen gilt auch für Aggregiert
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -742,9 +742,9 @@ results:
   #   Then the "Kohortenanalyse" header names "Vergleichskohorte"
   #   And the case count in the header equals the size of "Vergleichskohorte" shown in "Kohortenbildung"
   - item: Z0-P22/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P22/S4 — Wechsel der Kohorte beendet einen laufenden Vergleich nicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -755,9 +755,9 @@ results:
   #   Then the legend contains "Vergleichskohorte" and "Alle Patienten"
   #   And the legend does not contain "Testkohorte"
   - item: Z0-P22/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P06/S1 — Einstellungen überstehen den Wechsel zur Kohortenbildung
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -770,9 +770,9 @@ results:
   #   Then "Diagramm-Anzeige" shows the x-axis "Anzahl Behandlungen" selected
   #   And "Streuband (IQR)" is unticked
   - item: Z0-P06/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P06/S2 — Einstellungen gelten auch für eine neu gewählte Kohorte
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -786,9 +786,9 @@ results:
   #   Then "Diagramm-Anzeige" shows the x-axis "Anzahl Behandlungen" selected
   #   And "Streuband (IQR)" is unticked
   - item: Z0-P06/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P06/S3 — Einstellungen überstehen den Wechsel zum Tab Aggregiert
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -801,9 +801,9 @@ results:
   #   Then "Diagramm-Anzeige" shows the x-axis "Anzahl Behandlungen" selected
   #   And "Streuband (IQR)" is unticked
   - item: Z0-P06/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S1 — Vergleich im Tab Aggregiert starten
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -813,9 +813,9 @@ results:
   #   When I click "Kohorten vergleichen"
   #   Then the drawer "Kohorten vergleichen" opens with "Testkohorte" marked "Basis-Kohorte (fest)"
   - item: Z0-P23/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S2 — Aggregierte Abbildungen zeigen den Vergleich
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -826,9 +826,9 @@ results:
   #   And the diagnosis chart shows "2" cohorts
   #   And the age-versus-visus chart shows "2" series named "Testkohorte" and "Vergleichskohorte"
   - item: Z0-P23/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S3 — Vergleich zurücksetzen im Tab Aggregiert
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -838,9 +838,9 @@ results:
   #   Then the legend "Vergleichskohorte" is not shown
   #   And the charts show only "Testkohorte"
   - item: Z0-P23/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S4 — Vergleichsauswahl gilt für beide Tabs
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -851,9 +851,9 @@ results:
   #   Then the view shows "2 Kohorten verglichen"
   #   And after returning to the tab "Aggregiert" the legend still lists "Vergleichskohorte"
   - item: Z0-P23/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S5 — Gleiche Kohortenfarben in Aggregiert und Verläufe
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -862,9 +862,9 @@ results:
   #   Then the legend colour of "Testkohorte" on "Aggregiert" equals its legend colour on "Verläufe"
   #   And the legend colour of "Vergleichskohorte" on "Aggregiert" equals its legend colour on "Verläufe"
   - item: Z0-P23/S5
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S6 — Gleiche Achsenbeschriftung in Verläufe und Einzelfallansicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -874,9 +874,9 @@ results:
   #   Then both views label the visus axis "Visus (logMAR)"
   #   And both views label the CRT axis "Netzhautdicke (µm)"
   - item: Z0-P23/S6
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S7 — Gleiche Bezeichnung des Kohorten-Medians in Verläufe und Einzelfallansicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -886,9 +886,9 @@ results:
   #       vergleichen"
   #   Then the median line is named "Kohorten-Median CRT" in both views
   - item: Z0-P23/S7
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S8 — Gleiches Mouseover-Format in Aggregiert, Verläufe und Einzelfallansicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -898,9 +898,9 @@ results:
   #   Then each tooltip has "1" heading line with the x-axis value
   #   And each value row has the form "<Bezeichnung>: <Wert>"
   - item: Z0-P23/S8
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S9 — Gleiche Kohortenauswahl in Aggregiert, Verläufe und Einzelfallansicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -912,9 +912,9 @@ results:
   #   And each option reads "<Kohortenname> (N=<Anzahl> Patient:innen)"
   #   And the options are sorted the same way in all "3" views
   - item: Z0-P23/S9
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S10 — Einzelfallansicht nutzt dieselbe Auswahl mit genau einer Vergleichskohorte
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -934,9 +934,9 @@ results:
   #   When I untick "Testkohorte"
   #   Then no chart of the case shows a legend entry starting with "Kohorte"
   - item: Z0-P23/S10
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S11 — Einheitliches Erscheinungsbild der Kohortenauswahl
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -948,9 +948,9 @@ results:
   #   And with the theme "Dunkel" the panel background is dark and every option label is clearly readable in all
   #       three views
   - item: Z0-P23/S11
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass, same observation as rounds 2/3 (T1 -> pass), taken over"
   # Z0-P23/S12 — Verläufe bleiben bei großen Kohorten bedienbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -962,9 +962,9 @@ results:
   #   Then the chart shows the new state at most "2" s after the click
   #   And after ticking "Streuband (IQR)" again the chart shows the new state at most "2" s after the click
   - item: Z0-P23/S12
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S13 — Einheitliches Erscheinungsbild der Diagramme
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -976,9 +976,9 @@ results:
   #   And with the theme "Dunkel" the median stays clearly visible on the card background (a lighter shade of the
   #       same colour is allowed)
   - item: Z0-P23/S13
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass (same look as round 3; smaller case-view title/tick sizes noted)"
   # Z0-P23/S14 — Achsenbeschriftungen der Verläufe zeigen gerundete Werte
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -989,9 +989,9 @@ results:
   #   And every y-axis tick label is a multiple of "1", "2", "2.5" or "5" times a power of ten
   #   And no tick label shows more than "2" decimal places
   - item: Z0-P23/S14
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S15 — Kurven bleiben innerhalb der Diagrammfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1000,9 +1000,9 @@ results:
   #   And "Individuelle Kurven" is ticked in "Diagramm-Anzeige"
   #   Then no curve, point or band of any chart card is drawn outside the plot area of that card
   - item: Z0-P23/S15
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S16 — Einheitliches Zahlenformat in Aggregiert, Verläufe und Einzelfallansicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1013,9 +1013,9 @@ results:
   #   Then every decimal number in the tooltips and axis tick labels uses a decimal comma, e.g. "0,5" and not "0.5"
   #   And with the UI language "English" every decimal number uses a decimal point, e.g. "0.5"
   - item: Z0-P23/S16
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S17 — Gefilterte, nicht gespeicherte Kohorte lässt sich vergleichen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1030,9 +1030,9 @@ results:
   #   Then the legend lists the "Gefilterte Kohorte" entry and "Alle Patienten" with their patient counts
   #   And after opening the tab "Verläufe" the legend still lists both cohorts
   - item: Z0-P23/S17
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S18 — Gefilterte Kohorte steht in beiden Auswahlen direkt nach Alle Patienten
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1052,9 +1052,9 @@ results:
   #   Then the header reads "Aktive Kohorte: " followed by the "Gefilterte Kohorte" entry
   #   And the legend lists the "Gefilterte Kohorte" entry and "Alle Patienten" with their patient counts
   - item: Z0-P23/S18
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P23/S19 — Zeitachsentitel steht unterhalb des Zeitbereichsreglers
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1067,9 +1067,9 @@ results:
   #       Anzeige"
   #   And the same holds when I compare "Testkohorte" with "Alle Patienten"
   - item: Z0-P23/S19
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P26/S1 — Grundgesamtheit als erste Vergleichsoption
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1079,9 +1079,9 @@ results:
   #   Then the drawer lists "Alle Patienten" as its first comparison option
   #   And the option "Alle Patienten" is selected
   - item: Z0-P26/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P26/S2 — Vergleich mit der Grundgesamtheit
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1092,9 +1092,9 @@ results:
   #   Then the legend lists "Testkohorte" and "Alle Patienten" with their patient counts
   #   And the diagnosis chart shows "2" cohorts
   - item: Z0-P26/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P26/S3 — Grundgesamtheit im Vergleich nutzt die Fälle aller berechtigten Standorte
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1104,9 +1104,9 @@ results:
   #   Then the patient count of "Alle Patienten" equals the patient count shown for "Alle Patienten" in the
   #       "Einzelfallansicht" selector "Vergleichskohorte wählen"
   - item: Z0-P26/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P26/S4 — Basis-Kohorte bleibt im Vergleich mit der Grundgesamtheit sichtbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1117,9 +1117,9 @@ results:
   #       Patienten"
   #   And the points of "Testkohorte" are visible in the colour of "Testkohorte" in the legend
   - item: Z0-P26/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P26/S5 — Basis-Kohorte bleibt nach Wechsel der Vergleichskohorte sichtbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1132,9 +1132,9 @@ results:
   #   Then in the chart "Alter vs. Visus nach Kohorte" the series "Testkohorte" is drawn on top of the series "Alle
   #       Patienten"
   - item: Z0-P26/S5
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P26/S6 — Punkte mehrerer Kohorten bleiben im Vergleich sichtbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1145,9 +1145,9 @@ results:
   #       "Alle Patienten" at the same position
   #   And the visible ring of that larger point has the colour of "Alle Patienten" in the legend
   - item: Z0-P26/S6
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P03/S1 — Veränderungsdarstellung CRT nennt Größe, Bezug und Einheit
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1157,9 +1157,9 @@ results:
   #   Given the y-axis shows the change from baseline in µm
   #   Then the y-axis title reads "CRT-Veränderung zum Ausgangswert (µm)"
   - item: Z0-P03/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P03/S2 — Prozentuale Veränderung CRT
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1169,9 +1169,9 @@ results:
   #   When I set the y-axis to the percentage change in "Diagramm-Anzeige"
   #   Then the y-axis title reads "CRT-Veränderung zum Ausgangswert (%)"
   - item: Z0-P03/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P03/S3 — Absolutwerte CRT
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1181,9 +1181,9 @@ results:
   #   When I set the y-axis to absolute values in "Diagramm-Anzeige"
   #   Then the y-axis title reads "Netzhautdicke (µm)"
   - item: Z0-P03/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P03/S4 — Veränderungsdarstellung Visus
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1193,9 +1193,9 @@ results:
   #   When I open the metric tab "Visus"
   #   Then the y-axis title reads "Visus-Veränderung zum Ausgangswert (logMAR)"
   - item: Z0-P03/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P03/S5 — Erklärung per Mouseover an der Y-Achse
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1206,9 +1206,9 @@ results:
   #   Then a tooltip contains "Ausgangswert"
   #   And the tooltip contains "erste Messung"
   - item: Z0-P03/S5
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P03/S6 — Englische Oberfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1218,9 +1218,9 @@ results:
   #   Given the UI language is "English"
   #   Then the y-axis title reads "CRT change from baseline (µm)"
   - item: Z0-P03/S6
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P03/S7 — Infosymbol verdeckt den Y-Achsentitel nicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1236,9 +1236,9 @@ results:
   #       card, including the closing ")"
   #   And the same holds with the UI language "English"
   - item: Z0-P03/S7
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P08/S1 — Kopfzeile des Mouseovers nennt Achse und x-Wert
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1250,9 +1250,9 @@ results:
   #   When I hover over the median point at x = 5 of "Testkohorte"
   #   Then the tooltip heading reads "Anzahl Behandlungen: 5"
   - item: Z0-P08/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P08/S2 — Zeilen des Mouseovers sind beschriftet und der Kohorte zugeordnet
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1266,9 +1266,9 @@ results:
   #   And that row shows a value with the unit "µm"
   #   And the row "Testkohorte · Median" has the legend colour of "Testkohorte"
   - item: Z0-P08/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P08/S3 — Exakter Messpunkt bei ganzzahliger Behandlungsanzahl
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1281,9 +1281,9 @@ results:
   #   Then a median point of "Testkohorte" is highlighted at exactly x = "5"
   #   And no median point of "Testkohorte" lies between x = "4" and x = "5"
   - item: Z0-P08/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P08/S4 — Zeitachse im Mouseover
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1296,9 +1296,9 @@ results:
   #   When I hover over any median point of "Testkohorte"
   #   Then the tooltip heading starts with "Tage seit Baseline:"
   - item: Z0-P08/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P08/S5 — Hervorhebung des Messpunkts wie in der Einzelfallansicht
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And saved cohorts "Testkohorte" and "Vergleichskohorte" exist
@@ -1311,9 +1311,9 @@ results:
   #   Then the hovered point is visibly enlarged like the active point in the "Einzelfallansicht"
   #   And the tooltip uses the same box layout as the tooltip of the "Einzelfallansicht"
   - item: Z0-P08/S5
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P20/S1 — Mouseover eines Einzelverlaufs nennt Pseudonym und Aktion
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1324,9 +1324,9 @@ results:
   #   Then the tooltip shows the pseudonym of that patient after "Patient"
   #   And the tooltip ends with "Klicken öffnet die Einzelfallansicht"
   - item: Z0-P20/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P20/S2 — Zeiger zeigt Klickbarkeit
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1336,9 +1336,9 @@ results:
   #   When I hover over a measurement point of a per-patient curve
   #   Then the mouse cursor is "pointer"
   - item: Z0-P20/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P20/S3 — Englische Oberfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1349,9 +1349,9 @@ results:
   #   When I hover over a measurement point of a per-patient curve
   #   Then the tooltip ends with "Click to open the case view"
   - item: Z0-P20/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P09/S1 — Anzahl kritischer Fälle ist bedienbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists that contains at least "1" case with a CRT
@@ -1359,9 +1359,9 @@ results:
   #   (Background, all scenarios) And I open the cohort analysis for "Testkohorte"
   #   Then the text "Fälle mit kritischen Werten (CRT > 400 µm)" is part of a button
   - item: Z0-P09/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass (intent met (count is a button); wording '(CRT > 400 µm)' superseded by AT-M-016)"
   # Z0-P09/S2 — Liste der kritischen Fälle
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists that contains at least "1" case with a CRT
@@ -1372,9 +1372,9 @@ results:
   #   And the list has as many entries as the number shown before "Fälle mit kritischen Werten (CRT > 400 µm)"
   #   And each entry shows the pseudonym and the highest CRT value in "µm"
   - item: Z0-P09/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass (intent met (list with N entries, pseudonym); 'highest CRT in µm' superseded by AT-M-016 (per-metric counts))"
   # Z0-P09/S3 — Vollständige Fallansicht aus der Liste öffnen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists that contains at least "1" case with a CRT
@@ -1385,9 +1385,9 @@ results:
   #   Then the "Einzelfallansicht" of that case opens
   #   And its header shows the pseudonym of the list entry next to "Pseudonym"
   - item: Z0-P09/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P09/S4 — Zurück zur Kohortenanalyse
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists that contains at least "1" case with a CRT
@@ -1397,9 +1397,9 @@ results:
   #   When I click "Zurück"
   #   Then the "Kohortenanalyse" shows the cohort "Testkohorte" again
   - item: Z0-P09/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P12/S1 — Option zum Hervorheben
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists that contains at least "1" case with a CRT
@@ -1411,9 +1411,9 @@ results:
   #   Then a checkbox "Fälle mit kritischen Werten hervorheben" is shown
   #   And "Fälle mit kritischen Werten hervorheben" is unticked by default
   - item: Z0-P12/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P12/S2 — Kritische Fälle werden hervorgehoben
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists that contains at least "1" case with a CRT
@@ -1426,9 +1426,9 @@ results:
   #       (CRT > 400 µm)"
   #   And the legend contains "Fälle mit kritischen Werten"
   - item: Z0-P12/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P12/S3 — Hervorgehobenen Fall öffnen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists that contains at least "1" case with a CRT
@@ -1441,9 +1441,9 @@ results:
   #   Then the "Einzelfallansicht" of that patient opens
   #   And its CRT chart contains a value above "400" µm
   - item: Z0-P12/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P19/S1 — Pseudonyme in den Rohdaten sind Links
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1452,9 +1452,9 @@ results:
   #   (Background, all scenarios) And I click "Rohdaten anzeigen"
   #   Then each value in the column "Pseudonym" is a link
   - item: Z0-P19/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P19/S2 — Einzelfallansicht aus den Rohdaten öffnen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1465,9 +1465,9 @@ results:
   #   Then the "Einzelfallansicht" of that case opens
   #   And its header shows the pseudonym from the column "Pseudonym" of that row
   - item: Z0-P19/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P19/S3 — CSV-Export bleibt unverändert
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1478,9 +1478,9 @@ results:
   #   Then the exported file has the column "Pseudonym" as before
   #   And the column "Pseudonym" contains plain text without link markup such as "http"
   - item: Z0-P19/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P13/S1 — Hinweis ohne Interaktion sichtbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1490,9 +1490,9 @@ results:
   #   Then the text "Klicken Sie auf eine Kurve oder einen Messpunkt, um die Einzelfallansicht zu öffnen." is
   #       visible directly above the chart
   - item: Z0-P13/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P13/S2 — Hinweis bei ausgeblendeten Einzelverläufen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1502,9 +1502,9 @@ results:
   #   Then the hint reads "Blenden Sie unter „Diagramm-Anzeige“ individuelle Kurven ein, um einzelne Fälle zu
   #       öffnen."
   - item: Z0-P13/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P13/S3 — Englische Oberfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1515,9 +1515,9 @@ results:
   #   Then the text "Click a curve or a measurement point to open the case view." is visible directly above the
   #       chart
   - item: Z0-P13/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P11/S1 — Hilfe-Schaltfläche im Verläufe-Tab
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1525,9 +1525,9 @@ results:
   #   (Background, all scenarios) And I open the tab "Verläufe"
   #   Then a button with the accessible name "Hilfe zu Verläufen" is visible next to "Diagramm-Anzeige"
   - item: Z0-P11/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P11/S2 — Hilfe erklärt Einzelfallauswahl, Vergleich und Anzeige
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1540,9 +1540,9 @@ results:
   #   And it contains "Diagramm-Anzeige"
   #   And it contains "Rohdaten anzeigen"
   - item: Z0-P11/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P11/S3 — Hilfe schließen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1553,9 +1553,9 @@ results:
   #   Then the dialog "Hilfe zu Verläufen" is closed
   #   And the focus returns to the button "Hilfe zu Verläufen"
   - item: Z0-P11/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P11/S4 — Englische Oberfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And a saved cohort "Testkohorte" exists
@@ -1565,18 +1565,18 @@ results:
   #   When I click "Help on trajectories"
   #   Then a dialog "Help on trajectories" opens
   - item: Z0-P11/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P15/S1 — Vollständiger Titel ohne Kohortenvergleich
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open the "Einzelfallansicht" of any case with at least "2" visus
   #       measurements
   #   Then the second chart is titled "Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)"
   - item: Z0-P15/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P15/S2 — Vollständiger Titel mit Kohortenvergleich
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open the "Einzelfallansicht" of any case with at least "2" visus
@@ -1584,9 +1584,9 @@ results:
   #   When I click "Kohorten vergleichen" and tick "Alle Patienten"
   #   Then the second chart is titled "Veränderung von Visus und CRT zum Ausgangswert (jeweils erste Messung)"
   - item: Z0-P15/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P15/S3 — Englische Oberfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open the "Einzelfallansicht" of any case with at least "2" visus
@@ -1594,9 +1594,9 @@ results:
   #   Given the UI language is "English"
   #   Then the second chart is titled "Change in visual acuity and CRT from baseline (first measurement of each)"
   - item: Z0-P15/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P15/S4 — Legende und Achsenbeschriftung bleiben unverändert
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open the "Einzelfallansicht" of any case with at least "2" visus
@@ -1604,9 +1604,9 @@ results:
   #   When I click "Kohorten vergleichen" and tick "Alle Patienten"
   #   Then legend entries and axis labels of the second chart are the same as before the change
   - item: Z0-P15/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass, same observation as rounds 2/3 (T1 -> pass), taken over"
   # Z0-P14/S1 — Einzelfallansicht als deutliche Schaltfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1614,9 +1614,9 @@ results:
   #   Then the case panel shows a button "Vollständige Fallansicht" in its header row next to the pseudonym
   #   And the button has the tooltip "Einzelfallansicht mit Verläufen und Vergleich mit einer Kohorte öffnen"
   - item: Z0-P14/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P14/S2 — Hinweis auf den Kohortenvergleich
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1624,9 +1624,9 @@ results:
   #   Then the case panel shows the text "In der vollständigen Fallansicht können Sie diesen Fall mit einer Kohorte
   #       vergleichen."
   - item: Z0-P14/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P14/S3 — Einzelfallansicht öffnen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1635,9 +1635,9 @@ results:
   #   Then the "Einzelfallansicht" of the selected case opens
   #   And it shows the selector "Vergleichskohorte wählen"
   - item: Z0-P14/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass, same observation as rounds 2/3 (T1 -> pass), taken over"
   # Z0-P24/S1 — Bestätigen erklärt Wirkung und Geltungsbereich
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1647,9 +1647,9 @@ results:
   #   And the tooltip contains "gilt nur für Ihr Benutzerkonto"
   #   And the tooltip contains "Die Daten im Quellsystem werden nicht verändert"
   - item: Z0-P24/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P24/S2 — Ausschließen erklärt Wirkung und Geltungsbereich
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1659,9 +1659,9 @@ results:
   #   And the tooltip contains "gilt nur für Ihr Benutzerkonto"
   #   And the tooltip contains "rückgängig"
   - item: Z0-P24/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P24/S3 — Erklärung per Tastatur erreichbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1670,9 +1670,9 @@ results:
   #   Then the same explanation is shown or announced as accessible description containing "gilt nur für Ihr
   #       Benutzerkonto"
   - item: Z0-P24/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P24/S4 — Englische Oberfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1681,9 +1681,9 @@ results:
   #   When I hover over the button "Exclude from analyses"
   #   Then a tooltip contains "applies to your user account only"
   - item: Z0-P24/S4
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P25/S1 — Therapiestatus-Kennzeichen nutzen eine eigene Farbfamilie
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1691,27 +1691,27 @@ results:
   #   Then the background colours of "AB" and "UB" differ from the colours used for "auffällig" and for "Kritisch"
   #   And "AB" and "UB" differ from each other
   - item: Z0-P25/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P25/S2 — Kennzeichen sind auch ohne Farbe unterscheidbar
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
   #   Then the badge "AB" has the tooltip or accessible name "Therapieabbrecher"
   #   And the badge "UB" has the tooltip or accessible name "Therapieunterbrecher"
   - item: Z0-P25/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P25/S3 — Kein Verwechseln neben Werten
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
   #   When I select a case with the badge "UB" that also has an anomalous value
   #   Then the therapy status badge and the value status "auffällig" are clearly different colours in the case panel
   - item: Z0-P25/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P16/S1 — Alle Filter in einem Filterbereich
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1719,18 +1719,18 @@ results:
   #       "CRT-Wert" and the search field "Pseudonym suchen..."
   #   And no filter control of the case list is placed outside the region "Filterkriterien"
   - item: Z0-P16/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P16/S2 — Kohortenauswahl bleibt eine einzelne Schaltfläche
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
   #   Then exactly "1" control labelled "Kohorte" is shown
   #   And it is placed directly next to the region "Filterkriterien"
   - item: Z0-P16/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P16/S3 — Filter wirken weiterhin
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   (Background, all scenarios) And I open "Datenqualität"
@@ -1739,17 +1739,17 @@ results:
   #   And I choose "Therapieunterbrecher" in "Therapiestatus"
   #   Then every case in the case list carries the badge "UB"
   - item: Z0-P16/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P18/S1 — Fallsuche in der Navigation
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   When I open, one after another, "Startseite", "Kohortenbildung", "Analyse" and "Datenqualität"
   #   Then each of the "4" pages shows the search field "Fall öffnen (Pseudonym)" in the navigation
   - item: Z0-P18/S1
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P18/S2 — Fall über die Navigation öffnen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   Given I am on "Analyse"
@@ -1757,18 +1757,18 @@ results:
   #   And I choose that pseudonym from the suggestions
   #   Then the "Einzelfallansicht" of that case opens
   - item: Z0-P18/S2
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # Z0-P18/S3 — Nur berechtigte Fälle werden vorgeschlagen
   #   (Background, all scenarios) Given I am logged in as "klinikleitung"
   #   Given I am logged in as a user restricted to "1" site
   #   When I type the first "8" characters of a pseudonym of another site into "Fall öffnen (Pseudonym)"
   #   Then the suggestion list shows "Kein Fall gefunden"
   - item: Z0-P18/S3
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # ===== Regression: registry browser procedures on changed files
   # UIR-ADMIN-001 — Non-admin never sees the user table on /admin — Route `/admin`
   #   1. Log in as forscher1 (role Forscher/in).
@@ -5214,18 +5214,18 @@ results:
   #   2. Stichprobe von Zeitpunkten mit Sollwerten vergleichen
   #   Expected: Verlauf wird korrekt dargestellt; Achsen/Einheiten beschriftet; Werte entsprechen Referenzberechnung
   - item: AT-ANL-002-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-ANL-002-02 — EMDREQ-ANL-002 Zeitliche Verlaufsdarstellung (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: ≥2 Subkohorten gebildet
   #   1. Vergleichsdarstellung der Subkohorten im zeitlichen Verlauf aufrufen
   #   Expected: Subkohorten werden vergleichend (unterscheidbar, mit Legende) dargestellt
   - item: AT-ANL-002-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-DAT-001-01 — EMDREQ-DAT-001 Landing Page nach Systemstart (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Aktives Konto
@@ -5235,9 +5235,9 @@ results:
   #   Expected: Nach Anmeldung wird die Landing Page mit allgemeinen Informationen zur Datengrundlage angezeigt; sie
   #       ist jederzeit über die Navigation erreichbar
   - item: AT-DAT-001-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-DAT-002-01 — EMDREQ-DAT-002 Anzeige angeschlossener Zentren und Standorte (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet als Forscher*in; synthetischer Referenzdatensatz mit bekannten Sollwerten im EMD
@@ -5247,9 +5247,9 @@ results:
   #   Expected: Alle angeschlossenen Zentren werden mit Name des Zentrums und zugehörigem Standort angezeigt; keine
   #       fehlenden/zusätzlichen Einträge
   - item: AT-DAT-002-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-DAT-003-01 — EMDREQ-DAT-003 Anzeige der verfügbaren Datengrundlage je Zentrum (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet als Forscher*in; synthetischer Referenzdatensatz mit bekannten Sollwerten im EMD
@@ -5259,9 +5259,9 @@ results:
   #   Expected: Je Zentrum/Standort werden Angaben zur verfügbaren Datengrundlage angezeigt und stimmen mit den
   #       Sollwerten überein
   - item: AT-DAT-003-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-DAT-003-02 — EMDREQ-DAT-003 Anzeige der verfügbaren Datengrundlage je Zentrum (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Variante: Gesamtzahl behandelter Patient*innen wird geliefert / nicht geliefert
@@ -5269,9 +5269,9 @@ results:
   #   Expected: Wird die Gesamtzahl bereitgestellt, wird sie angezeigt; fehlt sie, wird kein
   #       falscher/Platzhalterwert angezeigt (z. B. „nicht verfügbar“)
   - item: AT-DAT-003-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "not testable"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1: not testable (seed delivers a total; the 'no total delivered' variant needs other bundles; as rounds 2/3)"
   # AT-DAT-004-01 — EMDREQ-DAT-004 Anzeige des Aktualitätsstands (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Zeitpunkt der letzten erfolgreichen DSF-Datenbereitstellung bekannt (Log)
@@ -5281,9 +5281,9 @@ results:
   #   Expected: Angezeigter Zeitpunkt entspricht der letzten erfolgreichen Bereitstellung und aktualisiert sich nach
   #       neuer Bereitstellung
   - item: AT-DAT-004-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "not testable"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: not testable (static seed, no DSF log and no new provisioning in the container; shown date equals bundle lastUpdated)"
   # AT-DAT-004-02 — EMDREQ-DAT-004 Anzeige des Aktualitätsstands (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Fehlgeschlagene DSF-Bereitstellung simulierbar
@@ -5291,18 +5291,18 @@ results:
   #   2. Aktualitätsstand prüfen
   #   Expected: Zeitpunkt bleibt auf der letzten erfolgreichen Bereitstellung stehen
   - item: AT-DAT-004-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "not testable"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, not testable), reviewed T1: not testable (no DSF provisioning in the container that could fail)"
   # AT-FALL-001-01 — EMDREQ-FALL-001 Auswahl eines Falls aus einer Kohorte (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Kohorte mit Fällen angezeigt
   #   1. Einzelnen Fall aus Fallliste auswählen
   #   Expected: Detailansicht des gewählten Falls öffnet sich; angezeigtes Pseudonym entspricht der Auswahl
   - item: AT-FALL-001-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-FALL-002-01 — EMDREQ-FALL-002 Anzeige pseudonymisierter Falldaten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Fall geöffnet
@@ -5311,9 +5311,9 @@ results:
   #   Expected: Falldaten werden ausschließlich pseudonymisiert angezeigt; keine direkten Identifikatoren (Name,
   #       Adresse, KIS-/Fallnummer o. Ä.)
   - item: AT-FALL-002-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-FALL-003-01 — EMDREQ-FALL-003 Darstellung von Verlaufsdaten eines Falls (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Fall mit mehreren Messwerten, Untersuchungen und Behandlungsereignissen (z. B. Injektionen) im
@@ -5323,9 +5323,9 @@ results:
   #   Expected: Messwerte, Untersuchungen und Behandlungsereignisse werden zeitlich korrekt und vollständig
   #       dargestellt
   - item: AT-FALL-003-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-FALL-004-01 — EMDREQ-FALL-004 Anzeige relevanter Parameter und Ereignisse (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: wie oben
@@ -5333,9 +5333,9 @@ results:
   #   2. Abgeleitete Werte nachrechnen
   #   Expected: Alle drei Darstellungsarten vorhanden; abgeleitete Werte stimmen mit Referenzberechnung überein
   - item: AT-FALL-004-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass, same observation as rounds 2/3 (T1 -> pass), taken over (known Z0-R1-D8, deferred)"
   # AT-FALL-005-01 — EMDREQ-FALL-005 Kennzeichnung auffälliger Werte im Einzelfall (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Fall mit kritischem Wert, AE und starker Abweichung; Kriterien definiert
@@ -5343,9 +5343,9 @@ results:
   #   2. Kennzeichnungen prüfen
   #   Expected: Kritische Werte, AE und starke Abweichungen sind visuell gekennzeichnet; unauffällige Werte nicht
   - item: AT-FALL-005-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-FALL-006-01 — EMDREQ-FALL-006 Vergleich eines Falls mit Kohortenwerten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Fall innerhalb einer Kohorte geöffnet
@@ -5354,9 +5354,9 @@ results:
   #   Expected: Patient*innenwerte und aggregierte Kohortenwerte werden gemeinsam dargestellt; Aggregat korrekt;
   #       Aggregationsmethode (z. B. Median/MW) ausgewiesen
   - item: AT-FALL-006-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass, same observation as rounds 2/3 (T1 -> pass), taken over"
   # AT-KOH-001-01 — EMDREQ-KOH-001 Filterparameter konfigurieren (AT case; steps in RESULT.yaml)
   #   Role: Techn. Admin
   #   Preconditions: Zugriff auf Konfiguration; Liste der verfügbaren Kerndatensatz-Merkmale (MVP: u. a. Visus,
@@ -5366,9 +5366,9 @@ results:
   #   3. Als Forscher*in Filteroberfläche prüfen
   #   Expected: Änderung der Konfiguration wird in der Filteroberfläche wirksam
   - item: AT-KOH-001-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "not testable"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1: not testable (no cohort filter configuration in admin /settings; as rounds 2/3)"
   # AT-KOH-001-02 — EMDREQ-KOH-001 Filterparameter konfigurieren (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet als Forscher*in; synthetischer Referenzdatensatz mit bekannten Sollwerten im EMD
@@ -5376,9 +5376,9 @@ results:
   #   1. Angebotene Filterparameter mit Merkmalsliste des EyeMatics-Kerndatensatzes abgleichen
   #   Expected: Es werden ausschließlich Merkmale angeboten, die im Kerndatensatz vorhanden und verfügbar sind
   - item: AT-KOH-001-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass, same observation as rounds 2/3 (T1 -> pass), taken over"
   # AT-KOH-002-01 — EMDREQ-KOH-002 Definition von Filterkriterien für Kohorten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet als Forscher*in; synthetischer Referenzdatensatz mit bekannten Sollwerten im EMD
@@ -5389,9 +5389,9 @@ results:
   #   Expected: Bereichsfilter für numerische und zeitliche Merkmale funktionieren; Grenzwerte werden korrekt
   #       (inkl./exkl. wie dokumentiert) behandelt
   - item: AT-KOH-002-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R3-D18 (deferred) -> Z0-R4-D10; taken over from round 3"
   # AT-KOH-002-02 — EMDREQ-KOH-002 Definition von Filterkriterien für Kohorten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet als Forscher*in; synthetischer Referenzdatensatz mit bekannten Sollwerten im EMD
@@ -5400,9 +5400,9 @@ results:
   #   2. Kombination mehrerer Kriterien
   #   Expected: Mehrfachauswahl wird unterstützt; kombinierte Kriterien liefern die Sollmenge
   - item: AT-KOH-002-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-KOH-002-03 — EMDREQ-KOH-002 Definition von Filterkriterien für Kohorten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet als Forscher*in; synthetischer Referenzdatensatz mit bekannten Sollwerten im EMD
@@ -5410,9 +5410,9 @@ results:
   #   1. Ungültigen Bereich eingeben (Min > Max, nicht-numerische Eingabe, Datum in falschem Format)
   #   Expected: Eingabe wird validiert; verständliche Fehlermeldung; keine fehlerhafte Abfrage
   - item: AT-KOH-002-03
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass (Min > Max and non-numeric input validated, no query; date-format part needs the missing date filter, counted as Z0-R4-D10 under AT-KOH-002-01)"
   # AT-KOH-003-01 — EMDREQ-KOH-003 Filterung und Anzeige von Kohorten und Subkohorten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet als Forscher*in; synthetischer Referenzdatensatz mit bekannten Sollwerten im EMD
@@ -5421,9 +5421,9 @@ results:
   #   2. Fallanzahl und Fallliste mit Sollwerten vergleichen
   #   Expected: Fallanzahl und angezeigte Fälle entsprechen exakt der Sollmenge
   - item: AT-KOH-003-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-KOH-003-02 — EMDREQ-KOH-003 Filterung und Anzeige von Kohorten und Subkohorten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Kohorte aus vorherigem Test vorhanden
@@ -5432,9 +5432,9 @@ results:
   #   Expected: Subkohorten sind Teilmengen der übergeordneten Kohorte; mehrstufige Unterteilung möglich; Fälle
   #       werden angezeigt
   - item: AT-KOH-003-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "fail"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, fail), reviewed T1: confirmed fail, repeat of Z0-R3-D20 (deferred) -> Z0-R4-D11; taken over from round 3"
   # AT-KOH-003-03 — EMDREQ-KOH-003 Filterung und Anzeige von Kohorten und Subkohorten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet als Forscher*in; synthetischer Referenzdatensatz mit bekannten Sollwerten im EMD
@@ -5442,9 +5442,9 @@ results:
   #   1. Kriterien wählen, die keine Treffer liefern
   #   Expected: Leere Ergebnismenge wird eindeutig als „0 Fälle“ dargestellt; kein Fehler
   - item: AT-KOH-003-03
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-KOH-004-01 — EMDREQ-KOH-004 Speichern von Suchdefinitionen (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Kohorte mit Kriterien definiert
@@ -5454,18 +5454,18 @@ results:
   #   Expected: Suchdefinition inkl. aller Filterkriterien und Name ist persistent gespeichert und vollständig
   #       wiederherstellbar
   - item: AT-KOH-004-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-KOH-004-02 — EMDREQ-KOH-004 Speichern von Suchdefinitionen (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: wie oben
   #   1. Speichern ohne Namen bzw. mit bereits vergebenem Namen versuchen
   #   Expected: Verhalten ist definiert (Validierung oder eindeutige Unterscheidung); kein stiller Datenverlust
   - item: AT-KOH-004-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-KOH-005-01 — EMDREQ-KOH-005 Anzeige und Sortierung gespeicherter Suchdefinitionen (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: ≥3 Suchdefinitionen mit unterschiedlichen Namen und Datumswerten gespeichert
@@ -5476,9 +5476,9 @@ results:
   #   Expected: Alle Definitionen werden angezeigt; Sortierung nach Name und Datum korrekt; Auswahl lädt die
   #       Definition
   - item: AT-KOH-005-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1: pass, same observation as rounds 2/3 (toggle accepted), taken over"
   # AT-KOH-006-01 — EMDREQ-KOH-006 Erneute Ausführung gespeicherter Suchdefinitionen (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Gespeicherte Suchdefinition; Ergebnisanzahl vor Datenaktualisierung notiert
@@ -5487,9 +5487,9 @@ results:
   #   Expected: Ausführung erfolgt auf aktueller Datengrundlage; Ergebnis entspricht neuer Sollmenge (Änderung
   #       nachvollziehbar)
   - item: AT-KOH-006-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "not testable"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1: not testable (needs a data update with changed test data (host access); as rounds 2/3)"
   # AT-KOH-007-01 — EMDREQ-KOH-007 Export von Kohorten (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Nur falls Could-Anforderung umgesetzt; Daten mehrerer Standorte vorhanden
@@ -5498,9 +5498,9 @@ results:
   #   Expected: Export enthält ausschließlich Daten des eigenen Standorts in pseudonymer Form; keine direkten
   #       Identifikatoren
   - item: AT-KOH-007-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-QUAL-009-01 — EMDREQ-QUAL-009 Kennzeichnung von Therapieabbruch/-unterbrechung (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Referenzfälle mit bekannten Therapielücken (z. B. Injektionsintervalle)
@@ -5510,9 +5510,9 @@ results:
   #   Expected: Fälle werden gemäß Kriterium korrekt als Abbruch/Unterbrechung gekennzeichnet; zugrunde liegendes
   #       Kriterium wird angezeigt; Änderung wirkt sich korrekt aus
   - item: AT-QUAL-009-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-QUAL-010-01 — EMDREQ-QUAL-010 Filterung therapiebezogener Kennzeichnungen (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Kennzeichnungen aus QUAL-009 vorhanden
@@ -5520,9 +5520,9 @@ results:
   #   2. Nach Therapieunterbrecher*innen filtern
   #   Expected: Filter liefern exakt die gekennzeichneten Fälle
   - item: AT-QUAL-010-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-001-01 — EMDREQ-USM-001 Einrichtung von Nutzerkonten (AT case; steps in RESULT.yaml)
   #   Role: Techn. Admin
   #   Preconditions: Angemeldet als Techn. Admin; mind. 2 Standorte im System hinterlegt
@@ -5532,9 +5532,9 @@ results:
   #   Expected: Konto wird angelegt und in der Kontenliste mit Kennung, Rolle und Standort angezeigt; Anmeldung mit
   #       dem neuen Konto ist möglich
   - item: AT-USM-001-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-001-02 — EMDREQ-USM-001 Einrichtung von Nutzerkonten (AT case; steps in RESULT.yaml)
   #   Role: Techn. Admin
   #   Preconditions: wie oben
@@ -5542,9 +5542,9 @@ results:
   #   2. Speichern und Kontodetails öffnen
   #   Expected: Beide Standorte sind dem Konto zugeordnet und werden angezeigt
   - item: AT-USM-001-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-001-03 — EMDREQ-USM-001 Einrichtung von Nutzerkonten (AT case; steps in RESULT.yaml)
   #   Role: Techn. Admin
   #   Preconditions: wie oben
@@ -5554,9 +5554,9 @@ results:
   #   Expected: Speichern wird jeweils verhindert; verständliche Validierungsmeldung benennt das fehlende
   #       Pflichtfeld
   - item: AT-USM-001-03
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-004-01 — EMDREQ-USM-004 Autorisierung (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Konto mit Rolle Forscher*in, Standort A
@@ -5566,9 +5566,9 @@ results:
   #   Expected: Datenanzeige/Analysen zugänglich; Nutzer- und Systemadministration weder im Menü sichtbar noch per
   #       direkter URL/API aufrufbar (Zugriff verweigert)
   - item: AT-USM-004-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-004-02 — EMDREQ-USM-004 Autorisierung (AT case; steps in RESULT.yaml)
   #   Role: Techn. Admin
   #   Preconditions: Konto mit Rolle Techn. Admin
@@ -5577,9 +5577,9 @@ results:
   #   3. Datenanzeige/Analysen aufrufen (Menü und direkte URL)
   #   Expected: Nutzer- und Systemadministration zugänglich; Datenverarbeitung/-anzeige verweigert
   - item: AT-USM-004-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1: pass, same observation as rounds 2/3 (admin data access is role design), taken over"
   # AT-USM-004-03 — EMDREQ-USM-004 Autorisierung (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Konto mit Standort A; Daten von Standorten A und B vorhanden
@@ -5588,9 +5588,9 @@ results:
   #   Expected: Zugriff wird gemäß Standortzuordnung geprüft und beschränkt; Prüfung greift auch bei Direktaufruf
   #       (serverseitig)
   - item: AT-USM-004-03
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md, review), reviewed T1: pass, same observation as rounds 2/3 (T1 -> pass), taken over"
   # AT-USM-005-01 — EMDREQ-USM-005 Authentisierung (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Aktives Konto mit eingerichtetem 2. Faktor (z. B. OTP)
@@ -5598,9 +5598,9 @@ results:
   #   2. Korrekten OTP eingeben
   #   Expected: Anmeldung erfolgreich; Weiterleitung zur Landing Page
   - item: AT-USM-005-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "not testable"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1: not testable (needs an enrolled second factor and an authenticator app; as rounds 2/3)"
   # AT-USM-005-02 — EMDREQ-USM-005 Authentisierung (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: wie oben
@@ -5608,9 +5608,9 @@ results:
   #   2. 2. Faktor auslassen bzw. falschen/abgelaufenen OTP eingeben
   #   Expected: Anmeldung wird abgewiesen; ohne gültigen 2. Faktor kein Zugriff
   - item: AT-USM-005-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "not testable"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1: not testable (needs TOTP enrolment / authenticator app; as rounds 2/3)"
   # AT-USM-005-03 — EMDREQ-USM-005 Authentisierung (AT case; steps in RESULT.yaml)
   #   Role: ohne Anmeldung
   #   Preconditions: Keine aktive Sitzung
@@ -5618,9 +5618,9 @@ results:
   #   2. API-Endpunkte ohne Token aufrufen
   #   Expected: Umleitung zur Anmeldung bzw. HTTP 401/403; keine Daten werden ausgeliefert
   - item: AT-USM-005-03
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-006-01 — EMDREQ-USM-006 Behandlung fehlerhafter Anmeldeversuche (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Aktives Konto
@@ -5629,9 +5629,9 @@ results:
   #   Expected: Fehlermeldung wird angezeigt; erneute Eingabe ist möglich und führt mit korrekten Daten zur
   #       Anmeldung
   - item: AT-USM-006-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-006-02 — EMDREQ-USM-006 Behandlung fehlerhafter Anmeldeversuche (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Max. Anzahl Fehlversuche konfiguriert (Wert dokumentieren)
@@ -5640,9 +5640,9 @@ results:
   #   Expected: Nach Erreichen des Grenzwerts greift die konfigurierte Maßnahme (z. B. Sperre/Verzögerung);
   #       Grenzwert ist konfigurierbar
   - item: AT-USM-006-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-007-01 — EMDREQ-USM-007 Aktive Abmeldung (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Angemeldet
@@ -5652,9 +5652,9 @@ results:
   #   Expected: Abmeldung ist von allen Seiten erreichbar; nach Abmeldung ist die Sitzung ungültig, geschützte
   #       Inhalte werden nicht mehr angezeigt
   - item: AT-USM-007-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-008-01 — EMDREQ-USM-008 Automatische Abmeldung bei Inaktivität (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: Inaktivitäts-Timeout konfiguriert (Testwert, z. B. 5 min; dokumentieren)
@@ -5664,9 +5664,9 @@ results:
   #   Expected: Nutzer wurde automatisch abgemeldet; Abmeldung wird kenntlich gemacht (Hinweis); Aktion erfordert
   #       erneute Anmeldung
   - item: AT-USM-008-01
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1"
   # AT-USM-008-02 — EMDREQ-USM-008 Automatische Abmeldung bei Inaktivität (AT case; steps in RESULT.yaml)
   #   Role: Forscher*in
   #   Preconditions: wie oben
@@ -5675,9 +5675,9 @@ results:
   #   3. Weitere Zeit < Timeout warten
   #   Expected: Keine Abmeldung; Inaktivitätszähler wird durch Aktivität zurückgesetzt
   - item: AT-USM-008-02
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "pass"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1; first run fail was a cookie collision with the parallel registry run (same Chrome, 127.0.0.1:3313); re-test with the 3314 container alone 18:05-18:21: pass (refresh 200 after the access-token expiry, no logout)"
   # AT-USM-008-03 — EMDREQ-USM-008 Automatische Abmeldung bei Inaktivität (AT case; steps in RESULT.yaml)
   #   Role: Techn. Admin
   #   Preconditions: Zugriff auf Konfiguration
@@ -5685,9 +5685,9 @@ results:
   #   2. Test 1 mit neuem Wert wiederholen
   #   Expected: Geänderter Wert wird wirksam (Konfigurierbarkeit nachgewiesen)
   - item: AT-USM-008-03
-    result: ""      # pass | fail | not testable
-    tester: ""
-    note: ""
+    result: "not testable"      # pass | fail | not testable
+    tester: "T1"
+    note: "executed by Claude (manual-run.md), reviewed T1: not testable (inactivity timeout only in settings.yaml (host access), not in /settings; as rounds 2/3)"
   # ===== Pflichtenheft Must requirements without automated check, traced to changed files
   # EMDREQ-DAT-004 — Anzeige des Aktualitätsstands (Must, no automated check)
   - item: EMDREQ-DAT-004

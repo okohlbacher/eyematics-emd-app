@@ -6,7 +6,7 @@ the fix runs as /useavibe-defect AT-M-<nnn> in a patch release before the next u
 (non-method change).
 
 Draft from the registry run (registry-run.md), decisions of T1 on 2026-12-11. Findings from the manual run
-(manual-run.md) are not included yet.
+(manual-run.md): repeats D10–D11 added (Claude, 2026-12-11); items still pending a T1 decision may add more.
 
 ## Z0-R4-D1 — Repeat of Z0-R3-D1 (not addressed in Z0): No lockout after five combined password + OTP failures
 
@@ -117,3 +117,27 @@ Steps:
 Expected: German number format with decimal comma in all analysis charts (e.g. '0,5')
 
 Observed: Round 4: executed by Claude (registry-run.md, fail), confirmed by T1 as minor and deferred (2026-12-11). The reference label reads 'Median: 0.35' while the chart's ticks ('0,25', '0,5', '0,75') and tooltip ('Visus: 0,35') use decimal commas. Tick rounding, clipping and all other tooltips (Verläufe median, Aggregiert, case view) are correct in DE and EN. Not checked in rounds 2–3 (only the tooltips were read); round 1 Z0-P23 quoted the label as 'Median: 0.xx'.
+
+## Z0-R4-D10 — Repeat of Z0-R3-D18 (not addressed in Z0): No range filter for a time period in Kohortenbildung; further parameters (e.g. IOD) not filterable
+
+Checklist item: `AT-KOH-002-01`
+
+Steps:
+1. Set a numeric range filter (Visus 0,5–0,6) and compare with the reference set
+2. Set a range filter for a time period
+
+Expected: Range filters for numeric and temporal features work; boundaries handled as documented
+
+Observed: Unchanged in 1.21.3. Round 4: executed by Claude (manual-run.md, fail), repeat of Z0-R3-D18 (deferred, Testleitung 2026-12-10: Nr. 18 Zeitraum-/IOD-Filter, Feature-Anforderung). Visus 0,5–0,6 → 20 Fälle = reference 20 (identical set; boundaries 0,50 and 0,60 included); but no time-period/date range filter exists (0 date inputs, no 'Zeitraum'). Screenshot: `acceptance-rounds/Z0/round-4/manual-run/AT-KOH-002-01.jpg`
+
+## Z0-R4-D11 — Repeat of Z0-R3-D20 (not addressed in Z0): Second-level sub-cohort cannot be saved; no hierarchy exploration of saved cohorts
+
+Checklist item: `AT-KOH-003-02`
+
+Steps:
+1. Load Testkohorte, add 'Weiblich', 'Als Unterkohorte aufteilen', save 'Testkohorte:W'
+2. Load 'Testkohorte:W', add 'Universitätsklinikum Aachen', 'Als Unterkohorte aufteilen', save 'Testkohorte:W:UKA'
+
+Expected: Sub-cohorts are subsets of the parent; multi-level subdivision possible; cases shown
+
+Observed: Unchanged in 1.21.3. Round 4: executed by Claude (manual-run.md, fail), repeat of Z0-R3-D20 (deferred, Testleitung 2026-12-10: Nr. 20 Sub-Kohorten-Hierarchie, Feature-Anforderung). Level 1 'Testkohorte:W' saved (84 of 147, subset); level 2 filters to 9 (W, ≥ 70, Aachen) but 'Testkohorte:W:UKA' cannot be saved: 'Name darf nur einen Doppelpunkt enthalten', button disabled. Screenshot: `acceptance-rounds/Z0/round-4/manual-run/AT-KOH-003-02.jpg`
