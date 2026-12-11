@@ -5,9 +5,6 @@ The test lead enters each in the AT Mängelliste (M-<nnn>) and writes acceptance
 the fix runs as /useavibe-defect AT-M-<nnn> in a patch release before the next user test
 (non-method change).
 
-Draft from the registry run (registry-run.md), decisions of T1 on 2026-12-11. Findings from the manual run
-(manual-run.md): repeats D10–D11 added (Claude, 2026-12-11); items still pending a T1 decision may add more.
-
 ## Z0-R4-D1 — Repeat of Z0-R3-D1 (not addressed in Z0): No lockout after five combined password + OTP failures
 
 Checklist item: `UIR-AUTH-014`
@@ -128,7 +125,7 @@ Steps:
 
 Expected: Range filters for numeric and temporal features work; boundaries handled as documented
 
-Observed: Unchanged in 1.21.3. Round 4: executed by Claude (manual-run.md, fail), repeat of Z0-R3-D18 (deferred, Testleitung 2026-12-10: Nr. 18 Zeitraum-/IOD-Filter, Feature-Anforderung). Visus 0,5–0,6 → 20 Fälle = reference 20 (identical set; boundaries 0,50 and 0,60 included); but no time-period/date range filter exists (0 date inputs, no 'Zeitraum'). Screenshot: `acceptance-rounds/Z0/round-4/manual-run/AT-KOH-002-01.jpg`
+Observed: Unchanged in 1.21.3. Round 4: executed by Claude (manual-run.md, fail), repeat of Z0-R3-D18 (deferred, Testleitung 2026-12-10: Nr. 18 Zeitraum-/IOD-Filter, Feature-Anforderung). Visus 0,5–0,6 → 20 Fälle = reference 20 (identical set; boundaries 0,50 and 0,60 included); but no time-period/date range filter exists (0 date inputs, no 'Zeitraum').
 
 ## Z0-R4-D11 — Repeat of Z0-R3-D20 (not addressed in Z0): Second-level sub-cohort cannot be saved; no hierarchy exploration of saved cohorts
 
@@ -140,4 +137,4 @@ Steps:
 
 Expected: Sub-cohorts are subsets of the parent; multi-level subdivision possible; cases shown
 
-Observed: Unchanged in 1.21.3. Round 4: executed by Claude (manual-run.md, fail), repeat of Z0-R3-D20 (deferred, Testleitung 2026-12-10: Nr. 20 Sub-Kohorten-Hierarchie, Feature-Anforderung). Level 1 'Testkohorte:W' saved (84 of 147, subset); level 2 filters to 9 (W, ≥ 70, Aachen) but 'Testkohorte:W:UKA' cannot be saved: 'Name darf nur einen Doppelpunkt enthalten', button disabled. Screenshot: `acceptance-rounds/Z0/round-4/manual-run/AT-KOH-003-02.jpg`
+Observed: Unchanged in 1.21.3. Round 4: executed by Claude (manual-run.md, fail), repeat of Z0-R3-D20 (deferred, Testleitung 2026-12-10: Nr. 20 Sub-Kohorten-Hierarchie, Feature-Anforderung). Level 1 'Testkohorte:W' saved (84 of 147, subset); level 2 filters to 9 (W, ≥ 70, Aachen) but 'Testkohorte:W:UKA' cannot be saved: 'Name darf nur einen Doppelpunkt enthalten', button disabled.

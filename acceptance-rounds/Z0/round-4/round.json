@@ -2448,5 +2448,91 @@
       "kind": "pflichtenheft",
       "problem": ""
     }
-  ]
+  ],
+  "closed": "2026-12-11T18:32:54Z",
+  "result_sha256": "963cbe7507b1ed915dccaf1403f92a1e5e2b7d15e7191f89de6750979c1e6819",
+  "date": "2026-12-11",
+  "findings": [],
+  "defects": [
+    {
+      "id": "Z0-R4-D1",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-AUTH-014",
+      "summary": "Repeat of Z0-R3-D1 (not addressed in Z0): No lockout after five combined password + OTP failures"
+    },
+    {
+      "id": "Z0-R4-D2",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-SET-010",
+      "summary": "Repeat of Z0-R3-D2 (not addressed in Z0): Wrong code when disabling TOTP logs the user out instead of showing 'Ungültiger Code.'"
+    },
+    {
+      "id": "Z0-R4-D3",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-AUDIT-012",
+      "summary": "Repeat of Z0-R3-D3 (not addressed in Z0): Protokoll lists user-management and session actions as unlabelled 'Sonstige Aktion'"
+    },
+    {
+      "id": "Z0-R4-D4",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-ADMIN-025",
+      "summary": "Repeat of Z0-R3-D4 (not addressed in Z0): Sidebar 'Abmelden' does not end the server-side session; the session stays listed as active"
+    },
+    {
+      "id": "Z0-R4-D5",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-FEEDBACK-010",
+      "summary": "Repeat of Z0-R3-D7 (not addressed in Z0): Issue export: screenshot field missing for reports from the case page"
+    },
+    {
+      "id": "Z0-R4-D6",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-QUAL-003",
+      "summary": "Repeat of Z0-R3-D14 (not addressed in Z0): Visus annotation keeps the old threshold text after the critical threshold is changed"
+    },
+    {
+      "id": "Z0-R4-D7",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-QUAL-028",
+      "summary": "Repeat of Z0-R3-D15 (not addressed in Z0): 'Alle sichtbaren … als bestätigt' leaves value-less finding rows 'Offen'"
+    },
+    {
+      "id": "Z0-R4-D8",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-AUTH-027",
+      "summary": "Rejected token refresh does not redirect to /login until the next full page load"
+    },
+    {
+      "id": "Z0-R4-D9",
+      "class": "D",
+      "problems": [],
+      "item": "UIR-TRAJ-045",
+      "summary": "German 'Alter vs. Visus' chart labels its median reference line with a decimal point"
+    },
+    {
+      "id": "Z0-R4-D10",
+      "class": "D",
+      "problems": [],
+      "item": "AT-KOH-002-01",
+      "summary": "Repeat of Z0-R3-D18 (not addressed in Z0): No range filter for a time period in Kohortenbildung; further parameters (e.g. IOD) not filterable"
+    },
+    {
+      "id": "Z0-R4-D11",
+      "class": "D",
+      "problems": [],
+      "item": "AT-KOH-003-02",
+      "summary": "Repeat of Z0-R3-D20 (not addressed in Z0): Second-level sub-cohort cannot be saved; no hierarchy exploration of saved cohorts"
+    }
+  ],
+  "earlier_failed": [],
+  "dispositions": {},
+  "next": "new class-D defects: the test lead enters them as AT-M (Source:) or defers them (`useavibe defect-defer`); if all are deferred, run `useavibe defect-close`, otherwise /useavibe-defect, /useavibe-release and the next defect round"
 }
